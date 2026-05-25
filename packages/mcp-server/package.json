@@ -1,0 +1,47 @@
+{
+  "name": "@godot-sight/mcp-server",
+  "version": "0.9.0",
+  "description": "MCP server exposing the Godot Sight supervisor as 12 MCP tools. Lets AI agents (Cursor, Claude Desktop, Codex CLI, ...) verify, run, inspect, screenshot, and interact with Godot 4.x projects.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aaron Keating <aaron@expansion.ie>",
+  "homepage": "https://github.com/Lanc3/godot-sight",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lanc3/godot-sight.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/Lanc3/godot-sight/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "godot",
+    "ai-agent",
+    "game-development",
+    "cursor",
+    "claude",
+    "testing"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/server.js",
+  "bin": {
+    "godot-sight-mcp": "src/server.js"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}

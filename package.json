@@ -1,0 +1,41 @@
+{
+  "name": "godot-sight",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Local runtime evidence system for AI-assisted Godot development. Verify, run, inspect, screenshot, and playtest Godot 4.x projects from Cursor, Claude Desktop, Codex CLI, or any MCP-compatible client.",
+  "license": "MIT",
+  "author": "Aaron Keating <aaron@expansion.ie>",
+  "homepage": "https://github.com/Lanc3/godot-sight",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lanc3/godot-sight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lanc3/godot-sight/issues"
+  },
+  "keywords": [
+    "godot",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "game-development",
+    "cursor",
+    "claude",
+    "testing"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/mcp-server"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces",
+    "check": "npm run check --workspaces",
+    "package:supervisor": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && python -m pip wheel packages/supervisor -w dist",
+    "package:mcp": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && npm pack --workspace packages/mcp-server --pack-destination dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+name: smoke_main_menu
+scene: res://main.tscn
+timeout_ms: 10000
+steps:
+  - wait_ms: 10
+  - assert_node_exists:
+      path: /root/Main
+  - input_action:
+      action: ui_accept
+      duration_ms: 100

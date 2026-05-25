@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Godot Sight Bridge Handshake",
+  "type": "object",
+  "required": [
+    "type",
+    "protocol_version",
+    "project_name",
+    "godot_version",
+    "current_scene"
+  ],
+  "properties": {
+    "type": { "const": "hello" },
+    "protocol_version": { "type": "string" },
+    "project_name": { "type": "string" },
+    "godot_version": { "type": "string" },
+    "current_scene": { "type": "string" }
+  },
+  "additionalProperties": true
+}

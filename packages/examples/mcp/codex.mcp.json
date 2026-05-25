@@ -1,0 +1,15 @@
+{
+  "_comment": "Codex CLI MCP configuration. Replace the paths below to match your install. See README at repo root for setup details.",
+  "mcpServers": {
+    "godot-sight": {
+      "command": "node",
+      "args": [
+        "<PATH_TO_REPO>/packages/mcp-server/src/server.js"
+      ],
+      "env": {
+        "GODOT_SIGHT_SUPERVISOR": "godot-sight",
+        "GODOT_SIGHT_GODOT_PATH": "<PATH_TO_GODOT_BINARY>"
+      }
+    }
+  }
+}

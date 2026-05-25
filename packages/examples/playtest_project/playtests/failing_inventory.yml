@@ -1,0 +1,7 @@
+name: failing_inventory
+scene: res://main.tscn
+timeout_ms: 10000
+steps:
+  - wait_ms: 10
+  - assert_node_exists:
+      path: /root/Main/Inventory
