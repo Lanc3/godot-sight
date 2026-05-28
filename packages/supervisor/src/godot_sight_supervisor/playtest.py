@@ -3,14 +3,28 @@ from __future__ import annotations
 import base64
 import json
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
 
 import yaml
 
 from .bridge import call_bridge_method
+from .playwrite import run_playwrite_replay
+from .run_artifacts import capture_runtime_logs_tail, new_run_id, write_command_report, write_run_artifacts
+
+PLAYTEST_LOG_HEADER = [
+    "# Godot Sight playtest log",
+    "#",
+    "# Playtests do not produce their own process logs; they talk to a",
+    "# running Godot process via the localhost bridge. This file is a",
+    "# tail snapshot of the managed game's logs at playtest end (or a",
+    "# header-only file if no managed process was recorded).",
+    "",
+]
+PLAYTEST_UNMANAGED_MESSAGE = (
+    "(No runtime.json found — playtest was run against an unmanaged "
+    "Godot process; see the IDE / console for the game's stdout.)"
+)
 
 
 def parse_playtest(path: str | Path) -> dict:
@@ -34,7 +48,8 @@ def run_playtest(
     timeout_ms: int = 10000,
 ) -> dict:
     project_dir = Path(project_path).expanduser().resolve()
-    playtest = parse_playtest(playtest_file)
+    playtest_path = Path(playtest_file).expanduser().resolve()
+    playtest = parse_playtest(playtest_path)
     run_dir = project_dir / ".godot_sight" / "runs" / new_run_id()
     run_dir.mkdir(parents=True, exist_ok=True)
 
@@ -62,6 +77,8 @@ def run_playtest(
         step_result = run_step(
             step,
             index=index,
+            project_dir=project_dir,
+            playtest_dir=playtest_path.parent,
             run_dir=run_dir,
             host=host,
             port=port,
@@ -108,88 +125,32 @@ def _write_playtest_artifacts(
     result: dict,
     errors: list[dict],
 ) -> None:
-    """Write ``result.json`` + ``logs.txt`` so the run dir matches verify's shape.
-
-    ``godot_sight_latest_report`` returns ``result_json_path`` and ``logs_path``
-    only when both files exist in the run dir. Verify writes them; playtest
-    historically did not, so latest_report returned ``null`` for those fields
-    on the most recent playtest run. We now mirror the verify run-dir layout:
-
-    - ``result.json``: full playtest result envelope (assertions, screenshots,
-      failed_step, steps_run, etc.) — directly usable by tooling that wants
-      structured evidence without re-running the playtest.
-    - ``logs.txt``: header + tail of the managed Godot process's logs (looked
-      up via ``runtime.json``) so the playtest run dir is self-contained.
-      Falls back to a header-only file if no managed process is recorded.
-    """
-    payload = {
-        "playtest_result": result,
-        "errors": errors,
-    }
-    (run_dir / "result.json").write_text(
-        json.dumps(payload, indent=2, sort_keys=True, default=str),
-        encoding="utf8",
-    )
-    (run_dir / "logs.txt").write_text(
-        _capture_runtime_logs_tail(project_dir),
-        encoding="utf8",
+    write_run_artifacts(
+        run_dir,
+        project_dir,
+        result_payload_key="playtest_result",
+        result=result,
+        errors=errors,
+        log_header=PLAYTEST_LOG_HEADER,
+        unmanaged_message=PLAYTEST_UNMANAGED_MESSAGE,
     )
 
 
 def _capture_runtime_logs_tail(project_dir: Path, max_lines: int = 200) -> str:
-    """Snapshot the tail of the managed Godot process's logs.
-
-    Playtests do not produce their own process logs (they communicate with an
-    already-running Godot process via the localhost bridge). To make the
-    playtest run directory self-contained for ``latest_report`` consumers, we
-    copy the tail of the managed game's ``logs.txt`` (located via
-    ``runtime.json``) into the playtest run dir.
-    """
-    header = [
-        "# Godot Sight playtest log",
-        "#",
-        "# Playtests do not produce their own process logs; they talk to a",
-        "# running Godot process via the localhost bridge. This file is a",
-        "# tail snapshot of the managed game's logs at playtest end (or a",
-        "# header-only file if no managed process was recorded).",
-        "",
-    ]
-    state_file = project_dir / ".godot_sight" / "runtime.json"
-    if not state_file.exists():
-        header.append(
-            "(No runtime.json found — playtest was run against an unmanaged "
-            "Godot process; see the IDE / console for the game's stdout.)"
-        )
-        return "\n".join(header) + "\n"
-    try:
-        state = json.loads(state_file.read_text(encoding="utf8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        header.append(f"(Failed to read runtime.json: {exc})")
-        return "\n".join(header) + "\n"
-    logs_path = state.get("logs_path")
-    if not logs_path:
-        header.append("(runtime.json has no logs_path field)")
-        return "\n".join(header) + "\n"
-    source = Path(logs_path)
-    if not source.exists():
-        header.append(f"(logs file not found: {source})")
-        return "\n".join(header) + "\n"
-    try:
-        lines = source.read_text(encoding="utf8", errors="replace").splitlines()
-    except OSError as exc:
-        header.append(f"(Failed to read managed logs at {source}: {exc})")
-        return "\n".join(header) + "\n"
-    tail = lines[-max_lines:]
-    header.append(f"# Source: {source}")
-    header.append(f"# Lines: {len(tail)} (tail of {len(lines)})")
-    header.append("")
-    return "\n".join(header + tail) + "\n"
+    return capture_runtime_logs_tail(
+        project_dir,
+        header=PLAYTEST_LOG_HEADER,
+        unmanaged_message=PLAYTEST_UNMANAGED_MESSAGE,
+        max_lines=max_lines,
+    )
 
 
 def run_step(
     step: dict,
     *,
     index: int,
+    project_dir: Path,
+    playtest_dir: Path,
     run_dir: Path,
     host: str,
     port: int,
@@ -211,6 +172,16 @@ def run_step(
         if error or not response or response.get("status") != "success":
             return {"kind": "input_action", "ok": False, "message": error["message"] if error else "Input action failed."}
         return {"kind": "input_action", "ok": True, "message": "input action sent"}
+
+    if "playwrite_replay" in step:
+        return run_playwrite_replay_step(
+            step,
+            project_dir=project_dir,
+            playtest_dir=playtest_dir,
+            host=host,
+            port=port,
+            timeout_ms=timeout_ms,
+        )
 
     if "assert_node_exists" in step:
         path = step["assert_node_exists"]["path"]
@@ -242,6 +213,45 @@ def run_step(
         return run_screenshot_step(step, index=index, run_dir=run_dir, host=host, port=port, timeout_ms=timeout_ms)
 
     return {"kind": "unknown", "ok": False, "message": f"Unsupported playtest step: {step}"}
+
+
+def run_playwrite_replay_step(
+    step: dict,
+    *,
+    project_dir: Path,
+    playtest_dir: Path,
+    host: str,
+    port: int,
+    timeout_ms: int,
+) -> dict:
+    params = step["playwrite_replay"] or {}
+    raw_file = params.get("file") if isinstance(params, dict) else None
+    if not raw_file:
+        return {"kind": "playwrite_replay", "ok": False, "message": "playwrite_replay requires a `file`."}
+    playwrite_path = Path(str(raw_file))
+    if not playwrite_path.is_absolute():
+        playwrite_path = playtest_dir / playwrite_path
+
+    response = run_playwrite_replay(
+        project_path=str(project_dir),
+        playwrite_file=str(playwrite_path),
+        host=host,
+        port=port,
+        timeout_ms=timeout_ms,
+    )
+    result = response.get("data", {}).get("playwrite_result", {})
+    ok = response.get("status") == "success" and result.get("status") == "success"
+    return {
+        "kind": "playwrite_replay",
+        "ok": ok,
+        "playwrite": result.get("playwrite"),
+        "events_replayed": result.get("events_replayed", 0),
+        "message": (
+            f"Playwrite replay succeeded: {result.get('playwrite')}"
+            if ok
+            else (response.get("errors") or [{"message": "Playwrite replay failed."}])[0].get("message", "Playwrite replay failed.")
+        ),
+    }
 
 
 def _fetch_node_snapshot(path: str, host: str, port: int, timeout_ms: int) -> tuple[dict | None, dict | None]:
@@ -536,40 +546,15 @@ def write_report(report_path: Path, project_dir: Path, result: dict) -> None:
     else:
         evidence_lines.append("Screenshots: none")
 
-    report_path.write_text(
-        "\n".join(
-            [
-                "# Godot Sight Failure Report",
-                "",
-                f"Status: {result['status']}",
-                "Command: playtest",
-                f"Run ID: {report_path.parent.name}",
-                f"Project: {project_dir}",
-                f"Scene: {result['scene']}",
-                "",
-                "## Summary",
-                f"Playtest `{result['playtest']}` ran {result['steps_run']} step(s).",
-                "",
-                "## Failure",
-                result["failed_step"]["message"] if result["failed_step"] else "No failure.",
-                "",
-                "## Evidence",
-                *evidence_lines,
-                "",
-                "## Likely Causes",
-                "See failed_step and assertions in the JSON response.",
-                "",
-                "## Suggested Next Actions",
-                "Fix the failed gameplay assertion and rerun the playtest." if result["failed_step"] else "No action needed.",
-                "",
-                "## Raw Paths",
-                str(report_path.parent),
-                "",
-            ]
-        ),
-        encoding="utf8",
+    write_command_report(
+        report_path,
+        project_dir,
+        command="playtest",
+        status=result["status"],
+        scene=result["scene"],
+        summary=f"Playtest `{result['playtest']}` ran {result['steps_run']} step(s).",
+        failure_message=result["failed_step"]["message"] if result["failed_step"] else "No failure.",
+        success_action="No action needed.",
+        failure_action="Fix the failed gameplay assertion and rerun the playtest.",
+        evidence_lines=evidence_lines,
     )
-
-
-def new_run_id() -> str:
-    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]

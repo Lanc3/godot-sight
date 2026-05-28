@@ -7,6 +7,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Capture readiness overlay** — the Godot Sight bridge addon now draws an in-game
+  overlay that shows a `bridge online - waiting for capture` badge as soon as the
+  bridge binds and switches to `capture ready - capturing input` with a live, capped
+  list of recent inputs (keys, mouse clicks, mouse wheel) and a running total while a
+  Playwrite is captured. The overlay never eats input, is on-screen only (never
+  written to the Playwrite), and is suppressed during screenshot capture (by awaiting
+  a real engine frame, not a forced redraw) so it does not contaminate visual
+  evidence or freeze the overlay.
+- **Playwrite examples and smoke coverage (issue #8)** — added keyboard+mouse
+  Playwrite and Wrapper Playtest fixtures, example Player Writer flow docs, and
+  regression smoke coverage for replay plus Evidence Checkpoints.
+- **Player Writer skill (issue #7)** — added the user-invocable `/player-writer`
+  Cursor skill with Structured Confirmations for replay, promotion, and Checkpoint
+  Selection, plus manual smoke documentation for capture → replay → Wrapper Playtest promotion.
+- **Playwrite MCP tools (issue #6)** — the MCP server now exposes Playwrite capture start/stop,
+  replay, and promotion as thin supervisor wrappers with structured schemas, evidence-preserving
+  responses, and checkpoint arguments for Wrapper Playtest promotion.
+- **Playwrite promotion (issue #5)** — `godot-sight playwrite promote` turns a successful
+  replay `result.json` plus selected Evidence Checkpoints into a wrapper playtest that references
+  the raw `.playwrite.yml`, and `godot-sight playtest` can run the generated `playwrite_replay`
+  wrapper step.
+- **Playwrite replay compatibility (issue #4)** — `godot-sight playwrite replay` now queries
+  `playwrite.runtime.get`, compares captured vs runtime viewport, scales coordinate-based events
+  on mismatch, supports `--strict-compatibility` and `--speed-multiplier`, and surfaces replay
+  contamination evidence from the bridge in JSON results, reports, and warnings.
+- **Playwrite capture (issue #3)** — `godot-sight playwrite capture start|stop` records gameplay
+  into Draft Playwrites under `.godot_sight/playwrites/`, with bridge buffering, focus-gap
+  warnings, keyboard physical keycodes (no resolved text by default), coalesced pointer paths,
+  and shutdown-draft recovery when the player closes the game window during capture.
+- **Playwrite replay (issue #2)** — `godot-sight playwrite replay` replays a hand-authored
+  `.playwrite.yml` through the Godot bridge via `playwrite.replay`, with schema validation,
+  standard run evidence (`report.md`, `result.json`, `logs.txt`), and supervisor tests.
+- Shared run artifact helpers in `run_artifacts.py` used by playtest and playwrite flows.
+
+### Fixed
+
+- **Playwrite replay long waits** — replay waits now yield to Godot engine frames instead of
+  busy-spinning the main loop, preventing long focus-gap waits from making the game appear to
+  crash. The supervisor also expands the replay bridge timeout to cover the Playwrite's total
+  wait duration plus a safety buffer.
+- **Playwrite replay mouse targeting** — replay now syncs the viewport pointer to recorded
+  mouse coordinates before replayed clicks and wheel events, so games that query the current
+  mouse position instead of `event.position` receive the same target point captured in the
+  Playwrite. The bridge warps the viewport cursor before injecting mouse events so scene code
+  that calls `get_viewport().get_mouse_position()` replays against the saved coordinate.
+- **Playwrite replay contamination** — the bridge now tracks expected replay-injected input
+  events and excludes them from contamination counts, avoiding false positives when Godot
+  dispatches `Input.parse_input_event()` events after the injection call returns.
+- **Playwrite replay cleanup** — `godot-sight playwrite replay` now stops the managed Godot
+  process after replay finishes, while leaving unmanaged/already-running games alone.
+
 ## [0.9.0] — 2026-05-25
 
 First public release candidate. All 12 MCP tools verified end-to-end against a

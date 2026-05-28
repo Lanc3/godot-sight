@@ -1,0 +1,20 @@
+schema_version: "1"
+name: minimal_replay
+scene: res://main.tscn
+replay_environment:
+  viewport:
+    width: 1280
+    height: 720
+events:
+  - wait_ms: 50
+  - mouse_click:
+      x: 100
+      y: 200
+      button: left
+      pressed: true
+  - wait_ms: 10
+  - mouse_click:
+      x: 100
+      y: 200
+      button: left
+      pressed: false

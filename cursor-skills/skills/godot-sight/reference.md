@@ -262,6 +262,73 @@ See [playtests.md](playtests.md) for the YAML grammar.
 
 ---
 
+## Playwrite tools
+
+These tools support the Player Writer flow. Capture and replay produce raw Playwrites; promotion turns a successful replay plus Evidence Checkpoints into a Wrapper Playtest.
+
+### `godot_sight_playwrite_capture_start`
+
+Start Playwrite Capture in the running Godot game.
+
+| Arg | Required |
+|-----|----------|
+| `project` | **yes** |
+| `name` | **yes** |
+| `scene` | no — optional Start Scene metadata |
+| `port` | no |
+| `timeout_ms` | no |
+
+### `godot_sight_playwrite_capture_stop`
+
+Stop capture and write a Draft Playwrite.
+
+| Arg | Required |
+|-----|----------|
+| `project` | **yes** |
+| `name` | **yes** |
+| `port` | no |
+| `timeout_ms` | no |
+
+Useful response fields:
+- `data.data.playwrite_capture_result.draft_path`
+- `data.data.playwrite_capture_result.events_captured`
+
+### `godot_sight_playwrite_replay`
+
+Replay a `.playwrite.yml` through the Godot bridge.
+
+| Arg | Required |
+|-----|----------|
+| `project` | **yes** |
+| `file` | **yes** |
+| `strict_compatibility` | no |
+| `speed_multiplier` | no |
+| `port` | no |
+| `timeout_ms` | no |
+
+Use a Replay Guard before calling this interactively: warn the user not to touch input devices until replay completes.
+
+### `godot_sight_playwrite_promote`
+
+Promote a successful replay `result.json` plus selected Evidence Checkpoints into a Wrapper Playtest.
+
+| Arg | Required |
+|-----|----------|
+| `project` | **yes** |
+| `file` | **yes** |
+| `verified_run` | **yes** — replay `result.json` |
+| `output` | no |
+| `name` | no |
+| `assert_node_exists[]` | no |
+| `assert_node_visible[]` | no |
+| `assert_text_contains[]` | no — `{path, text}` objects |
+| `assert_position_changed[]` | no |
+| `screenshots[]` | no |
+
+Promotion requires at least one Evidence Checkpoint. The generated Wrapper Playtest references the raw Playwrite instead of inlining the event trace.
+
+---
+
 ## Error category cheat sheet
 
 The `errors[].category` field uses a closed vocabulary:

@@ -1,7 +1,7 @@
 # @godot-sight/mcp-server
 
 MCP server for Godot Sight. It exposes the Python `godot-sight` supervisor as
-12 Model Context Protocol tools:
+16 Model Context Protocol tools:
 
 - `godot_sight_doctor`
 - `godot_sight_project_info`
@@ -14,7 +14,22 @@ MCP server for Godot Sight. It exposes the Python `godot-sight` supervisor as
 - `godot_sight_screenshot`
 - `godot_sight_input_action`
 - `godot_sight_run_playtest`
+- `godot_sight_playwrite_capture_start`
+- `godot_sight_playwrite_capture_stop`
+- `godot_sight_playwrite_replay`
+- `godot_sight_playwrite_promote`
 - `godot_sight_latest_report`
+
+## Playwrite Tools
+
+The Playwrite tools are thin wrappers around supervisor commands:
+
+- `godot_sight_playwrite_capture_start` starts a focused Godot-runtime capture session.
+- `godot_sight_playwrite_capture_stop` stops capture and writes a Draft Playwrite.
+- `godot_sight_playwrite_replay` replays a `.playwrite.yml` through the bridge and returns replay evidence paths.
+- `godot_sight_playwrite_promote` turns a successful replay `result.json` plus selected Evidence Checkpoints into a Wrapper Playtest.
+
+Promotion keeps raw Playwrites separate from assertion-rich Playtests: the generated wrapper playtest references the `.playwrite.yml` instead of inlining the event trace.
 
 ## Requirements
 

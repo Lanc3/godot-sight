@@ -1,0 +1,12 @@
+name: wrapper_playwrite_smoke
+scene: res://main.tscn
+timeout_ms: 10000
+promotion:
+  source_playwrite: ../playwrites/keyboard_mouse_replay.playwrite.yml
+steps:
+  - playwrite_replay:
+      file: ../playwrites/keyboard_mouse_replay.playwrite.yml
+  - assert_node_exists:
+      path: /root/Main
+  - screenshot:
+      name: after_playwrite_replay

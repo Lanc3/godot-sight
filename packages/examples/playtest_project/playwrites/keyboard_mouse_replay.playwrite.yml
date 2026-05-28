@@ -1,0 +1,28 @@
+schema_version: "1"
+name: keyboard_mouse_replay
+scene: res://main.tscn
+replay_environment:
+  viewport:
+    width: 1280
+    height: 720
+events:
+  - wait_ms: 50
+  - key:
+      physical_keycode: 65
+      keycode: 65
+      pressed: true
+  - key:
+      physical_keycode: 65
+      keycode: 65
+      pressed: false
+  - wait_ms: 10
+  - mouse_click:
+      x: 100
+      y: 200
+      button: left
+      pressed: true
+  - mouse_click:
+      x: 100
+      y: 200
+      button: left
+      pressed: false

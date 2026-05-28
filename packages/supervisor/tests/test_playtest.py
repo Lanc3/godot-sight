@@ -16,6 +16,7 @@ VISIBILITY_SMOKE = PLAYTEST_PROJECT / "playtests" / "visibility_smoke.yml"
 TEXT_SMOKE = PLAYTEST_PROJECT / "playtests" / "text_smoke.yml"
 MOUSE_CLICK_SMOKE = PLAYTEST_PROJECT / "playtests" / "mouse_click_smoke.yml"
 POSITION_SMOKE = PLAYTEST_PROJECT / "playtests" / "position_smoke.yml"
+WRAPPER_PLAYWRITE_SMOKE = PLAYTEST_PROJECT / "playtests" / "wrapper_playwrite_smoke.yml"
 
 # 1x1 transparent PNG (67 bytes). Embedded so the mock bridge can return real
 # PNG bytes the supervisor will decode and write to disk.
@@ -81,6 +82,20 @@ def test_yaml_parser_validates_playtest() -> None:
     assert playtest["name"] == "smoke_main_menu"
     assert playtest["scene"] == "res://main.tscn"
     assert len(playtest["steps"]) >= 2
+
+
+def test_wrapper_playwrite_fixture_references_playwrite_without_inline_events() -> None:
+    raw_wrapper = WRAPPER_PLAYWRITE_SMOKE.read_text(encoding="utf8")
+    playtest = parse_playtest(WRAPPER_PLAYWRITE_SMOKE)
+    reference = playtest["steps"][0]["playwrite_replay"]["file"]
+
+    assert playtest["name"] == "wrapper_playwrite_smoke"
+    assert playtest["promotion"]["source_playwrite"] == "../playwrites/keyboard_mouse_replay.playwrite.yml"
+    assert reference == "../playwrites/keyboard_mouse_replay.playwrite.yml"
+    assert "\\" not in reference
+    assert ":" not in reference
+    assert "events:" not in raw_wrapper
+    assert any("assert_node_exists" in step or "screenshot" in step for step in playtest["steps"][1:])
 
 
 def test_passing_playtest_succeeds(monkeypatch) -> None:
