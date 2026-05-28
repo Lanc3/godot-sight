@@ -1,7 +1,7 @@
 {
   "name": "@godot-sight/mcp-server",
   "version": "0.9.0",
-  "description": "MCP server exposing the Godot Sight supervisor as 12 MCP tools. Lets AI agents (Cursor, Claude Desktop, Codex CLI, ...) verify, run, inspect, screenshot, and interact with Godot 4.x projects.",
+  "description": "MCP server exposing the Godot Sight supervisor as 16 MCP tools. Lets AI agents (Cursor, Claude Desktop, Codex CLI, ...) verify, run, inspect, screenshot, playtest, and manage Playwrites for Godot 4.x projects.",
   "type": "module",
   "license": "MIT",
   "author": "Aaron Keating <aaron@expansion.ie>",

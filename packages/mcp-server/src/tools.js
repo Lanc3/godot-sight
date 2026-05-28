@@ -15,6 +15,38 @@ export const TOOL_DEFINITIONS = [
   { name: "godot_sight_screenshot", command: ["screenshot"], required: ["project"] },
   { name: "godot_sight_input_action", command: ["input"], required: ["project", "action", "duration_ms"] },
   { name: "godot_sight_run_playtest", command: ["playtest"], required: ["project", "file"] },
+  {
+    name: "godot_sight_playwrite_capture_start",
+    command: ["playwrite", "capture", "start"],
+    required: ["project", "name"],
+    optional: ["scene", "host", "port", "timeout_ms"]
+  },
+  {
+    name: "godot_sight_playwrite_capture_stop",
+    command: ["playwrite", "capture", "stop"],
+    required: ["project", "name"],
+    optional: ["host", "port", "timeout_ms"]
+  },
+  {
+    name: "godot_sight_playwrite_replay",
+    command: ["playwrite", "replay"],
+    required: ["project", "file"],
+    optional: ["host", "port", "timeout_ms", "strict_compatibility", "speed_multiplier"]
+  },
+  {
+    name: "godot_sight_playwrite_promote",
+    command: ["playwrite", "promote"],
+    required: ["project", "file", "verified_run"],
+    optional: [
+      "output",
+      "name",
+      "assert_node_exists",
+      "assert_node_visible",
+      "assert_text_contains",
+      "assert_position_changed",
+      "screenshots"
+    ]
+  },
   { name: "godot_sight_latest_report", command: ["report", "latest"], required: ["project"] }
 ];
 
@@ -26,6 +58,16 @@ export function listTools() {
 }
 
 export async function invokeTool(name, args) {
+  const supervisorCommand = process.env.GODOT_SIGHT_SUPERVISOR ?? "godot-sight";
+  return invokeToolWithRunner(
+    name,
+    args,
+    (command, commandArgs) => execFileAsync(command, commandArgs, { windowsHide: true }),
+    supervisorCommand
+  );
+}
+
+export async function invokeToolWithRunner(name, args, runSupervisor, supervisorCommand = "godot-sight") {
   const definition = TOOL_DEFINITIONS.find((tool) => tool.name === name);
   if (!definition) {
     return failure("unsupported", `Unknown Godot Sight tool: ${name}`, [], {}, ["godot_sight_doctor"]);
@@ -38,8 +80,7 @@ export async function invokeTool(name, args) {
 
   const commandArgs = [...definition.command, ...toSupervisorArgs(args, definition), "--json"];
   try {
-    const supervisorCommand = process.env.GODOT_SIGHT_SUPERVISOR ?? "godot-sight";
-    const { stdout } = await execFileAsync(supervisorCommand, commandArgs, { windowsHide: true });
+    const { stdout } = await runSupervisor(supervisorCommand, commandArgs);
     const supervisor = JSON.parse(stdout);
     return mapSupervisorResponse(name, supervisor);
   } catch (error) {
@@ -64,15 +105,49 @@ export async function invokeTool(name, args) {
 function toSupervisorArgs(args, definition) {
   const output = [];
   const requiresProject = (definition.required ?? []).includes("project");
-  if (args.project && requiresProject) output.push("--project", args.project);
-  if (args.scene) output.push("--scene", args.scene);
-  if (args.file) output.push("--file", args.file);
-  if (args.action) output.push("--action", args.action);
-  if (args.duration_ms !== undefined) output.push("--duration-ms", String(args.duration_ms));
-  if (args.host) output.push("--host", args.host);
-  if (args.port !== undefined) output.push("--port", String(args.port));
-  if (args.timeout_ms !== undefined) output.push("--timeout-ms", String(args.timeout_ms));
+  if (requiresProject) appendScalarArg(output, "--project", args.project);
+  appendScalarArg(output, "--scene", args.scene);
+  appendScalarArg(output, "--file", args.file);
+  appendScalarArg(output, "--verified-run", args.verified_run);
+  appendScalarArg(output, "--output", args.output);
+  appendScalarArg(output, "--name", args.name);
+  appendScalarArg(output, "--action", args.action);
+  appendScalarArg(output, "--duration-ms", args.duration_ms);
+  appendScalarArg(output, "--host", args.host);
+  appendScalarArg(output, "--port", args.port);
+  appendScalarArg(output, "--timeout-ms", args.timeout_ms);
+  appendBooleanFlag(output, "--strict-compatibility", args.strict_compatibility);
+  appendScalarArg(output, "--speed-multiplier", args.speed_multiplier);
+  appendRepeatedArg(output, "--assert-node-exists", args.assert_node_exists);
+  appendRepeatedArg(output, "--assert-node-visible", args.assert_node_visible);
+  appendTextCheckpointArgs(output, args.assert_text_contains);
+  appendRepeatedArg(output, "--assert-position-changed", args.assert_position_changed);
+  appendRepeatedArg(output, "--screenshot", args.screenshots);
   return output;
+}
+
+function appendScalarArg(output, flag, value) {
+  if (value !== undefined && value !== null && value !== "") {
+    output.push(flag, String(value));
+  }
+}
+
+function appendBooleanFlag(output, flag, value) {
+  if (value === true) {
+    output.push(flag);
+  }
+}
+
+function appendRepeatedArg(output, flag, values = []) {
+  for (const value of values) {
+    appendScalarArg(output, flag, value);
+  }
+}
+
+function appendTextCheckpointArgs(output, checkpoints = []) {
+  for (const checkpoint of checkpoints) {
+    output.push("--assert-text-contains", checkpoint.path, checkpoint.text);
+  }
 }
 
 function mapSupervisorResponse(toolName, supervisor) {

@@ -12,6 +12,12 @@ from .doctor import run_doctor
 from .logs import run_logs
 from .input import run_input
 from .playtest import run_playtest
+from .playwrite import (
+    run_playwrite_capture_start,
+    run_playwrite_capture_stop,
+    run_playwrite_promote,
+    run_playwrite_replay,
+)
 from .report import run_report_latest
 from .project_info import run_project_info
 from .run_stop import read_runtime_state, run_project, stop_project
@@ -100,6 +106,101 @@ def build_parser() -> argparse.ArgumentParser:
     playtest.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
     playtest.add_argument("--timeout-ms", type=int, default=10000)
 
+    playwrite = subparsers.add_parser("playwrite", help="Record or replay Godot Sight playwrites.")
+    playwrite_subcommands = playwrite.add_subparsers(dest="playwrite_command", required=True)
+    playwrite_replay = playwrite_subcommands.add_parser(
+        "replay",
+        help="Replay a hand-authored .playwrite.yml against a running bridge.",
+    )
+    playwrite_replay.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    playwrite_replay.add_argument("--file", required=True, help="Path to a .playwrite.yml file.")
+    playwrite_replay.add_argument("--host", default="127.0.0.1")
+    playwrite_replay.add_argument("--port", type=int, default=8765)
+    playwrite_replay.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    playwrite_replay.add_argument("--timeout-ms", type=int, default=10000)
+    playwrite_replay.add_argument(
+        "--strict-compatibility",
+        action="store_true",
+        help="Fail before replay when captured/runtime replay environments are incompatible.",
+    )
+    playwrite_replay.add_argument(
+        "--speed-multiplier",
+        type=float,
+        default=None,
+        help="Replay speed multiplier (overrides playwrite file value).",
+    )
+
+    playwrite_promote = playwrite_subcommands.add_parser(
+        "promote",
+        help="Promote a verified Playwrite into a Wrapper Playtest.",
+    )
+    playwrite_promote.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    playwrite_promote.add_argument("--file", required=True, help="Path to a .playwrite.yml file.")
+    playwrite_promote.add_argument("--verified-run", required=True, help="Path to a successful replay result.json.")
+    playwrite_promote.add_argument("--output", help="Path for the generated wrapper playtest YAML.")
+    playwrite_promote.add_argument("--name", help="Generated wrapper playtest name.")
+    playwrite_promote.add_argument(
+        "--assert-node-exists",
+        action="append",
+        default=[],
+        help="Add an Evidence Checkpoint asserting that a node path exists.",
+    )
+    playwrite_promote.add_argument(
+        "--assert-node-visible",
+        action="append",
+        default=[],
+        help="Add an Evidence Checkpoint asserting that a node path is visible.",
+    )
+    playwrite_promote.add_argument(
+        "--assert-text-contains",
+        action="append",
+        default=[],
+        nargs=2,
+        metavar=("PATH", "TEXT"),
+        help="Add an Evidence Checkpoint asserting that a node text property contains text.",
+    )
+    playwrite_promote.add_argument(
+        "--assert-position-changed",
+        action="append",
+        default=[],
+        help="Add an Evidence Checkpoint asserting that a node position changes.",
+    )
+    playwrite_promote.add_argument(
+        "--screenshot",
+        action="append",
+        default=[],
+        help="Add an Evidence Checkpoint that captures a screenshot with this name.",
+    )
+    playwrite_promote.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+
+    playwrite_capture = playwrite_subcommands.add_parser("capture", help="Capture Draft Playwrites from gameplay.")
+    playwrite_capture_subcommands = playwrite_capture.add_subparsers(dest="capture_command", required=True)
+    capture_start = playwrite_capture_subcommands.add_parser(
+        "start",
+        help="Start Playwrite Capture in the running Godot game.",
+    )
+    capture_start.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    capture_start.add_argument("--name", required=True, help="Draft playwrite name (used for the output file).")
+    capture_start.add_argument(
+        "--scene",
+        help="Optional Start Scene metadata (res:// path). Defaults to bridge current scene when omitted.",
+    )
+    capture_start.add_argument("--host", default="127.0.0.1")
+    capture_start.add_argument("--port", type=int, default=8765)
+    capture_start.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    capture_start.add_argument("--timeout-ms", type=int, default=10000)
+
+    capture_stop = playwrite_capture_subcommands.add_parser(
+        "stop",
+        help="Stop capture and write a Draft Playwrite under .godot_sight/playwrites/.",
+    )
+    capture_stop.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    capture_stop.add_argument("--name", required=True, help="Draft playwrite name used when capture started.")
+    capture_stop.add_argument("--host", default="127.0.0.1")
+    capture_stop.add_argument("--port", type=int, default=8765)
+    capture_stop.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    capture_stop.add_argument("--timeout-ms", type=int, default=10000)
+
     report = subparsers.add_parser("report", help="Read generated Godot Sight reports.")
     report_subcommands = report.add_subparsers(dest="report_command", required=True)
     latest = report_subcommands.add_parser("latest", help="Read the latest report for a project.")
@@ -162,6 +263,46 @@ def main(argv: Sequence[str] | None = None) -> int:
         response = run_playtest(
             project_path=args.project,
             playtest_file=args.file,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+        )
+    elif args.command == "playwrite" and args.playwrite_command == "replay":
+        response = run_playwrite_replay(
+            project_path=args.project,
+            playwrite_file=args.file,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+            strict_compatibility=args.strict_compatibility,
+            speed_multiplier=args.speed_multiplier,
+        )
+    elif args.command == "playwrite" and args.playwrite_command == "promote":
+        response = run_playwrite_promote(
+            project_path=args.project,
+            playwrite_file=args.file,
+            verified_run=args.verified_run,
+            output=args.output,
+            name=args.name,
+            assert_node_exists=args.assert_node_exists,
+            assert_node_visible=args.assert_node_visible,
+            assert_text_contains=args.assert_text_contains,
+            assert_position_changed=args.assert_position_changed,
+            screenshots=args.screenshot,
+        )
+    elif args.command == "playwrite" and args.playwrite_command == "capture" and args.capture_command == "start":
+        response = run_playwrite_capture_start(
+            project_path=args.project,
+            name=args.name,
+            scene=args.scene,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+        )
+    elif args.command == "playwrite" and args.playwrite_command == "capture" and args.capture_command == "stop":
+        response = run_playwrite_capture_stop(
+            project_path=args.project,
+            name=args.name,
             host=args.host,
             port=args.port,
             timeout_ms=args.timeout_ms,

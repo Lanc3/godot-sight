@@ -25,6 +25,18 @@ describe("MCP stdio server", () => {
     try {
       const tools = await client.listTools();
       assert.ok(tools.tools.some((tool) => tool.name === "godot_sight_doctor"));
+      assert.ok(tools.tools.some((tool) => tool.name === "godot_sight_playwrite_replay"));
+      assert.ok(tools.tools.some((tool) => tool.name === "godot_sight_playwrite_promote"));
+
+      const replayTool = tools.tools.find((tool) => tool.name === "godot_sight_playwrite_replay");
+      assert.ok(replayTool.inputSchema.properties.strict_compatibility);
+      assert.ok(replayTool.inputSchema.properties.speed_multiplier);
+
+      const promoteTool = tools.tools.find((tool) => tool.name === "godot_sight_playwrite_promote");
+      assert.ok(promoteTool.inputSchema.properties.verified_run);
+      assert.equal(promoteTool.inputSchema.properties.assert_node_exists.type, "array");
+      assert.equal(promoteTool.inputSchema.properties.assert_text_contains.type, "array");
+      assert.equal(promoteTool.inputSchema.properties.assert_text_contains.items.type, "object");
 
       const response = await client.callTool({ name: "godot_sight_doctor", arguments: {} });
       assert.equal(response.content[0].type, "text");

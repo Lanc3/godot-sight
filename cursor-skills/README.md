@@ -20,10 +20,13 @@ cursor-skills/
 │   │   ├── SKILL.md
 │   │   ├── reference.md
 │   │   └── playbooks.md
-│   └── godot-sight/           ← the eyes & hands — runtime verification loop
+│   ├── godot-sight/           ← the eyes & hands — runtime verification loop
+│   │   ├── SKILL.md
+│   │   ├── reference.md
+│   │   └── playtests.md
+│   └── player-writer/         ← guided Playwrite capture/replay/promotion flow
 │       ├── SKILL.md
-│       ├── reference.md
-│       └── playtests.md
+│       └── smoke.md
 ├── agents/                    ← 5 Godot specialist agent briefs
 │   ├── godot-specialist.md
 │   ├── godot-gdscript-specialist.md
@@ -88,11 +91,13 @@ project is at `/path/to/your/project/`.
 mkdir -p /path/to/your/project/.cursor/skills
 cp -r cursor-skills/skills/godot-master  /path/to/your/project/.cursor/skills/
 cp -r cursor-skills/skills/godot-sight   /path/to/your/project/.cursor/skills/
+cp -r cursor-skills/skills/player-writer /path/to/your/project/.cursor/skills/
 
 # Windows (PowerShell)
 New-Item -ItemType Directory -Force -Path "C:\path\to\your\project\.cursor\skills" | Out-Null
 Copy-Item -Recurse cursor-skills\skills\godot-master "C:\path\to\your\project\.cursor\skills\"
 Copy-Item -Recurse cursor-skills\skills\godot-sight  "C:\path\to\your\project\.cursor\skills\"
+Copy-Item -Recurse cursor-skills\skills\player-writer "C:\path\to\your\project\.cursor\skills\"
 ```
 
 #### 2. Copy the specialist agent briefs
@@ -185,6 +190,18 @@ The agent should call `godot_sight_run_scene` → wait → `godot_sight_screensh
 → `godot_sight_stop`. If MCP tools aren't visible to the agent, your MCP server
 isn't wired up correctly — see `../README.md` § Setup.
 
+### Test 4 — Player Writer smoke
+
+In a fresh Cursor chat, type:
+
+```
+/player-writer
+```
+
+Cursor should auto-complete the slash command. Follow
+`cursor-skills/skills/player-writer/smoke.md` to verify the full Playwrite Capture,
+Replay Guard, Checkpoint Selection, and Wrapper Playtest promotion flow.
+
 ---
 
 ## What each piece does
@@ -216,6 +233,17 @@ verification loop.
 
 Auto-triggers when code is being authored, refactored, debugged, or reviewed.
 Slash command: `/godot-sight`.
+
+### `skills/player-writer/`
+
+The guided Playwrite workflow. It uses Structured Confirmations to help the user
+capture a Draft Playwrite, replay it with a Replay Guard, choose Evidence
+Checkpoints, and optionally promote the result into a Wrapper Playtest.
+
+- `SKILL.md` — main slash-command skill for `/player-writer`
+- `smoke.md` — manual smoke procedure for capture, replay, and promotion
+
+User-invocable slash command: `/player-writer`.
 
 ### `agents/godot-*.md`
 
@@ -283,6 +311,7 @@ Delete the four directories you copied:
 ```bash
 rm -rf /path/to/your/project/.cursor/skills/godot-master
 rm -rf /path/to/your/project/.cursor/skills/godot-sight
+rm -rf /path/to/your/project/.cursor/skills/player-writer
 rm /path/to/your/project/.cursor/agents/godot-*.md
 rm /path/to/your/project/.cursor/rules/{engine-code,gameplay-code,shader-code,ui-code}.mdc
 rm -rf /path/to/your/project/docs/engine-reference/godot
