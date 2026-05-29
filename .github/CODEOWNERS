@@ -1,0 +1,10 @@
+# Default owner for the whole repository
+* @Lanc3
+
+# Godot sight
+/docs @Lanc3
+/cursor-skills/ @Lanc3
+/package/godot-addon/ @Lanc3
+/package/mcp-server/ @Lanc3
+/package/supervisor/ @Lanc3
+/package/schemas/ @Lanc3
