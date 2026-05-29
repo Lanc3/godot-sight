@@ -26,8 +26,8 @@ it sees the actual running game.
 
 | Directory | What it is | Status |
 |-----------|------------|--------|
-| `packages/supervisor/` | Python CLI + process supervisor. Exposes 12 subcommands. | Working |
-| `packages/mcp-server/` | TypeScript MCP server that wraps the supervisor as 12 MCP tools. | Working |
+| `packages/supervisor/` | Python CLI + process supervisor. Exposes runtime, playtest, and Playwrite commands. | Working |
+| `packages/mcp-server/` | TypeScript MCP server that wraps the supervisor as 16 MCP tools. | Working |
 | `packages/godot-addon/` | Godot bridge addon. Listens on `127.0.0.1:8765`. | Working |
 | `packages/examples/` | 6 example Godot projects + sample MCP client configs. | Working |
 | `cursor-skills/` | Cursor skills + agent briefs + path-scoped rules that make the agent use this system correctly. | Working |
@@ -39,7 +39,7 @@ to any agent framework with a skills / instructions system.
 
 ---
 
-## The 12 MCP tools
+## The 16 MCP tools
 
 | Tool | What it does |
 |------|--------------|
@@ -54,6 +54,10 @@ to any agent framework with a skills / instructions system.
 | `godot_sight_screenshot` | Capture a PNG from the running viewport. |
 | `godot_sight_input_action` | Trigger an `InputMap` action with optional duration. |
 | `godot_sight_run_playtest` | Execute a deterministic playtest from a `.yml` file. |
+| `godot_sight_playwrite_capture_start` | Start a focused gameplay capture session that records a Draft Playwrite. |
+| `godot_sight_playwrite_capture_stop` | Stop capture and write the Draft Playwrite, including shutdown-draft recovery if the game was closed. |
+| `godot_sight_playwrite_replay` | Replay a `.playwrite.yml` through the bridge and return structured replay evidence. |
+| `godot_sight_playwrite_promote` | Promote a verified Playwrite into a Wrapper Playtest with selected Evidence Checkpoints. |
 | `godot_sight_latest_report` | Read the most recent run's structured report. |
 
 Each tool's full argument and response shape is described in
@@ -113,7 +117,7 @@ Copy one of the example configs and replace placeholder paths:
 See [`packages/examples/mcp/README.md`](packages/examples/mcp/README.md) for
 per-OS examples and a list of placeholders to replace.
 
-Restart your MCP client. The 12 tools should appear in the client's tool list,
+Restart your MCP client. The 16 tools should appear in the client's tool list,
 prefixed with `godot_sight_`.
 
 ### 5. (Cursor only) Install the skills
@@ -125,6 +129,7 @@ without you asking — and pair it with the engine reference library.
 # From the repo root
 cp -r cursor-skills/skills/godot-master  /path/to/your/project/.cursor/skills/
 cp -r cursor-skills/skills/godot-sight   /path/to/your/project/.cursor/skills/
+cp -r cursor-skills/skills/player-writer /path/to/your/project/.cursor/skills/
 mkdir -p /path/to/your/project/.cursor/agents
 cp     cursor-skills/agents/godot-*.md   /path/to/your/project/.cursor/agents/
 mkdir -p /path/to/your/project/.cursor/rules
@@ -158,7 +163,7 @@ If that works, you have the whole loop.
 
 ## The Cursor skills
 
-Two skills, designed to be used together:
+Three skills, designed to be used together:
 
 ### `godot-master` — the engine brain
 
@@ -178,7 +183,7 @@ See `cursor-skills/skills/godot-master/SKILL.md`.
 
 ### `godot-sight` — the eyes and hands
 
-Drives the 12 MCP tools as the agent's runtime verification loop. Auto-triggers
+Drives the MCP tools as the agent's runtime verification loop. Auto-triggers
 on any code edit; runs `VERIFY → RUN → SEE → ASSERT → STOP` without being
 asked.
 
@@ -189,9 +194,24 @@ asked.
 
 See `cursor-skills/skills/godot-sight/SKILL.md`.
 
-The two skills compose: `godot-master` is the brain, `godot-sight` is the
+### `player-writer` — the human play loop
+
+Guides a user through Playwrite Capture, immediate replay, and optional
+promotion into a Wrapper Playtest. Use it when the right test starts with a
+real person playing the game rather than hand-authoring YAML.
+
+- Captures keyboard and mouse gameplay into Draft Playwrites.
+- Shows an in-game capture overlay with live captured input feedback.
+- Recovers capture when the managed game closes during recording.
+- Uses Structured Confirmations before replay, promotion, and checkpoint selection.
+
+See `cursor-skills/skills/player-writer/SKILL.md`.
+
+The skills compose: `godot-master` is the brain, `godot-sight` is the
 eyes and hands. The brain tells you what to do; the eyes and hands let you
-prove it actually happened.
+prove it actually happened. `player-writer` adds the human playtesting loop:
+capture a real interaction, replay it, and promote it into durable regression
+evidence.
 
 ---
 
@@ -271,7 +291,7 @@ godot-sight/
 │   ├── supervisor/                 ← Python CLI + supervisor
 │   │   ├── pyproject.toml
 │   │   ├── src/godot_sight_supervisor/
-│   │   │   ├── cli.py              ← all 12 subcommands wired here
+│   │   │   ├── cli.py              ← runtime, playtest, and Playwrite commands wired here
 │   │   │   ├── bridge.py           ← TCP client for the addon
 │   │   │   ├── doctor.py
 │   │   │   ├── verify.py
@@ -282,6 +302,9 @@ godot-sight/
 │   │   │   ├── screenshot.py
 │   │   │   ├── input.py
 │   │   │   ├── playtest.py
+│   │   │   ├── playwrite.py        ← capture, replay, promote
+│   │   │   ├── playwrite_replay_plan.py
+│   │   │   ├── run_artifacts.py    ← shared evidence output helpers
 │   │   │   ├── report.py
 │   │   │   └── addon.py            ← `install-addon` command
 │   │   └── tests/                  ← pytest, one file per module
@@ -290,7 +313,7 @@ godot-sight/
 │   │   ├── package.json
 │   │   ├── src/
 │   │   │   ├── server.js           ← MCP stdio transport
-│   │   │   └── tools.js            ← 12 tool definitions + arg schemas
+│   │   │   └── tools.js            ← 16 tool definitions + arg schemas
 │   │   └── test/                   ← Node native test runner
 │   │
 │   ├── godot-addon/
@@ -311,7 +334,8 @@ godot-sight/
 │   ├── README.md                   ← install instructions
 │   ├── skills/
 │   │   ├── godot-master/{SKILL,reference,playbooks}.md
-│   │   └── godot-sight/{SKILL,reference,playtests}.md
+│   │   ├── godot-sight/{SKILL,reference,playtests}.md
+│   │   └── player-writer/{SKILL,smoke}.md
 │   ├── agents/
 │   │   └── godot-{specialist,gdscript-specialist,shader-specialist,
 │   │              csharp-specialist,gdextension-specialist}.md
@@ -366,11 +390,16 @@ godot-sight project-info --project <path> --json
 godot-sight verify --project <path> --json
 godot-sight run --project <path> --scene res://main.tscn --json
 godot-sight stop --project <path> --json
+godot-sight runtime-state --project <path> --json
 godot-sight logs --project <path> --json
 godot-sight scene-tree --project <path> --json
 godot-sight screenshot --project <path> --json
 godot-sight input --project <path> --action ui_accept --duration-ms 100 --json
 godot-sight playtest --project <path> --file <playtest>.yml --json
+godot-sight playwrite capture start --project <path> --name menu-flow --json
+godot-sight playwrite capture stop --project <path> --name menu-flow --json
+godot-sight playwrite replay --project <path> --file <playwrite>.playwrite.yml --json
+godot-sight playwrite promote --project <path> --file <playwrite>.playwrite.yml --verified-run <result.json> --json
 godot-sight report latest --project <path> --json
 godot-sight bridge-ping --host 127.0.0.1 --port 8765 --json
 godot-sight install-addon --project <path> --json
@@ -390,6 +419,8 @@ its CLI invocation.
 | Bridge tools time out with "connection refused" | The bridge addon isn't enabled in your Godot project, or the previous game didn't release port 8765 | Re-enable the addon in Project Settings → Plugins; or `godot_sight_stop` to free the port |
 | `godot_sight_run_scene` works but `get_scene_tree` returns empty | The game hasn't fully loaded yet | Wait 5–8 seconds after `run_scene` before calling bridge tools |
 | Playtest YAML returns `unsupported` for some step kinds | Step kind is misspelled or not in the v0.9.0 contract (the 8 shipped: `wait_ms`, `input_action`, `assert_node_exists`, `assert_node_visible`, `assert_text_contains`, `mouse_click`, `assert_position_changed`, `screenshot`) | See `docs/features/playtest-contract.md` for the full grammar |
+| Playwrite replay reports contamination | Real input reached the game during replay, or replayed input was not recognized as expected | Do not touch mouse or keyboard during replay; inspect the replay report for contamination counts and warnings |
+| Capture ended because the game closed | This is supported for managed runs | Run capture stop; the supervisor will recover the shutdown draft from `.godot_sight/playwrites/` when available |
 | Cursor not auto-triggering the skills | Skills not installed into `.cursor/skills/` or Cursor not restarted | Verify file presence; restart Cursor |
 
 ---
@@ -411,9 +442,9 @@ This is a v0.9.0 release candidate. The roadmap to 1.0.0:
 
 - **0.9.x** — public testing, cross-platform smoke tests (macOS / Linux),
   bug fixes from community feedback
-- **1.0.0** — additional playtest step kinds (`assert_property`,
-  `assert_signal_fired`, `wait_for_signal`), Godot 4.7 reference upgrade,
-  npm + PyPI publishing
+- **1.0.0** — hardened Player Writer ergonomics, additional playtest step kinds
+  (`assert_property`, `assert_signal_fired`, `wait_for_signal`), Godot 4.7
+  reference upgrade, npm + PyPI publishing
 
 Future considerations:
 
@@ -421,6 +452,7 @@ Future considerations:
 - Multiplayer scenario coverage (two-instance playtests)
 - CI integration (run playtest YAML as part of GitHub Actions)
 - Web-based dashboard for `.godot_sight/runs/` evidence
+- Richer Playwrite promotion assistance for choosing Evidence Checkpoints
 
 ---
 
