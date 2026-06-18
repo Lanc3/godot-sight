@@ -1,0 +1,61 @@
+patterns:
+  - id: movement.dash.cooldown
+    name: Cooldown dash
+    common_in:
+      - action platformer
+      - roguelike
+      - action RPG
+    common_patterns:
+      - dash grants burst movement
+      - dash has cooldown
+      - dash may grant invulnerability frames
+    common_failure_modes:
+      - becomes mandatory rhythm
+      - trivializes positioning
+      - weak cooldown feedback feels unresponsive
+    underexplored_axes:
+      - delayed cost
+      - enemy-visible cost
+      - world-state cost
+      - transferable cost
+    creative_mutations:
+      - make cost informational
+      - make cost spatially persistent
+      - make enemy exploit the cooldown
+      - make dash create a future vulnerability window
+
+  - id: movement.momentum.debt
+    name: Momentum debt
+    common_in: []
+    common_patterns:
+      - movement creates delayed cost
+      - player repays speed through vulnerability
+    common_failure_modes:
+      - feels punitive
+      - meter may be illegible
+      - encourages slow play if risk is too high
+    underexplored_axes:
+      - debt transferable to enemy
+      - debt repaid by skillful action
+      - debt affects world state rather than player
+    creative_mutations:
+      - debt converts to enemy stagger if player attacks during repayment
+      - debt leaves a trail that enemies can follow
+      - debt becomes traversal currency
+
+  - id: movement.grapple
+    name: Grapple movement
+    common_in:
+      - platformer
+      - action adventure
+    common_patterns:
+      - target anchor points
+      - swing or pull player
+    common_failure_modes:
+      - targeting ambiguity
+      - camera motion sickness
+      - level design overdependency
+    underexplored_axes:
+      - grapple enemy intent
+      - grapple UI state
+      - grapple future position marker

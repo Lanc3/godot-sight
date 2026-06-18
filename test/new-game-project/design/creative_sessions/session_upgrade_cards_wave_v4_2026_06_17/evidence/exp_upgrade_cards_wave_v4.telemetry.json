@@ -1,0 +1,500 @@
+{
+  "events": [
+    {
+      "name": "upgrade_pool_created",
+      "payload": {
+        "count": 20
+      },
+      "t_ms": 49
+    },
+    {
+      "name": "enemy_wave_spawned",
+      "payload": {
+        "count": 3,
+        "wave": 1
+      },
+      "t_ms": 49
+    },
+    {
+      "name": "enemy_wave_started",
+      "payload": {
+        "count": 3,
+        "wave": 1
+      },
+      "t_ms": 49
+    },
+    {
+      "name": "experiment_started",
+      "payload": {
+        "scene": "res://main.tscn"
+      },
+      "t_ms": 49
+    },
+    {
+      "name": "aim_updated",
+      "payload": {
+        "aim": {
+          "x": 508.0,
+          "y": 242.0
+        }
+      },
+      "t_ms": 106
+    },
+    {
+      "name": "mechanic_triggered",
+      "payload": {
+        "mechanic": "movement"
+      },
+      "t_ms": 5651
+    },
+    {
+      "name": "player_position_changed",
+      "payload": {
+        "displacement": 9.33334350585938,
+        "position": {
+          "x": 166.599670410156,
+          "y": 173.400329589844
+        }
+      },
+      "t_ms": 5651
+    },
+    {
+      "name": "movement_feedback_shown",
+      "payload": {
+        "hud": "Moved: yes"
+      },
+      "t_ms": 5651
+    },
+    {
+      "name": "mechanic_triggered",
+      "payload": {
+        "mechanic": "fire",
+        "shots": 1
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "right_click_fired",
+      "payload": {
+        "aim": {
+          "x": 276.0,
+          "y": 96.0
+        },
+        "shots": 1
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "feedback_shown",
+      "payload": {
+        "feedback": "fire_pulse",
+        "shots": 1
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "shot_feedback_visible",
+      "payload": {
+        "shots": 1
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "enemy_hit",
+      "payload": {
+        "aim": {
+          "x": 276.0,
+          "y": 96.0
+        },
+        "enemy": "Enemy01",
+        "hp_after": 0,
+        "weapon_damage": 1
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "enemy_defeated",
+      "payload": {
+        "enemy": "Enemy01"
+      },
+      "t_ms": 6101
+    },
+    {
+      "name": "xp_drop_spawned",
+      "payload": {
+        "drop": "XPDrop01",
+        "position": {
+          "x": 276.0,
+          "y": 96.0
+        }
+      },
+      "t_ms": 6102
+    },
+    {
+      "name": "xp_picked_up",
+      "payload": {
+        "xp_current": 1,
+        "xp_total": 1
+      },
+      "t_ms": 6171
+    },
+    {
+      "name": "mechanic_triggered",
+      "payload": {
+        "mechanic": "fire",
+        "shots": 2
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "right_click_fired",
+      "payload": {
+        "aim": {
+          "x": 344.0,
+          "y": 144.0
+        },
+        "shots": 2
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "feedback_shown",
+      "payload": {
+        "feedback": "fire_pulse",
+        "shots": 2
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "shot_feedback_visible",
+      "payload": {
+        "shots": 2
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "enemy_hit",
+      "payload": {
+        "aim": {
+          "x": 344.0,
+          "y": 144.0
+        },
+        "enemy": "Enemy02",
+        "hp_after": 0,
+        "weapon_damage": 1
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "enemy_defeated",
+      "payload": {
+        "enemy": "Enemy02"
+      },
+      "t_ms": 6335
+    },
+    {
+      "name": "xp_drop_spawned",
+      "payload": {
+        "drop": "XPDrop02",
+        "position": {
+          "x": 344.0,
+          "y": 144.0
+        }
+      },
+      "t_ms": 6336
+    },
+    {
+      "name": "xp_picked_up",
+      "payload": {
+        "xp_current": 2,
+        "xp_total": 2
+      },
+      "t_ms": 6449
+    },
+    {
+      "name": "mechanic_triggered",
+      "payload": {
+        "mechanic": "fire",
+        "shots": 3
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "right_click_fired",
+      "payload": {
+        "aim": {
+          "x": 412.0,
+          "y": 96.0
+        },
+        "shots": 3
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "feedback_shown",
+      "payload": {
+        "feedback": "fire_pulse",
+        "shots": 3
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "shot_feedback_visible",
+      "payload": {
+        "shots": 3
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "enemy_hit",
+      "payload": {
+        "aim": {
+          "x": 412.0,
+          "y": 96.0
+        },
+        "enemy": "Enemy03",
+        "hp_after": 0,
+        "weapon_damage": 1
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "enemy_defeated",
+      "payload": {
+        "enemy": "Enemy03"
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "xp_drop_spawned",
+      "payload": {
+        "drop": "XPDrop03",
+        "position": {
+          "x": 412.0,
+          "y": 96.0
+        }
+      },
+      "t_ms": 6551
+    },
+    {
+      "name": "enemy_wave_completed",
+      "payload": {
+        "wave": 1
+      },
+      "t_ms": 6552
+    },
+    {
+      "name": "xp_picked_up",
+      "payload": {
+        "xp_current": 3,
+        "xp_total": 3
+      },
+      "t_ms": 6626
+    },
+    {
+      "name": "player_leveled_up",
+      "payload": {
+        "level": 2,
+        "xp_total": 3
+      },
+      "t_ms": 6627
+    },
+    {
+      "name": "upgrade_choices_presented",
+      "payload": {
+        "choices": [
+          "Rapid Barrel",
+          "Heavy Rounds",
+          "Piercing Shot"
+        ],
+        "level": 2
+      },
+      "t_ms": 6627
+    },
+    {
+      "name": "feedback_shown",
+      "payload": {
+        "choices": 3,
+        "feedback": "upgrade_cards"
+      },
+      "t_ms": 6627
+    },
+    {
+      "name": "upgrade_card_chosen",
+      "payload": {
+        "card": "Rapid Barrel",
+        "choice_index": 1,
+        "level": 2
+      },
+      "t_ms": 6984
+    },
+    {
+      "name": "weapon_upgraded",
+      "payload": {
+        "card": "Rapid Barrel",
+        "weapon_damage": 2
+      },
+      "t_ms": 6984
+    },
+    {
+      "name": "enemy_wave_spawned",
+      "payload": {
+        "count": 4,
+        "wave": 2
+      },
+      "t_ms": 6985
+    },
+    {
+      "name": "enemy_wave_started",
+      "payload": {
+        "count": 4,
+        "wave": 2
+      },
+      "t_ms": 6985
+    }
+  ],
+  "metrics": [
+    {
+      "name": "upgrade_pool_size",
+      "payload": {},
+      "t_ms": 49,
+      "value": 20
+    },
+    {
+      "name": "weapon_damage",
+      "payload": {},
+      "t_ms": 49,
+      "value": 1
+    },
+    {
+      "name": "current_wave",
+      "payload": {},
+      "t_ms": 49,
+      "value": 1
+    },
+    {
+      "name": "player_speed",
+      "payload": {},
+      "t_ms": 5651,
+      "value": 140.0
+    },
+    {
+      "name": "xp_total",
+      "payload": {},
+      "t_ms": 6171,
+      "value": 1
+    },
+    {
+      "name": "xp_total",
+      "payload": {},
+      "t_ms": 6449,
+      "value": 2
+    },
+    {
+      "name": "xp_total",
+      "payload": {},
+      "t_ms": 6627,
+      "value": 3
+    },
+    {
+      "name": "player_level",
+      "payload": {},
+      "t_ms": 6627,
+      "value": 2
+    },
+    {
+      "name": "upgrade_choices_available",
+      "payload": {},
+      "t_ms": 6627,
+      "value": 3
+    },
+    {
+      "name": "weapon_damage",
+      "payload": {},
+      "t_ms": 6984,
+      "value": 2
+    },
+    {
+      "name": "current_wave",
+      "payload": {},
+      "t_ms": 6985,
+      "value": 2
+    }
+  ],
+  "run_id": "1781710480-717",
+  "schema_version": "sight.telemetry_trace.v1",
+  "states": [
+    {
+      "name": "wave_state",
+      "payload": {},
+      "t_ms": 49,
+      "value": "active"
+    },
+    {
+      "name": "combat_phase",
+      "payload": {},
+      "t_ms": 49,
+      "value": "ready"
+    },
+    {
+      "name": "progression_state",
+      "payload": {},
+      "t_ms": 49,
+      "value": "level_1"
+    },
+    {
+      "name": "movement_state",
+      "payload": {},
+      "t_ms": 5651,
+      "value": "moving"
+    },
+    {
+      "name": "combat_phase",
+      "payload": {},
+      "t_ms": 6101,
+      "value": "firing_feedback"
+    },
+    {
+      "name": "combat_phase",
+      "payload": {},
+      "t_ms": 6335,
+      "value": "firing_feedback"
+    },
+    {
+      "name": "combat_phase",
+      "payload": {},
+      "t_ms": 6551,
+      "value": "firing_feedback"
+    },
+    {
+      "name": "wave_state",
+      "payload": {},
+      "t_ms": 6552,
+      "value": "completed"
+    },
+    {
+      "name": "progression_state",
+      "payload": {},
+      "t_ms": 6627,
+      "value": "level_up"
+    },
+    {
+      "name": "upgrade_state",
+      "payload": {},
+      "t_ms": 6627,
+      "value": "choosing"
+    },
+    {
+      "name": "upgrade_state",
+      "payload": {},
+      "t_ms": 6984,
+      "value": "chosen"
+    },
+    {
+      "name": "wave_state",
+      "payload": {},
+      "t_ms": 6985,
+      "value": "active"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: exp_factory_telemetry
+scene: res://main.tscn
+timeout_ms: 20000
+promotion:
+  source_playwrite: exp_factory_telemetry.playwrite.yml
+steps:
+- wait_ms: 150
+- assert_node_exists:
+    path: /root/Main
+- assert_node_exists:
+    path: /root/Main/PlayerMarker
+- assert_node_exists:
+    path: /root/Main/AimLine
+- assert_node_exists:
+    path: /root/Main/FirePulse
+- playwrite_replay:
+    file: exp_factory_telemetry.playwrite.yml
+- assert_position_changed:
+    path: /root/Main/PlayerMarker
+    within_ms: 1000
+    min_delta: 6.0
+- assert_text_contains:
+    path: /root/Main/HUD/StatusLabel
+    text: 'Moved: yes'
+- assert_text_contains:
+    path: /root/Main/HUD/FireLabel
+    text: 'Shots: 1'
+- assert_event_count:
+    event: player_position_changed
+    min: 1
+- assert_event_count:
+    event: right_click_fired
+    min: 1
+- assert_event_sequence:
+    events:
+    - aim_updated
+    - player_position_changed
+    - right_click_fired
+    - shot_feedback_visible
+- assert_metric_range:
+    metric: player_speed
+    min: 1
+- assert_state_entered:
+    state: combat_phase
+    value: firing_feedback
+- screenshot:
+    name: after_move_aim_fire

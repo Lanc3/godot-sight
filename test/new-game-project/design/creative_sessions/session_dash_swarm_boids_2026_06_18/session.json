@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "assumptions": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\assumptions.json",
+    "brief": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\brief.json",
+    "design_space": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\design-space.json",
+    "feature_spec": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\feature-spec.json",
+    "precedents": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\precedents.json",
+    "project_dna": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_dash_swarm_boids_2026_06_18\\project-dna.json"
+  },
+  "created_at": "2026-06-18T10:43:43Z",
+  "next_allowed_tools": [
+    "creative_concept_generate"
+  ],
+  "project": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project",
+  "schema_version": "sight.creative_session.v1",
+  "session_id": "session_dash_swarm_boids_2026_06_18",
+  "state": "feature_spec_created"
+}

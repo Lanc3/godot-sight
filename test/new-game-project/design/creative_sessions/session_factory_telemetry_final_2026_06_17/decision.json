@@ -1,0 +1,39 @@
+{
+  "accepted_by": "agent_with_policy",
+  "created_at": "2026-06-17T13:17:50Z",
+  "decision_id": "decision_generated_001",
+  "evidence_summary": {
+    "confidence": "runtime_verified",
+    "experiment_id": "exp_factory_telemetry_final",
+    "functional_status": "success",
+    "human_taste_reviewed": false,
+    "mda_recommendation": "accept",
+    "telemetry": {
+      "event_count": 9,
+      "event_names": [
+        "aim_updated",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible"
+      ],
+      "missing_events": [],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\telemetry-trace.json"
+    },
+    "unproven_claims": []
+  },
+  "experiment_id": "exp_factory_telemetry_final",
+  "next_steps": [
+    "Request explicit human taste review; record accepted only with accepted_by=human."
+  ],
+  "reasoning": [
+    "Human taste and player-feel still require explicit review before final acceptance."
+  ],
+  "schema_version": "sight.design_decision.v1",
+  "session_id": "session_factory_telemetry_final_2026_06_17",
+  "status": "iterate"
+}

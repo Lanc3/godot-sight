@@ -1,0 +1,126 @@
+{
+  "frontier": [
+    {
+      "concept_id": "concept_combine_combat_target_content_pool_difficulty_curve_atom_loop_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.8,
+        "novelty": 0.62,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "safe/high-value"
+    },
+    {
+      "concept_id": "concept_invert_combat_target_content_pool_difficulty_curve_reward_risk_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.58,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.86,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.62,
+        "surprise": 0.82
+      },
+      "slot": "high-novelty"
+    },
+    {
+      "concept_id": "concept_repurpose_combat_target_content_pool_difficulty_curve_failure_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.58,
+        "generativity": 0.84,
+        "learnability": 0.64,
+        "novelty": 0.86,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.62,
+        "surprise": 0.82
+      },
+      "slot": "transformational"
+    },
+    {
+      "concept_id": "concept_explore_combat_target_content_pool_difficulty_curve_pacing_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.64,
+        "player_value": 0.66,
+        "production_cost": 0.28,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "low-cost prototype"
+    },
+    {
+      "concept_id": "concept_transfer_combat_target_content_pool_difficulty_curve_feedback_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.8,
+        "novelty": 0.6799999999999999,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "high-legibility"
+    },
+    {
+      "concept_id": "concept_low_cost_combat_target_content_pool_difficulty_curve_proof_001",
+      "scores": {
+        "atom_coverage": 1.0,
+        "card_grounding_quality": 1.0,
+        "coherence": 0.82,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.8,
+        "novelty": 0.72,
+        "player_value": 0.66,
+        "production_cost": 0.28,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "high-generativity"
+    }
+  ],
+  "schema_version": "sight.frontier.v1",
+  "session_id": "session_upgrade_cards_wave_v4_2026_06_17"
+}

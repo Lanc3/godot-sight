@@ -1,0 +1,99 @@
+{
+  "schema_version": "sight.design.evidence_hook.v1",
+  "card_type": "evidence_hook",
+  "id": "evidence.mechanic_triggered",
+  "name": "Mechanic Triggered",
+  "category": "mechanic",
+  "status": "draft",
+  "definition": "Detects that the player or system actually activated the intended mechanic.",
+  "observes": [
+    "Whether mechanic triggered occurred in the running Godot project.",
+    "Whether the concept has runtime evidence instead of only source-level intent.",
+    "Whether the design hypothesis can be supported, contradicted, or marked inconclusive."
+  ],
+  "why_it_matters": [
+    "Creative design claims need observable evidence.",
+    "This hook helps compile ConceptCards into Godot Sight playtests or telemetry plans.",
+    "The hook separates functional proof from experiential interpretation."
+  ],
+  "instrumentation_guidance": [
+    "Emit a telemetry event named `mechanic_triggered` or a more specific project-local variant.",
+    "Include actor, scene, timestamp, relevant state before/after, and experiment_id when possible.",
+    "Prefer semantic events over brittle node-path assumptions when evaluating dynamics."
+  ],
+  "godot_sight_checks": [
+    "get_telemetry",
+    "run_playtest",
+    "playwrite_capture"
+  ],
+  "playtest_steps": [
+    "wait_ms",
+    "screenshot",
+    "assert_node_exists",
+    "assert_node_visible",
+    "assert_text_contains",
+    "assert_position_changed",
+    "assert_event_count",
+    "assert_event_sequence",
+    "assert_metric_range"
+  ],
+  "telemetry_signals": [
+    "mechanic_triggered",
+    "mechanic_triggered_before",
+    "mechanic_triggered_after",
+    "mechanic_triggered_feedback",
+    "mechanic_triggered_failed_or_missing"
+  ],
+  "interpretation_rules": [
+    "Passing evidence proves that the observed event or state occurred, not that the design is automatically fun.",
+    "Use this hook with MDA analysis to interpret whether mechanics produced the intended dynamics.",
+    "If evidence is absent, distinguish implementation failure, instrumentation failure, and design failure.",
+    "If evidence is present but player behavior is poor, prefer iterate or reframe over declaring success."
+  ],
+  "false_positive_risks": [
+    "The event may be emitted even though the player did not perceive it.",
+    "The playtest path may trigger the state but not represent normal player behavior.",
+    "A screenshot may show feedback while timing, clarity, or context remain poor.",
+    "Telemetry may confirm function without confirming value."
+  ],
+  "evidence_confidence": {
+    "no_runtime_evidence": "low",
+    "sight_functional_evidence": "medium",
+    "sight_telemetry_evidence": "medium_high",
+    "human_playwrite_evidence": "high",
+    "repeated_playtest_evidence": "high"
+  },
+  "agent_usage": {
+    "use_when": [
+      "Compiling a design experiment from a ConceptCard.",
+      "Choosing which Godot Sight checks and telemetry signals are required.",
+      "Analyzing whether runtime evidence supports a creative hypothesis."
+    ],
+    "do_not_use_when": [
+      "The hook cannot be observed in the current prototype and no instrumentation will be added."
+    ],
+    "likely_tools": [
+      "creative_experiment_compile",
+      "creative_experiment_run",
+      "creative_evidence_analyze",
+      "creative_mda_analyze"
+    ]
+  },
+  "source_refs": [
+    {
+      "source_id": "src.sight_original",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.mda",
+      "use": "original structured summary or framework reference"
+    }
+  ],
+  "license_notes": "Original evidence-hook card.",
+  "review": {
+    "author": "Lanc3 / Sight Creative seed",
+    "status_notes": "Seed card. Review and adapt to project-specific design pillars before relying on it as a validated rule.",
+    "last_reviewed": null,
+    "confidence": "medium"
+  }
+}

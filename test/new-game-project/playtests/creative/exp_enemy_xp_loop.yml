@@ -1,0 +1,111 @@
+name: exp_enemy_xp_loop
+scene: res://main.tscn
+timeout_ms: 20000
+promotion:
+  source_playwrite: exp_enemy_xp_loop.playwrite.yml
+steps:
+- wait_ms: 150
+- assert_node_exists:
+    path: /root/Main
+- assert_node_exists:
+    path: /root/Main/PlayerMarker
+- assert_node_exists:
+    path: /root/Main/AimLine
+- assert_node_exists:
+    path: /root/Main/FirePulse
+- assert_node_exists:
+    path: /root/Main/Enemies/Enemy01
+- assert_node_exists:
+    path: /root/Main/Enemies/Enemy02
+- assert_node_exists:
+    path: /root/Main/Enemies/Enemy03
+- assert_text_contains:
+    path: /root/Main/Enemies/Enemy01/HealthText
+    text: 'Enemy HP: 1/1'
+- assert_text_contains:
+    path: /root/Main/HUD/XPLabel
+    text: 'XP: 0/3'
+- assert_text_contains:
+    path: /root/Main/HUD/LevelLabel
+    text: 'Level: 1'
+- playwrite_replay:
+    file: exp_enemy_xp_loop.playwrite.yml
+- assert_position_changed:
+    path: /root/Main/PlayerMarker
+    within_ms: 1000
+    min_delta: 6.0
+- assert_text_contains:
+    path: /root/Main/HUD/StatusLabel
+    text: 'Moved: yes'
+- assert_text_contains:
+    path: /root/Main/HUD/FireLabel
+    text: 'Shots: 3'
+- assert_text_contains:
+    path: /root/Main/Enemies/Enemy01/HealthText
+    text: Defeated
+- assert_text_contains:
+    path: /root/Main/Enemies/Enemy03/HealthText
+    text: Defeated
+- assert_node_exists:
+    path: /root/Main/XPDrops/XPDrop01
+- assert_node_exists:
+    path: /root/Main/XPDrops/XPDrop03
+- assert_text_contains:
+    path: /root/Main/XPDrops/XPDrop03/XPText
+    text: collected
+- assert_text_contains:
+    path: /root/Main/HUD/XPLabel
+    text: 'XP: 0/3 | Total: 3'
+- assert_text_contains:
+    path: /root/Main/HUD/LevelLabel
+    text: 'Level: 2'
+- assert_event_count:
+    event: player_position_changed
+    min: 1
+- assert_event_count:
+    event: movement_feedback_shown
+    min: 1
+- assert_event_count:
+    event: right_click_fired
+    min: 3
+- assert_event_count:
+    event: enemy_hit
+    min: 3
+- assert_event_count:
+    event: enemy_defeated
+    min: 3
+- assert_event_count:
+    event: xp_drop_spawned
+    min: 3
+- assert_event_count:
+    event: xp_picked_up
+    min: 3
+- assert_event_count:
+    event: player_leveled_up
+    min: 1
+- assert_event_sequence:
+    events:
+    - aim_updated
+    - player_position_changed
+    - movement_feedback_shown
+    - right_click_fired
+    - enemy_defeated
+    - xp_picked_up
+    - player_leveled_up
+- assert_metric_range:
+    metric: player_speed
+    min: 1
+- assert_metric_range:
+    metric: xp_total
+    min: 3
+- assert_metric_range:
+    metric: player_level
+    min: 2
+- assert_state_entered:
+    state: combat_phase
+    value: firing_feedback
+- assert_state_entered:
+    state: progression_state
+    value: level_up
+- screenshot:
+    name: after_enemy_xp_level_up

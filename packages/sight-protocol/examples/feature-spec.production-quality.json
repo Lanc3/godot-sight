@@ -1,0 +1,270 @@
+{
+  "schema_version": "sight.feature_spec.v1",
+  "session_id": "session_production_quality_example",
+  "source_brief": "Make the dash feel better and more readable.",
+  "created_at": "2026-06-18T00:00:00Z",
+  "feature_tags": [
+    "movement",
+    "production_quality",
+    "player_feedback",
+    "visual_feedback",
+    "ui_ux",
+    "polish",
+    "visual_evidence"
+  ],
+  "quality_profile": {
+    "mode": "production",
+    "required_categories": [
+      "functionality",
+      "player_feedback",
+      "visual_feedback",
+      "ui_ux",
+      "polish",
+      "visual_evidence"
+    ],
+    "invariant": "A feature is production-ready only when mechanics, feedback, visual presentation, interaction clarity, polish, and runtime evidence are all present."
+  },
+  "atoms": [
+    {
+      "id": "control.player_movement",
+      "kind": "control",
+      "label": "Player movement",
+      "required": true,
+      "feature_tags": [
+        "movement"
+      ],
+      "design_intent": "Let the player reposition during the experiment.",
+      "player_verbs": [
+        "move",
+        "steer",
+        "position"
+      ],
+      "system_verbs": [
+        "move",
+        "measure",
+        "emit"
+      ],
+      "cards": [
+        {
+          "id": "concept.game_feel",
+          "name": "Game Feel",
+          "card_type": "concept"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What feedback makes the result visible, audible, or otherwise legible?"
+        ],
+        "candidate_transformations": [],
+        "failure_risks": [
+          "failure.input_frustration"
+        ],
+        "telemetry_signals": [],
+        "evidence_hooks": []
+      },
+      "evidence_requirements": {
+        "codex_task": "Implement smooth player movement with a stable visible player node.",
+        "runtime_evidence": [
+          "run_playtest",
+          "screenshot",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "player_position_changed",
+          "movement_feedback_shown"
+        ],
+        "telemetry_metrics": [
+          "player_speed"
+        ],
+        "telemetry_states": [],
+        "visible_nodes": [
+          "/root/Main/PlayerMarker"
+        ],
+        "playtest_assertions": [
+          "assert_position_changed",
+          "assert_event_count",
+          "assert_metric_range"
+        ]
+      }
+    },
+    {
+      "id": "experience.cause_effect_readability",
+      "kind": "experience",
+      "label": "Cause-and-effect readability",
+      "required": true,
+      "feature_tags": [
+        "production_quality",
+        "player_feedback",
+        "readability"
+      ],
+      "design_intent": "Make the player able to perceive what caused the feature state change and what changed afterward.",
+      "player_verbs": [
+        "notice",
+        "understand",
+        "respond"
+      ],
+      "system_verbs": [
+        "frame",
+        "sequence",
+        "explain"
+      ],
+      "cards": [
+        {
+          "id": "concept.feedback",
+          "name": "Feedback",
+          "card_type": "concept"
+        },
+        {
+          "id": "evidence.state_changed",
+          "name": "State Changed",
+          "card_type": "evidence_hook"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What state changes when the feature is used?"
+        ],
+        "candidate_transformations": [],
+        "failure_risks": [
+          "failure.unclear_feedback"
+        ],
+        "telemetry_signals": [
+          "state_change_feedback_shown"
+        ],
+        "evidence_hooks": [
+          "evidence.state_changed"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Add readable cause-and-effect feedback so the player can connect the triggering action, state change, and result without reading source code.",
+        "runtime_evidence": [
+          "screenshot",
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "state_change_feedback_shown"
+        ],
+        "telemetry_metrics": [],
+        "telemetry_states": [
+          {
+            "state": "feedback_state",
+            "value": "readable"
+          }
+        ],
+        "visible_nodes": [
+          "/root/Main"
+        ],
+        "playtest_assertions": [
+          "assert_node_exists",
+          "assert_event_count",
+          "assert_state_entered",
+          "screenshot"
+        ]
+      }
+    },
+    {
+      "id": "visual.feedback_effects",
+      "kind": "visual_design",
+      "label": "Visual feedback effects",
+      "required": true,
+      "feature_tags": [
+        "production_quality",
+        "visual_feedback",
+        "juice"
+      ],
+      "design_intent": "Use visual effects, motion, color, or transition treatment to make the feature feel authored instead of placeholder-like.",
+      "player_verbs": [
+        "notice",
+        "feel",
+        "read"
+      ],
+      "system_verbs": [
+        "animate",
+        "highlight",
+        "transition"
+      ],
+      "cards": [
+        {
+          "id": "concept.game_feel",
+          "name": "Game Feel",
+          "card_type": "concept"
+        },
+        {
+          "id": "failure.visual_noise",
+          "name": "Visual Noise",
+          "card_type": "failure_mode"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What feedback makes the result visible, audible, or otherwise legible?"
+        ],
+        "candidate_transformations": [],
+        "failure_risks": [
+          "failure.visual_noise"
+        ],
+        "telemetry_signals": [
+          "visual_feedback_effect_shown"
+        ],
+        "evidence_hooks": []
+      },
+      "evidence_requirements": {
+        "codex_task": "Add at least one authored visual feedback effect for the feature, such as animation, flash, pulse, particle-like motion, color transition, or selected-state highlight.",
+        "runtime_evidence": [
+          "screenshot",
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "visual_feedback_effect_shown"
+        ],
+        "telemetry_metrics": [],
+        "telemetry_states": [],
+        "visible_nodes": [
+          "/root/Main"
+        ],
+        "playtest_assertions": [
+          "assert_node_exists",
+          "assert_event_count",
+          "screenshot"
+        ]
+      }
+    }
+  ],
+  "coverage_requirements": {
+    "required_atom_ids": [
+      "control.player_movement",
+      "experience.cause_effect_readability",
+      "visual.feedback_effects"
+    ],
+    "required_coverage": [
+      "codex_task",
+      "runtime_evidence",
+      "playtest_assertions",
+      "visual_evidence",
+      "player_feedback"
+    ],
+    "block_experiment_validation_when_missing": true
+  },
+  "provenance": {
+    "created_by": {
+      "tool": "sight-creative",
+      "operation": "creative_feature_spec_create"
+    },
+    "source_artifacts": [
+      "brief.json",
+      "precedents.json"
+    ],
+    "generation_method": "deterministic_request_atomizer_with_card_enrichment"
+  },
+  "security": {
+    "runtime_output_is_untrusted": true,
+    "card_text_is_untrusted": true,
+    "allowed_write_roots": [
+      "/design/",
+      "/playtests/",
+      "/.godot_sight/"
+    ]
+  }
+}

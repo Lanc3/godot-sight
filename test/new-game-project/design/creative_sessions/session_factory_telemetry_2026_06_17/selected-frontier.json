@@ -1,0 +1,114 @@
+{
+  "frontier": [
+    {
+      "concept_id": "concept_combine_twin_stick_or_combat_movement_feedback_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.8,
+        "novelty": 0.62,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "safe/high-value"
+    },
+    {
+      "concept_id": "concept_invert_twin_stick_or_combat_movement_cost_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.58,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.86,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.62,
+        "surprise": 0.82
+      },
+      "slot": "high-novelty"
+    },
+    {
+      "concept_id": "concept_repurpose_twin_stick_or_combat_movement_failure_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.58,
+        "generativity": 0.84,
+        "learnability": 0.8,
+        "novelty": 0.86,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.62,
+        "surprise": 0.82
+      },
+      "slot": "transformational"
+    },
+    {
+      "concept_id": "concept_explore_twin_stick_or_combat_movement_control_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.64,
+        "player_value": 0.66,
+        "production_cost": 0.28,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "low-cost prototype"
+    },
+    {
+      "concept_id": "concept_transfer_twin_stick_or_combat_movement_timing_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.6799999999999999,
+        "player_value": 0.72,
+        "production_cost": 0.46,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "high-legibility"
+    },
+    {
+      "concept_id": "concept_low_cost_twin_stick_or_combat_movement_proof_001",
+      "scores": {
+        "coherence": 0.72,
+        "confidence": 0.68,
+        "evidence_strength": 0.82,
+        "feasibility": 0.76,
+        "generativity": 0.68,
+        "learnability": 0.64,
+        "novelty": 0.72,
+        "player_value": 0.66,
+        "production_cost": 0.28,
+        "project_fit": 0.7,
+        "risk": 0.36,
+        "surprise": 0.58
+      },
+      "slot": "high-generativity"
+    }
+  ],
+  "schema_version": "sight.frontier.v1",
+  "session_id": "session_factory_telemetry_2026_06_17"
+}

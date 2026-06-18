@@ -1,0 +1,37 @@
+{
+  "schema_version": "sight.design_space.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "axes": [
+    {
+      "name": "cost timing",
+      "values": [
+        "immediate",
+        "delayed",
+        "conditional"
+      ]
+    },
+    {
+      "name": "enemy interaction",
+      "values": [
+        "avoidance",
+        "bait",
+        "commitment manipulation"
+      ]
+    }
+  ],
+  "constraints": [
+    "single button",
+    "visible in one test scene"
+  ],
+  "assumptions": [
+    "dash is primarily a movement escape",
+    "dash needs a cooldown"
+  ],
+  "open_regions": [
+    "delayed cost",
+    "enemy commitment manipulation"
+  ],
+  "forbidden_regions": [
+    "new dedicated dash modifier button"
+  ]
+}

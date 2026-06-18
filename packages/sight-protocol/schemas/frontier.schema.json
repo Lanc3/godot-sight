@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/frontier.schema.json",
+  "title": "QualityDiversityFrontier",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "frontier"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.frontier.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "frontier": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+name: exp_upgrade_cards_wave
+scene: res://main.tscn
+timeout_ms: 25000
+steps:
+- wait_ms: 150
+- assert_node_exists:
+    path: /root/Main
+- assert_node_exists:
+    path: /root/Main/Enemies/Enemy01
+- assert_node_exists:
+    path: /root/Main/Enemies/Enemy01/HealthText
+- assert_node_exists:
+    path: /root/Main/HUD/XPLabel
+- assert_node_exists:
+    path: /root/Main/HUD/LevelLabel
+- assert_node_exists:
+    path: /root/Main/PlayerMarker
+- assert_node_exists:
+    path: /root/Main/XPDrops/XPDrop01
+- assert_text_contains:
+    path: /root/Main/HUD/XPLabel
+    text: 'XP:'
+- assert_text_contains:
+    path: /root/Main/HUD/LevelLabel
+    text: 'Level: 1'
+- playwrite_replay:
+    file: exp_upgrade_cards_wave.playwrite.yml
+- assert_position_changed:
+    path: /root/Main/PlayerMarker
+    within_ms: 1000
+    min_delta: 6.0
+- assert_text_contains:
+    path: /root/Main/HUD/StatusLabel
+    text: 'Moved: yes'
+- assert_text_contains:
+    path: /root/Main/Enemies/Enemy01/HealthText
+    text: Defeated
+- assert_text_contains:
+    path: /root/Main/XPDrops/XPDrop03/XPText
+    text: collected
+- assert_text_contains:
+    path: /root/Main/HUD/XPLabel
+    text: 'Total: 3'
+- assert_text_contains:
+    path: /root/Main/HUD/LevelLabel
+    text: 'Level: 2'
+- assert_event_count:
+    event: enemy_wave_spawned
+    min: 1
+- assert_event_count:
+    event: enemy_hit
+    min: 3
+- assert_event_count:
+    event: enemy_defeated
+    min: 3
+- assert_event_count:
+    event: xp_picked_up
+    min: 3
+- assert_event_count:
+    event: player_leveled_up
+    min: 1
+- assert_event_count:
+    event: player_position_changed
+    min: 1
+- assert_event_count:
+    event: movement_feedback_shown
+    min: 1
+- assert_event_count:
+    event: feedback_shown
+    min: 1
+- assert_event_sequence:
+    events:
+    - player_position_changed
+    - movement_feedback_shown
+    - enemy_defeated
+    - xp_picked_up
+    - player_leveled_up
+- assert_metric_range:
+    metric: xp_total
+    min: 3
+- assert_metric_range:
+    metric: player_level
+    min: 2
+- assert_metric_range:
+    metric: player_speed
+    min: 1
+- assert_state_entered:
+    state: progression_state
+    value: level_up
+- screenshot:
+    name: after_enemy_xp_level_up
+promotion:
+  source_playwrite: exp_upgrade_cards_wave.playwrite.yml

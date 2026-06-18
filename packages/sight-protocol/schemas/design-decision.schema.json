@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/design-decision.schema.json",
+  "title": "DesignDecision",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "decision_id",
+    "session_id",
+    "experiment_id",
+    "created_at",
+    "status",
+    "accepted_by",
+    "evidence_summary",
+    "reasoning"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "accepted"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "accepted_by": {
+            "const": "human"
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "sight.design_decision.v1"
+    },
+    "decision_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "iterate",
+        "reframe"
+      ]
+    },
+    "accepted_by": {
+      "enum": [
+        "human",
+        "agent_with_policy"
+      ]
+    },
+    "evidence_summary": {
+      "type": "object"
+    },
+    "reasoning": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rejected_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

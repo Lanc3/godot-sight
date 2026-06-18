@@ -1,0 +1,693 @@
+{
+  "matches": [
+    {
+      "card_type": "evidence_hook",
+      "category": "movement",
+      "definition": "Detects that the player moved by a meaningful distance after a movement input or force.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "assert_position_changed",
+        "get_telemetry",
+        "screenshot"
+      ],
+      "id": "evidence.player_position_changed",
+      "name": "Player Position Changed",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_position_changed.json",
+      "score": 8,
+      "telemetry_signals": [
+        "player_position_changed",
+        "player_position_changed_before",
+        "player_position_changed_after",
+        "player_position_changed_feedback",
+        "player_position_changed_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "combat",
+      "definition": "A moving threat or tool that crosses space and asks for aiming, dodging, prediction, or area control.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter projectile during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_combat_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.bad_telegraph",
+        "failure.unfair_punishment",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_telemetry",
+        "run_playtest",
+        "screenshot",
+        "get_logs",
+        "get_logs"
+      ],
+      "id": "pattern.projectile",
+      "name": "Projectile",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__projectile.json",
+      "score": 8,
+      "telemetry_signals": [
+        "projectile_available",
+        "projectile_started",
+        "projectile_completed",
+        "projectile_state_changed",
+        "projectile_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "definition": "Detects pause, idle time, cursor movement, repeated attempts, or delayed response before action.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "playwrite_capture",
+        "playwrite_replay",
+        "playwrite_promote"
+      ],
+      "id": "evidence.player_hesitated",
+      "name": "Player Hesitated",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_hesitated.json",
+      "score": 7,
+      "telemetry_signals": [
+        "player_hesitated",
+        "player_hesitated_before",
+        "player_hesitated_after",
+        "player_hesitated_feedback",
+        "player_hesitated_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "definition": "Detects that an available mechanic was not used when expected.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "playwrite_capture",
+        "playwrite_replay",
+        "playwrite_promote"
+      ],
+      "id": "evidence.player_ignored_mechanic",
+      "name": "Player Ignored Mechanic",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_ignored_mechanic.json",
+      "score": 7,
+      "telemetry_signals": [
+        "player_ignored_mechanic",
+        "player_ignored_mechanic_before",
+        "player_ignored_mechanic_after",
+        "player_ignored_mechanic_feedback",
+        "player_ignored_mechanic_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "feel",
+      "definition": "The player's intended action is blocked, delayed, misread, or contradicted by the control model.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.input_frustration",
+      "name": "Input Frustration",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__input_frustration.json",
+      "score": 7,
+      "telemetry_signals": [
+        "input_frustration_suspected",
+        "input_frustration_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "level_design",
+      "definition": "The player cannot build a reliable spatial model or identify where to go next.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.level_navigation_confusion",
+      "name": "Level Navigation Confusion",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__level_navigation_confusion.json",
+      "score": 7,
+      "telemetry_signals": [
+        "level_navigation_confusion_suspected",
+        "level_navigation_confusion_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "learning",
+      "definition": "Instruction pauses, blocks, or over-explains play in a way that damages flow or agency.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.tutorial_interruption",
+      "name": "Tutorial Interruption",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__tutorial_interruption.json",
+      "score": 7,
+      "telemetry_signals": [
+        "tutorial_interruption_suspected",
+        "tutorial_interruption_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "resource",
+      "definition": "A survivability resource that tracks tolerance for damage, failure, or risk exposure.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter health during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_resource_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.cooldown_opacity",
+        "failure.resource_starvation",
+        "failure.economy_inflation",
+        "failure.no_readable_consequence"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_property",
+        "assert_metric_range",
+        "screenshot",
+        "get_telemetry",
+        "get_logs"
+      ],
+      "id": "pattern.health",
+      "name": "Health",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__health.json",
+      "score": 7,
+      "telemetry_signals": [
+        "health_available",
+        "health_started",
+        "health_completed",
+        "health_state_changed",
+        "health_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "definition": "The player's ability to make choices that reflect style, identity, preference, or interpretation.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.expression",
+      "name": "Expression",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__expression.json",
+      "score": 6,
+      "telemetry_signals": [
+        "expression_introduced",
+        "expression_used",
+        "expression_state_changed",
+        "expression_feedback_shown",
+        "expression_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "ux_feedback",
+      "definition": "Information returned by the game that helps the player understand state, action results, timing, and consequence.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.hidden_state",
+        "failure.unclear_feedback",
+        "failure.bad_onboarding",
+        "failure.text_overload"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.feedback",
+      "name": "Feedback",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__feedback.json",
+      "score": 6,
+      "telemetry_signals": [
+        "feedback_introduced",
+        "feedback_used",
+        "feedback_state_changed",
+        "feedback_feedback_shown",
+        "feedback_loop_impact"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "definition": "Detects a mistake followed by a successful recovery path.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "playwrite_capture",
+        "playwrite_replay",
+        "playwrite_promote"
+      ],
+      "id": "evidence.player_failed_then_recovered",
+      "name": "Player Failed Then Recovered",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_failed_then_recovered.json",
+      "score": 6,
+      "telemetry_signals": [
+        "player_failed_then_recovered",
+        "player_failed_then_recovered_before",
+        "player_failed_then_recovered_after",
+        "player_failed_then_recovered_feedback",
+        "player_failed_then_recovered_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "definition": "Detects that the player voluntarily used an action more than once.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "playwrite_capture",
+        "playwrite_replay",
+        "playwrite_promote"
+      ],
+      "id": "evidence.player_repeated_action",
+      "name": "Player Repeated Action",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_repeated_action.json",
+      "score": 6,
+      "telemetry_signals": [
+        "player_repeated_action",
+        "player_repeated_action_before",
+        "player_repeated_action_after",
+        "player_repeated_action_feedback",
+        "player_repeated_action_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "definition": "Feedback arrives too late to connect cause and effect.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.feedback_delay",
+      "name": "Feedback Delay",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__feedback_delay.json",
+      "score": 6,
+      "telemetry_signals": [
+        "feedback_delay_suspected",
+        "feedback_delay_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "definition": "The game does not clearly communicate the result of player action or state change.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.unclear_feedback",
+      "name": "Unclear Feedback",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__unclear_feedback.json",
+      "score": 6,
+      "telemetry_signals": [
+        "unclear_feedback_suspected",
+        "unclear_feedback_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "systems",
+      "definition": "A rule interaction allows a result that bypasses challenge, economy, progression, or intended constraints.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.unintended_exploit",
+      "name": "Unintended Exploit",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__unintended_exploit.json",
+      "score": 6,
+      "telemetry_signals": [
+        "unintended_exploit_suspected",
+        "unintended_exploit_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "creative_operator",
+      "category": "constraint",
+      "definition": "Limit available controls to produce clarity, tension, accessibility, or expressive reuse.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Telemetry or Playwrite evidence shows different player behavior after the transformation.",
+          "The MDA analysis distinguishes the new dynamics from the original pattern."
+        ],
+        "functional": [
+          "The transformed concept can be implemented as a minimum playable slice.",
+          "The changed assumption appears in a runtime-visible state, input, or interaction.",
+          "Godot Sight can capture at least one before/after evidence artifact."
+        ],
+        "negative_checks": [
+          "Do not accept novelty without value.",
+          "Do not retain transformation if it harms coherence or feedback."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [],
+      "id": "operator.constrain_input",
+      "name": "Constrain Input",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\operators\\operator__constrain_input.json",
+      "score": 6,
+      "telemetry_signals": [
+        "constrain_input_candidate_generated",
+        "constrain_input_experiment_run",
+        "transformed_assumption_observed",
+        "new_player_behavior_observed"
+      ]
+    }
+  ],
+  "near_matches": [
+    "evidence.player_position_changed",
+    "pattern.projectile",
+    "evidence.player_hesitated",
+    "evidence.player_ignored_mechanic",
+    "failure.input_frustration",
+    "failure.level_navigation_confusion",
+    "failure.tutorial_interruption",
+    "pattern.health",
+    "concept.expression",
+    "concept.feedback",
+    "evidence.player_failed_then_recovered",
+    "evidence.player_repeated_action",
+    "failure.feedback_delay",
+    "failure.unclear_feedback",
+    "failure.unintended_exploit",
+    "operator.constrain_input"
+  ],
+  "novelty_risks": [
+    "A screenshot may show feedback while timing, clarity, or context remain poor.",
+    "Telemetry may confirm function without confirming value.",
+    "The event may be emitted even though the player did not perceive it.",
+    "The playtest path may trigger the state but not represent normal player behavior.",
+    "failure.animation_lock_frustration",
+    "failure.bad_onboarding",
+    "failure.bad_telegraph",
+    "failure.complexity_creep"
+  ],
+  "overused_patterns": [],
+  "query": "twin stick shooter enemies health bars xp drops player level up",
+  "schema_version": "sight.precedent_hit.v1",
+  "underexplored_axes": [
+    "constrain_input_candidate_generated",
+    "constrain_input_experiment_run",
+    "expression_feedback_shown",
+    "expression_introduced",
+    "expression_loop_impact",
+    "expression_state_changed",
+    "expression_used",
+    "feedback_delay_observed"
+  ]
+}

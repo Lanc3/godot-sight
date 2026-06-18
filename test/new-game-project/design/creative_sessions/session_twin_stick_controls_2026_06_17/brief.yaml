@@ -1,0 +1,17 @@
+schema_version: sight.design_brief.v1
+session_id: session_twin_stick_controls_2026_06_17
+brief: Add smooth top-down twin-stick shooter controls to the demo scene. The player should move with W, A, S, and D; aim toward the mouse position as the mouse moves; and use right click as the firing/control action.
+target_aesthetics:
+  - immediate
+  - smooth
+  - legible
+  - arcade-ready
+  - testable
+constraints:
+  - Keep the experiment inside the test/new-game-project demo harness.
+  - Use Godot Sight as the runtime evidence layer.
+  - Avoid OS-level or global input capture.
+  - Make movement smooth rather than teleporting.
+non_goals:
+  - Do not build enemies, health, waves, or level progression.
+  - Do not claim the controls feel final without runtime and human play evidence.

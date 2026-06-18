@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/precedent-hit.schema.json",
+  "title": "PrecedentHit",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "query",
+    "near_matches"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.precedent_hit.v1"
+    },
+    "query": {
+      "type": "string"
+    },
+    "near_matches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overused_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "underexplored_axes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "novelty_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

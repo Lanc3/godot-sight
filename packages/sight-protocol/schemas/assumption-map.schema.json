@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/assumption-map.schema.json",
+  "title": "AssumptionMap",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "assumptions"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.assumption_map.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

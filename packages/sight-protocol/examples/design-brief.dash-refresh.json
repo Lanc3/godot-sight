@@ -1,0 +1,17 @@
+{
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "brief": "Make dash more interesting without adding buttons.",
+  "target_aesthetics": [
+    "speed",
+    "tension",
+    "mastery"
+  ],
+  "constraints": [
+    "Do not add new input actions.",
+    "Keep the mechanic testable in a small arena."
+  ],
+  "non_goals": [
+    "Full combat rebalance"
+  ]
+}

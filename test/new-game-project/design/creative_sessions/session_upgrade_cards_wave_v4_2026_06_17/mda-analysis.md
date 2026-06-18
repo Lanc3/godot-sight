@@ -1,0 +1,112 @@
+# MDA Analysis: exp_upgrade_cards_wave_v4
+
+Recommendation: accept
+
+## Mechanics
+- Add visible enemies under a stable scene path so Godot Sight can assert they exist.
+- Let player fire or attack reduce enemy health and mark enemies as defeated.
+- Track XP gained from pickups and expose it through HUD text and telemetry metrics.
+- Increase player level after enough XP is collected and expose the change in HUD and telemetry.
+- Define a deterministic pool of 20 named weapon upgrade cards with distinct effects or readable categories.
+- On each player level-up, present exactly 3 weapon upgrade choices and require one choice before the loop continues.
+- Apply the chosen upgrade to readable weapon stats or behavior and expose the result in HUD and telemetry.
+- Add a simple enemy wave system that spawns a wave, marks it completed when enemies are defeated, and starts a next wave after upgrade choice.
+- Expose stable XP and level HUD text that Godot Sight can assert.
+- Implement smooth player movement with a stable visible player node.
+- Implement right-click fire feedback and connect it to the target interaction.
+- Let nearby player collision or proximity collect XP drops.
+- Define an XP threshold and use the playtest path to reach it deterministically.
+- Spawn visible XP drops from defeated enemies under a stable scene path.
+- Emit telemetry events for enemy_wave_spawned, enemy_hit, enemy_defeated, xp_picked_up, player_leveled_up, upgrade_pool_created, upgrade_choices_presented, upgrade_card_chosen, weapon_upgraded, enemy_wave_started, enemy_wave_completed, feedback_shown, player_position_changed, movement_feedback_shown, right_click_fired, shot_feedback_visible, xp_drop_spawned.
+- Emit telemetry metrics for xp_total, player_level, upgrade_pool_size, upgrade_choices_available, weapon_damage, current_wave, player_speed.
+- Emit telemetry states for progression_state=level_up, upgrade_state=choosing, upgrade_state=chosen, wave_state=active, combat_phase=firing_feedback.
+- Expose stable runtime nodes and HUD text matching the generated playtest assertions.
+- Do not record acceptance until Sight Creative has analyzed Godot Sight evidence and human taste has reviewed accepted directions.
+
+## Observed Dynamics
+- project verifies
+- target scene launches
+- scene tree and screenshot evidence are captured
+- deterministic feature playtest passes
+- feature atom proven: Enemy actor
+- feature atom proven: Enemy damage and defeat
+- feature atom proven: XP resource total
+- feature atom proven: Player level-up
+- feature atom proven: 20-card weapon upgrade pool
+- feature atom proven: Level-up weapon upgrade choice
+- feature atom proven: Chosen weapon upgrade applied
+- feature atom proven: Simple enemy wave system
+- feature atom proven: XP and level HUD feedback
+- feature atom proven: Player movement
+- feature atom proven: Right-click fire
+- feature atom proven: XP pickup
+- feature atom proven: Level threshold
+- feature atom proven: XP drop from defeated enemy
+- telemetry trace collected
+- telemetry event observed: aim_updated
+- telemetry event observed: enemy_defeated
+- telemetry event observed: enemy_hit
+- telemetry event observed: enemy_wave_completed
+- telemetry event observed: enemy_wave_spawned
+- telemetry event observed: enemy_wave_started
+- telemetry event observed: experiment_started
+- telemetry event observed: feedback_shown
+- telemetry event observed: mechanic_triggered
+- telemetry event observed: movement_feedback_shown
+- telemetry event observed: player_leveled_up
+- telemetry event observed: player_position_changed
+- telemetry event observed: right_click_fired
+- telemetry event observed: shot_feedback_visible
+- telemetry event observed: upgrade_card_chosen
+- telemetry event observed: upgrade_choices_presented
+- telemetry event observed: upgrade_pool_created
+- telemetry event observed: weapon_upgraded
+- telemetry event observed: xp_drop_spawned
+- telemetry event observed: xp_picked_up
+- telemetry event: aim_updated
+- telemetry event: enemy_defeated
+- telemetry event: enemy_hit
+- telemetry event: enemy_wave_completed
+- telemetry event: enemy_wave_spawned
+- telemetry event: enemy_wave_started
+- telemetry event: experiment_started
+- telemetry event: feedback_shown
+- telemetry event: mechanic_triggered
+- telemetry event: movement_feedback_shown
+- telemetry event: player_leveled_up
+- telemetry event: player_position_changed
+- telemetry event: right_click_fired
+- telemetry event: shot_feedback_visible
+- telemetry event: upgrade_card_chosen
+- telemetry event: upgrade_choices_presented
+- telemetry event: upgrade_pool_created
+- telemetry event: weapon_upgraded
+- telemetry event: xp_drop_spawned
+- telemetry event: xp_picked_up
+
+## Mismatches
+- Human taste and player-feel still require explicit review before final acceptance.
+
+## Telemetry Coverage
+- Status: success
+- Events: 40
+- Event: aim_updated
+- Event: enemy_defeated
+- Event: enemy_hit
+- Event: enemy_wave_completed
+- Event: enemy_wave_spawned
+- Event: enemy_wave_started
+- Event: experiment_started
+- Event: feedback_shown
+- Event: mechanic_triggered
+- Event: movement_feedback_shown
+- Event: player_leveled_up
+- Event: player_position_changed
+- Event: right_click_fired
+- Event: shot_feedback_visible
+- Event: upgrade_card_chosen
+- Event: upgrade_choices_presented
+- Event: upgrade_pool_created
+- Event: weapon_upgraded
+- Event: xp_drop_spawned
+- Event: xp_picked_up

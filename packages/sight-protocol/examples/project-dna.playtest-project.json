@@ -1,0 +1,18 @@
+{
+  "schema_version": "sight.project_dna.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "project": "packages/examples/playtest_project",
+  "main_scene": "res://main.tscn",
+  "input_actions": [
+    "ui_accept",
+    "ui_left",
+    "ui_right"
+  ],
+  "autoloads": [
+    "GodotSightBridge"
+  ],
+  "design_pillars": [
+    "legible movement",
+    "fast evidence loop"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "card_type",
+    "id",
+    "name",
+    "status",
+    "definition",
+    "source_refs",
+    "review",
+    "category",
+    "why_it_matters",
+    "related_concepts",
+    "design_questions",
+    "common_failure_modes",
+    "creative_operators",
+    "evidence_requirements",
+    "godot_sight_checks",
+    "telemetry_signals",
+    "agent_usage"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "card_type": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "reviewed",
+        "validated",
+        "deprecated"
+      ]
+    },
+    "definition": {
+      "type": "string"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "use"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

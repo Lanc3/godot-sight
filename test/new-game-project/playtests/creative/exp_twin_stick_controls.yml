@@ -1,0 +1,35 @@
+name: exp_twin_stick_controls
+scene: res://main.tscn
+timeout_ms: 10000
+steps:
+  - wait_ms: 100
+  - assert_node_exists:
+      path: /root/Main
+  - assert_node_exists:
+      path: /root/Main/PlayerMarker
+  - assert_node_exists:
+      path: /root/Main/AimLine
+  - assert_text_contains:
+      path: /root/Main/HUD/StatusLabel
+      text: Twin-stick ready
+  - mouse_click:
+      x: 420
+      y: 160
+      button: right
+  - assert_text_contains:
+      path: /root/Main/HUD/FireLabel
+      text: "Shots: 1"
+  - assert_text_contains:
+      path: /root/Main/HUD/AimLabel
+      text: "Aim: 420,160"
+  - assert_event_count:
+      event: right_click_fired
+      min: 1
+  - assert_event_count:
+      event: shot_feedback_visible
+      min: 1
+  - assert_state_entered:
+      state: combat_phase
+      value: firing_feedback
+  - screenshot:
+      name: after_right_click

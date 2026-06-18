@@ -1,0 +1,11 @@
+{
+  "assumptions": [
+    {
+      "claim": "The current project loop is understood enough to mutate safely.",
+      "evidence_hook": "evidence__loop_completed",
+      "id": "asm_primary_loop_known"
+    }
+  ],
+  "schema_version": "sight.assumption_map.v1",
+  "session_id": "session_upgrade_cards_wave_2026_06_17"
+}

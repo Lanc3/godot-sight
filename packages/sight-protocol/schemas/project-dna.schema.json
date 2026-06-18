@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/project-dna.schema.json",
+  "title": "ProjectDNA",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "project"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.project_dna.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "main_scene": {
+      "type": "string"
+    },
+    "input_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "autoloads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "design_pillars": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "sight.mda_analysis.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "experiment_id": "exp_momentum_debt_001",
+  "implemented_mechanics": [
+    "dash adds debt",
+    "debt creates a vulnerable repayment window"
+  ],
+  "observed_dynamics": [
+    "player chains speed into risk",
+    "enemy timing matters more after dash"
+  ],
+  "aesthetic_confidence": {
+    "speed": "runtime verified",
+    "tension": "telemetry pending"
+  },
+  "mismatches": [
+    "repayment feedback is not visible enough"
+  ],
+  "recommendation": "iterate"
+}

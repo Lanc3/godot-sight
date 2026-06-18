@@ -1,0 +1,354 @@
+schema_version: sight.design_experiment.v1
+experiment_id: exp_upgrade_cards_wave
+session_id: session_upgrade_cards_wave_2026_06_17
+concept_id: concept_combine_combat_target_health_bar_level_up_atom_loop_001
+hypothesis: Combine enemy actor, enemy damage and defeat, xp resource total, player
+  level-up, player movement, xp pickup, level threshold, and xp and level hud feedback
+  into one readable loop where combat consequence, reward, pickup, and progression
+  are visible in the same runtime evidence bundle.
+feature_kind: twin_stick_or_combat_movement
+feature_tags:
+- combat_target
+- health_bar
+- level_up
+- movement
+- pickup_resource
+- xp_progression
+feature_spec:
+  path: D:\work\Godot-Sight-Upgrade\godot-sight\test\new-game-project\design\creative_sessions\session_upgrade_cards_wave_2026_06_17\feature-spec.json
+  required_atom_ids:
+  - actor.enemy
+  - mechanic.enemy_damage_defeat
+  - resource.xp
+  - progression.player_level_up
+  - control.player_movement
+  - mechanic.xp_pickup
+  - progression.level_threshold
+  - ui.xp_level_hud
+scene:
+  path: res://main.tscn
+implementation_plan:
+  codex_tasks:
+  - Add visible enemies under a stable scene path so Godot Sight can assert they exist.
+  - Let player fire or attack reduce enemy health and mark enemies as defeated.
+  - Track XP gained from pickups and expose it through HUD text and telemetry metrics.
+  - Increase player level after enough XP is collected and expose the change in HUD
+    and telemetry.
+  - Implement smooth player movement with a stable visible player node.
+  - Let nearby player collision or proximity collect XP drops.
+  - Define an XP threshold and use the playtest path to reach it deterministically.
+  - Expose stable XP and level HUD text that Godot Sight can assert.
+  - Emit telemetry events for enemy_wave_spawned, enemy_hit, enemy_defeated, xp_picked_up,
+    player_leveled_up, player_position_changed, movement_feedback_shown, feedback_shown.
+  - Emit telemetry metrics for xp_total, player_level, player_speed.
+  - Emit telemetry states for progression_state=level_up.
+  - Expose stable runtime nodes and HUD text matching the generated playtest assertions.
+  - Do not record acceptance until Sight Creative has analyzed Godot Sight evidence
+    and human taste has reviewed accepted directions.
+  atom_task_map:
+    actor.enemy: Add visible enemies under a stable scene path so Godot Sight can
+      assert they exist.
+    mechanic.enemy_damage_defeat: Let player fire or attack reduce enemy health and
+      mark enemies as defeated.
+    resource.xp: Track XP gained from pickups and expose it through HUD text and telemetry
+      metrics.
+    progression.player_level_up: Increase player level after enough XP is collected
+      and expose the change in HUD and telemetry.
+    control.player_movement: Implement smooth player movement with a stable visible
+      player node.
+    mechanic.xp_pickup: Let nearby player collision or proximity collect XP drops.
+    progression.level_threshold: Define an XP threshold and use the playtest path
+      to reach it deterministically.
+    ui.xp_level_hud: Expose stable XP and level HUD text that Godot Sight can assert.
+runtime_evidence:
+  verify_project: true
+  run_scene: true
+  scene_tree: true
+  screenshot: true
+  run_playtest: true
+  get_logs: true
+  get_telemetry: true
+telemetry_requirements:
+  required_events: &id001
+  - experiment_started
+  - mechanic_triggered
+  - feedback_shown
+  - enemy_wave_spawned
+  - enemy_hit
+  - enemy_defeated
+  - xp_picked_up
+  - player_leveled_up
+  - player_position_changed
+  - movement_feedback_shown
+  deferred_if_unavailable: true
+evidence_contract:
+  telemetry_required: true
+  telemetry_events: *id001
+  telemetry_metrics:
+  - xp_total
+  - player_level
+  - player_speed
+  telemetry_states:
+  - state: progression_state
+    value: level_up
+  required_nodes:
+  - /root/Main
+  - /root/Main/Enemies/Enemy01
+  - /root/Main/Enemies/Enemy01/HealthText
+  - /root/Main/HUD/XPLabel
+  - /root/Main/HUD/LevelLabel
+  - /root/Main/PlayerMarker
+  - /root/Main/XPDrops/XPDrop01
+  required_claims: &id002
+  - project verifies
+  - target scene launches
+  - scene tree and screenshot evidence are captured
+  - deterministic feature playtest passes
+  - 'feature atom proven: Enemy actor'
+  - 'feature atom proven: Enemy damage and defeat'
+  - 'feature atom proven: XP resource total'
+  - 'feature atom proven: Player level-up'
+  - 'feature atom proven: Player movement'
+  - 'feature atom proven: XP pickup'
+  - 'feature atom proven: Level threshold'
+  - 'feature atom proven: XP and level HUD feedback'
+  failure_criteria: &id003
+  - project fails to verify
+  - target scene fails to launch
+  - playtest does not assert every required FeatureSpec atom
+  - telemetry is missing for a dynamic FeatureSpec atom
+  - runtime evidence contradicts the requested feature behavior
+  knowledge_refs:
+  - pattern.weak_point
+  - pattern.wave_defense
+  - evidence.enemy_state_changed
+  - failure.enemy_sameness
+  - pattern.fog_of_war
+  - evidence.enemy_reacted
+  - evidence.damage_dealt
+  - concept.state
+  - concept.progression_loop
+  - concept.reward
+  - pattern.projectile
+  - failure.no_readable_consequence
+  - concept.meaningful_choice
+  - concept.resource
+  - concept.source
+  - concept.sink
+  - evidence.resource_gained
+  - failure.resource_starvation
+  - failure.unintended_exploit
+  - pattern.upgrade
+  - evidence.state_changed
+  - failure.power_creep
+  - failure.weak_reward
+  - pattern.sprint
+  - concept.game_feel
+  - evidence.player_position_changed
+  - failure.input_frustration
+  - pattern.resource_gathering
+  - failure.mechanic_ignored
+  - concept.difficulty_curve
+  - evidence.meter_changed
+  - failure.progression_dead_end
+  - concept.feedback
+  - concept.legibility
+  - evidence.ui_text_visible
+  - evidence.feedback_shown
+  - failure.ui_clutter
+  evidence_hooks:
+  - evidence.enemy_state_changed
+  - evidence.enemy_reacted
+  - evidence.damage_dealt
+  - evidence.resource_gained
+  - evidence.state_changed
+  - evidence.player_position_changed
+  - evidence.meter_changed
+  - evidence.ui_text_visible
+  - evidence.feedback_shown
+  failure_modes:
+  - A screenshot may show feedback while timing, clarity, or context remain poor.
+  - Telemetry may confirm function without confirming value.
+  - The event may be emitted even though the player did not perceive it.
+  - The playtest path may trigger the state but not represent normal player behavior.
+  - failure.animation_lock_frustration
+  - failure.bad_telegraph
+  - failure.complexity_creep
+  - failure.degenerate_strategy
+  - failure.dominant_strategy
+  - failure.economy_inflation
+  - failure.bad_onboarding
+spec_coverage:
+  status: covered
+  atoms:
+    actor.enemy:
+      status: covered
+      missing: []
+      label: Enemy actor
+      codex_task: Add visible enemies under a stable scene path so Godot Sight can
+        assert they exist.
+      playtest_assertions:
+      - assert_node_exists
+      telemetry_events:
+      - enemy_wave_spawned
+      visible_nodes:
+      - /root/Main/Enemies/Enemy01
+    mechanic.enemy_damage_defeat:
+      status: covered
+      missing: []
+      label: Enemy damage and defeat
+      codex_task: Let player fire or attack reduce enemy health and mark enemies as
+        defeated.
+      playtest_assertions:
+      - playwrite_replay
+      - assert_text_contains
+      - assert_event_count
+      telemetry_events:
+      - enemy_defeated
+      - enemy_hit
+      visible_nodes:
+      - /root/Main/Enemies/Enemy01/HealthText
+    resource.xp:
+      status: covered
+      missing: []
+      label: XP resource total
+      codex_task: Track XP gained from pickups and expose it through HUD text and
+        telemetry metrics.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_metric_range
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/HUD/XPLabel
+    progression.player_level_up:
+      status: covered
+      missing: []
+      label: Player level-up
+      codex_task: Increase player level after enough XP is collected and expose the
+        change in HUD and telemetry.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_event_count
+      - assert_metric_range
+      - assert_state_entered
+      telemetry_events:
+      - player_leveled_up
+      visible_nodes:
+      - /root/Main/HUD/LevelLabel
+    control.player_movement:
+      status: covered
+      missing: []
+      label: Player movement
+      codex_task: Implement smooth player movement with a stable visible player node.
+      playtest_assertions:
+      - assert_position_changed
+      - assert_event_count
+      - assert_metric_range
+      telemetry_events:
+      - movement_feedback_shown
+      - player_position_changed
+      visible_nodes:
+      - /root/Main/PlayerMarker
+    mechanic.xp_pickup:
+      status: covered
+      missing: []
+      label: XP pickup
+      codex_task: Let nearby player collision or proximity collect XP drops.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_event_count
+      - assert_metric_range
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/XPDrops/XPDrop01
+    progression.level_threshold:
+      status: covered
+      missing: []
+      label: Level threshold
+      codex_task: Define an XP threshold and use the playtest path to reach it deterministically.
+      playtest_assertions:
+      - assert_metric_range
+      - assert_text_contains
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/HUD/XPLabel
+    ui.xp_level_hud:
+      status: covered
+      missing: []
+      label: XP and level HUD feedback
+      codex_task: Expose stable XP and level HUD text that Godot Sight can assert.
+      playtest_assertions:
+      - assert_text_contains
+      telemetry_events:
+      - feedback_shown
+      visible_nodes:
+      - /root/Main/HUD/LevelLabel
+      - /root/Main/HUD/XPLabel
+  missing_required_atoms: []
+knowledge_refs:
+- pattern.weak_point
+- pattern.wave_defense
+- evidence.enemy_state_changed
+- failure.enemy_sameness
+- pattern.fog_of_war
+- evidence.enemy_reacted
+- evidence.damage_dealt
+- concept.state
+- concept.progression_loop
+- concept.reward
+- pattern.projectile
+- failure.no_readable_consequence
+- concept.meaningful_choice
+- concept.resource
+- concept.source
+- concept.sink
+- evidence.resource_gained
+- failure.resource_starvation
+- failure.unintended_exploit
+- pattern.upgrade
+- evidence.state_changed
+- failure.power_creep
+- failure.weak_reward
+- pattern.sprint
+- concept.game_feel
+- evidence.player_position_changed
+- failure.input_frustration
+- pattern.resource_gathering
+- failure.mechanic_ignored
+- concept.difficulty_curve
+- evidence.meter_changed
+- failure.progression_dead_end
+- concept.feedback
+- concept.legibility
+- evidence.ui_text_visible
+- evidence.feedback_shown
+- failure.ui_clutter
+evidence_hooks:
+- evidence.enemy_state_changed
+- evidence.enemy_reacted
+- evidence.damage_dealt
+- evidence.resource_gained
+- evidence.state_changed
+- evidence.player_position_changed
+- evidence.meter_changed
+- evidence.ui_text_visible
+- evidence.feedback_shown
+provenance:
+  created_by:
+    tool: sight-creative
+    operation: creative_experiment_compile
+  source_artifacts:
+  - brief.json
+  - feature-spec.json
+  - candidates.json
+  - selected-frontier.json
+success_criteria:
+  functional: *id002
+failure_criteria: *id003
+reframe_triggers:
+- runtime evidence contradicts the hypothesis
+- functional evidence passes but the requested player behavior is only proven by proxy
+- human play evidence rejects the direction

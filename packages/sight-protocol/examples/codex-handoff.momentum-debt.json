@@ -1,0 +1,17 @@
+{
+  "schema_version": "sight.codex_handoff.v1",
+  "experiment_id": "exp_momentum_debt_001",
+  "tasks": [
+    "Implement a dash debt meter in the experiment scene.",
+    "Emit telemetry when debt is added and repaid.",
+    "Add a playtest skeleton for dash position change."
+  ],
+  "files_expected": [
+    "experiments/momentum_debt/MomentumDebtArena.tscn",
+    "playtests/creative/exp_momentum_debt_001.yml"
+  ],
+  "tests_expected": [
+    "godot-sight verify",
+    "godot-sight playtest"
+  ]
+}

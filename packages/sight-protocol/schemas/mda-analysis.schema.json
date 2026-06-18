@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/mda-analysis.schema.json",
+  "title": "MDAAnalysis",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "experiment_id",
+    "recommendation"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.mda_analysis.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "implemented_mechanics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_dynamics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aesthetic_confidence": {
+      "type": "object"
+    },
+    "mismatches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "enum": [
+        "accept",
+        "reject",
+        "iterate",
+        "reframe"
+      ]
+    }
+  }
+}

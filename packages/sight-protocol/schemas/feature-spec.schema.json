@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/feature-spec.schema.json",
+  "title": "FeatureSpec",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "source_brief",
+    "feature_tags",
+    "atoms",
+    "coverage_requirements",
+    "provenance",
+    "security"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.feature_spec.v1"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_brief": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "feature_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "quality_profile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "required_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "invariant": {
+          "type": "string"
+        }
+      }
+    },
+    "atoms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "required",
+          "feature_tags",
+          "cards",
+          "card_guidance",
+          "evidence_requirements"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "actor",
+              "control",
+              "mechanic",
+              "resource",
+              "progression",
+              "ui_feedback",
+              "content",
+              "system",
+              "experience",
+              "visual_design",
+              "ux",
+              "polish",
+              "evidence"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "feature_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "card_type"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "card_type": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "card_guidance": {
+            "type": "object"
+          },
+          "evidence_requirements": {
+            "type": "object",
+            "required": [
+              "codex_task",
+              "runtime_evidence",
+              "playtest_assertions"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "codex_task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "runtime_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "telemetry_events": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "telemetry_metrics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "telemetry_states": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "visible_nodes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "playtest_assertions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage_requirements": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "security": {
+      "type": "object"
+    }
+  }
+}

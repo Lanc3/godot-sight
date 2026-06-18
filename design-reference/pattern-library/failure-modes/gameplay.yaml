@@ -1,0 +1,35 @@
+failure_modes:
+  - id: failure.dominant_strategy
+    name: Dominant strategy
+    description: One option is so strong that other systems become irrelevant.
+    detection:
+      - telemetry shows repeated use of one verb
+      - player ignores alternatives
+      - win rate high with low variation
+    mitigations:
+      - add situational counters
+      - make cost contextual
+      - improve reward for alternatives
+
+  - id: failure.illegible_state
+    name: Illegible state
+    description: Player cannot understand what state changed or why.
+    detection:
+      - repeated idle time after state change
+      - player fails to repeat mechanic
+      - post-play explanation incorrect
+    mitigations:
+      - stronger visual feedback
+      - audio cue
+      - tutorial affordance
+      - reduce simultaneous state changes
+
+  - id: failure.false_novelty
+    name: False novelty
+    description: Idea sounds novel in prose but plays like a common pattern.
+    detection:
+      - precedent comparison finds near match
+      - runtime behavior maps to common pattern
+    mitigations:
+      - identify deeper structural change
+      - transform assumption rather than reskin mechanic

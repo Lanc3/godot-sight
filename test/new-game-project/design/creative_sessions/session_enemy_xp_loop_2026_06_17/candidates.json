@@ -1,0 +1,514 @@
+{
+  "concepts": [
+    {
+      "broken_assumptions": [],
+      "core_change": "Combine independent movement, aim, and fire with persistent feedback so the player can read action, consequence, and recovery in one scene state.",
+      "creative_operators": [
+        "combine_mechanics"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_combine_twin_stick_or_combat_movement_feedback_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "legibility",
+          "control",
+          "responsiveness"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Combine independent movement, aim, and fire with persistent feedback so the player can read action, consequence, and recovery in one scene state."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "move",
+        "read",
+        "respond"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "legibility",
+        "control",
+        "responsiveness"
+      ],
+      "title": "Twin-Stick Control Feedback Coupling"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Explore input timing, hold duration, feedback persistence, and recovery windows for independent movement, aim, and fire.",
+      "creative_operators": [
+        "constraint_injection",
+        "test game only; do not edit Godot Sight"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_explore_twin_stick_or_combat_movement_control_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "mastery",
+          "clarity",
+          "control"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Explore input timing, hold duration, feedback persistence, and recovery windows for independent movement, aim, and fire."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "press",
+        "hold",
+        "move"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "mastery",
+        "clarity",
+        "control"
+      ],
+      "title": "Twin-Stick Control Control Envelope"
+    },
+    {
+      "broken_assumptions": [
+        "assumption_inversion"
+      ],
+      "core_change": "Invert one assumption: successful independent movement, aim, and fire creates a readable future cost or enemy/player state change.",
+      "creative_operators": [
+        "assumption_inversion",
+        "The current project loop is understood enough to mutate safely."
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_invert_twin_stick_or_combat_movement_cost_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "tension",
+          "mastery",
+          "control"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Invert one assumption: successful independent movement, aim, and fire creates a readable future cost or enemy/player state change."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "move",
+        "commit",
+        "recover"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "tension",
+        "mastery",
+        "control"
+      ],
+      "title": "Twin-Stick Control Consequence Inversion"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Transfer timing pressure from another pattern into independent movement, aim, and fire so the feature creates a deliberate beat, not just a state toggle.",
+      "creative_operators": [
+        "mechanic_transfer"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_transfer_twin_stick_or_combat_movement_timing_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "surprise",
+          "mastery",
+          "control"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Transfer timing pressure from another pattern into independent movement, aim, and fire so the feature creates a deliberate beat, not just a state toggle."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "move",
+        "time",
+        "counter"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "surprise",
+        "mastery",
+        "control"
+      ],
+      "title": "Twin-Stick Control Timing Transfer"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Repurpose the most likely failure mode into a visible rule: if independent movement, aim, and fire is unclear, make its feedback or recovery state the playable object.",
+      "creative_operators": [
+        "failure_mode_repurposing"
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_repurpose_twin_stick_or_combat_movement_failure_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "tension",
+          "agency",
+          "legibility"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Repurpose the most likely failure mode into a visible rule: if independent movement, aim, and fire is unclear, make its feedback or recovery state the playable object."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "move",
+        "notice",
+        "adapt"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "tension",
+        "agency",
+        "legibility"
+      ],
+      "title": "Twin-Stick Control Failure Repurpose"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Build the smallest playable slice that proves independent movement, aim, and fire through one deterministic playtest, screenshot, and evidence bundle.",
+      "creative_operators": [
+        "exploratory_generation"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.player_position_changed",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "evidence.player_failed_then_recovered",
+        "evidence.player_repeated_action"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "failure.feedback_delay",
+        "failure.unclear_feedback",
+        "failure.unintended_exploit"
+      ],
+      "id": "concept_low_cost_twin_stick_or_combat_movement_proof_001",
+      "knowledge_refs": [
+        "evidence.player_position_changed",
+        "pattern.projectile",
+        "evidence.player_hesitated",
+        "evidence.player_ignored_mechanic",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion",
+        "failure.tutorial_interruption",
+        "pattern.health",
+        "concept.expression",
+        "concept.feedback"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "learnability",
+          "confidence",
+          "control"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Build the smallest playable slice that proves independent movement, aim, and fire through one deterministic playtest, screenshot, and evidence bundle."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.projectile",
+        "pattern.health"
+      ],
+      "player_verbs": [
+        "move",
+        "observe",
+        "assert"
+      ],
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "failure.input_frustration",
+        "failure.level_navigation_confusion"
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_loop_2026_06_17",
+      "target_aesthetics": [
+        "learnability",
+        "confidence",
+        "control"
+      ],
+      "title": "Twin-Stick Control Runtime Proof Slice"
+    }
+  ],
+  "schema_version": "sight.concept_candidates.v1",
+  "session_id": "session_enemy_xp_loop_2026_06_17"
+}

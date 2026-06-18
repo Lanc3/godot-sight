@@ -1,0 +1,60 @@
+{
+  "schema_version": "sight.design_space.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "axes": [
+    {
+      "name": "movement feel",
+      "values": [
+        "snappy acceleration",
+        "smooth acceleration",
+        "heavy drift"
+      ]
+    },
+    {
+      "name": "aim feedback",
+      "values": [
+        "player rotation only",
+        "aim line",
+        "reticle plus aim line"
+      ]
+    },
+    {
+      "name": "right click meaning",
+      "values": [
+        "fire tap",
+        "fire pulse",
+        "short commitment"
+      ]
+    },
+    {
+      "name": "evidence strategy",
+      "values": [
+        "scene tree state",
+        "HUD assertion",
+        "Playwrite replay",
+        "screenshot"
+      ]
+    }
+  ],
+  "constraints": [
+    "must work in the empty demo harness",
+    "must use W/A/S/D, mouse movement, and right click",
+    "must be verifiable through Godot Sight",
+    "must not add OS-level input capture"
+  ],
+  "assumptions": [
+    "smooth acceleration will read better than teleporting or instant stepping",
+    "right-click feedback can be meaningful before enemies exist",
+    "HUD state is acceptable as test-facing evidence in this harness"
+  ],
+  "open_regions": [
+    "heavier movement inertia",
+    "right-click recoil or commitment",
+    "enemy or target response after the control baseline is proven"
+  ],
+  "forbidden_regions": [
+    "untestable feel claims",
+    "global input capture",
+    "combat systems that obscure the control experiment"
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "schema_version": "sight.feature_spec.v1",
+  "session_id": "session_enemy_xp_loop_2026_06_17",
+  "source_brief": "Update the twin-stick shooter with enemies that have visible health bars, drop XP when defeated, and let the player pick up enough XP to level up.",
+  "created_at": "2026-06-17T00:00:00Z",
+  "feature_tags": [
+    "combat_target",
+    "health_bar",
+    "loot_drop",
+    "pickup_resource",
+    "xp_progression",
+    "level_up"
+  ],
+  "atoms": [
+    {
+      "id": "actor.enemy",
+      "kind": "actor",
+      "label": "Enemy actor",
+      "required": true,
+      "feature_tags": [
+        "combat_target"
+      ],
+      "cards": [
+        {
+          "id": "evidence.enemy_state_changed",
+          "card_type": "evidence_hook",
+          "name": "Enemy State Changed"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What player problem does the enemy actor solve or create?"
+        ],
+        "failure_risks": [
+          "failure.enemy_sameness"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Add visible enemies under a stable scene path so Godot Sight can assert they exist.",
+        "runtime_evidence": [
+          "scene_tree",
+          "screenshot",
+          "run_playtest"
+        ],
+        "telemetry_events": [
+          "enemy_wave_spawned"
+        ],
+        "visible_nodes": [
+          "/root/Main/Enemies/Enemy01"
+        ],
+        "playtest_assertions": [
+          "assert_node_exists"
+        ]
+      }
+    },
+    {
+      "id": "ui.enemy_health_bar",
+      "kind": "ui_feedback",
+      "label": "Visible enemy health bar",
+      "required": true,
+      "feature_tags": [
+        "health_bar"
+      ],
+      "cards": [
+        {
+          "id": "pattern.health",
+          "card_type": "pattern",
+          "name": "Health"
+        },
+        {
+          "id": "failure.unclear_feedback",
+          "card_type": "failure_mode",
+          "name": "Unclear Feedback"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What feedback makes the result visible, audible, or otherwise legible?"
+        ],
+        "candidate_transformations": [
+          "Combine health with a resource, UI pattern, enemy behavior, or progression rule."
+        ],
+        "failure_risks": [
+          "failure.unclear_feedback"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Add visible enemy health bars or health text that updates when enemies are hit or defeated.",
+        "runtime_evidence": [
+          "scene_tree",
+          "screenshot",
+          "run_playtest"
+        ],
+        "telemetry_events": [
+          "enemy_hit"
+        ],
+        "visible_nodes": [
+          "/root/Main/Enemies/Enemy01/HealthText"
+        ],
+        "playtest_assertions": [
+          "assert_text_contains"
+        ]
+      }
+    },
+    {
+      "id": "mechanic.enemy_damage_defeat",
+      "kind": "mechanic",
+      "label": "Enemy damage and defeat",
+      "required": true,
+      "feature_tags": [
+        "combat_target"
+      ],
+      "cards": [
+        {
+          "id": "evidence.damage_dealt",
+          "card_type": "evidence_hook",
+          "name": "Damage Dealt"
+        },
+        {
+          "id": "evidence.enemy_state_changed",
+          "card_type": "evidence_hook",
+          "name": "Enemy State Changed"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What state changes when damage is used?"
+        ],
+        "failure_risks": [
+          "failure.no_readable_consequence"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Let player fire or attack reduce enemy health and mark enemies as defeated.",
+        "runtime_evidence": [
+          "run_playtest",
+          "screenshot",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "enemy_hit",
+          "enemy_defeated"
+        ],
+        "visible_nodes": [
+          "/root/Main/Enemies/Enemy01/HealthText"
+        ],
+        "playtest_assertions": [
+          "playwrite_replay",
+          "assert_text_contains",
+          "assert_event_count"
+        ]
+      }
+    },
+    {
+      "id": "mechanic.xp_drop",
+      "kind": "mechanic",
+      "label": "XP drop from defeated enemy",
+      "required": true,
+      "feature_tags": [
+        "loot_drop",
+        "xp_progression"
+      ],
+      "cards": [
+        {
+          "id": "pattern.loot_drop",
+          "card_type": "pattern",
+          "name": "Loot Drop"
+        },
+        {
+          "id": "concept.reward",
+          "card_type": "concept",
+          "name": "Reward"
+        },
+        {
+          "id": "failure.weak_reward",
+          "card_type": "failure_mode",
+          "name": "Weak Reward"
+        }
+      ],
+      "card_guidance": {
+        "candidate_transformations": [
+          "Combine loot drop with a resource, UI pattern, enemy behavior, or progression rule."
+        ],
+        "failure_risks": [
+          "failure.weak_reward",
+          "failure.unintended_exploit"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Spawn visible XP drops from defeated enemies under a stable scene path.",
+        "runtime_evidence": [
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "xp_drop_spawned"
+        ],
+        "visible_nodes": [
+          "/root/Main/XPDrops/XPDrop01"
+        ],
+        "playtest_assertions": [
+          "assert_node_exists",
+          "assert_event_count"
+        ]
+      }
+    },
+    {
+      "id": "mechanic.xp_pickup",
+      "kind": "mechanic",
+      "label": "XP pickup",
+      "required": true,
+      "feature_tags": [
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "cards": [
+        {
+          "id": "evidence.resource_gained",
+          "card_type": "evidence_hook",
+          "name": "Resource Gained"
+        },
+        {
+          "id": "concept.resource",
+          "card_type": "concept",
+          "name": "Resource"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "Which player verb, state, loop, or feedback channel does resource modify?"
+        ],
+        "failure_risks": [
+          "failure.mechanic_ignored"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Let nearby player collision or proximity collect XP drops.",
+        "runtime_evidence": [
+          "run_playtest",
+          "screenshot",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "xp_picked_up"
+        ],
+        "telemetry_metrics": [
+          "xp_total"
+        ],
+        "visible_nodes": [
+          "/root/Main/XPDrops/XPDrop01"
+        ],
+        "playtest_assertions": [
+          "assert_text_contains",
+          "assert_event_count",
+          "assert_metric_range"
+        ]
+      }
+    },
+    {
+      "id": "resource.xp",
+      "kind": "resource",
+      "label": "XP resource total",
+      "required": true,
+      "feature_tags": [
+        "xp_progression",
+        "pickup_resource"
+      ],
+      "cards": [
+        {
+          "id": "concept.resource",
+          "card_type": "concept",
+          "name": "Resource"
+        },
+        {
+          "id": "concept.source",
+          "card_type": "concept",
+          "name": "Source"
+        },
+        {
+          "id": "concept.sink",
+          "card_type": "concept",
+          "name": "Sink"
+        },
+        {
+          "id": "failure.resource_starvation",
+          "card_type": "failure_mode",
+          "name": "Resource Starvation"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "What evidence would show that this concept improved the target player experience?"
+        ],
+        "failure_risks": [
+          "failure.resource_starvation",
+          "failure.unintended_exploit"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Track XP gained from pickups and expose it through HUD text and telemetry metrics.",
+        "runtime_evidence": [
+          "screenshot",
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "xp_picked_up"
+        ],
+        "telemetry_metrics": [
+          "xp_total"
+        ],
+        "visible_nodes": [
+          "/root/Main/HUD/XPLabel"
+        ],
+        "playtest_assertions": [
+          "assert_text_contains",
+          "assert_metric_range"
+        ]
+      }
+    },
+    {
+      "id": "progression.level_threshold",
+      "kind": "progression",
+      "label": "Level threshold",
+      "required": true,
+      "feature_tags": [
+        "level_up",
+        "xp_progression"
+      ],
+      "cards": [
+        {
+          "id": "concept.progression_loop",
+          "card_type": "concept",
+          "name": "Progression Loop"
+        }
+      ],
+      "card_guidance": {
+        "design_questions": [
+          "How does this pattern participate in the core gameplay loop?"
+        ],
+        "failure_risks": [
+          "failure.progression_dead_end"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Define an XP threshold and use the playtest path to reach it deterministically.",
+        "runtime_evidence": [
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "xp_picked_up"
+        ],
+        "telemetry_metrics": [
+          "xp_total"
+        ],
+        "visible_nodes": [
+          "/root/Main/HUD/XPLabel"
+        ],
+        "playtest_assertions": [
+          "assert_metric_range",
+          "assert_text_contains"
+        ]
+      }
+    },
+    {
+      "id": "progression.player_level_up",
+      "kind": "progression",
+      "label": "Player level-up",
+      "required": true,
+      "feature_tags": [
+        "level_up",
+        "xp_progression"
+      ],
+      "cards": [
+        {
+          "id": "concept.progression_loop",
+          "card_type": "concept",
+          "name": "Progression Loop"
+        },
+        {
+          "id": "pattern.upgrade",
+          "card_type": "pattern",
+          "name": "Upgrade"
+        }
+      ],
+      "card_guidance": {
+        "failure_risks": [
+          "failure.power_creep",
+          "failure.weak_reward"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Increase player level after enough XP is collected and expose the change in HUD and telemetry.",
+        "runtime_evidence": [
+          "screenshot",
+          "run_playtest",
+          "get_telemetry"
+        ],
+        "telemetry_events": [
+          "player_leveled_up"
+        ],
+        "telemetry_metrics": [
+          "player_level"
+        ],
+        "telemetry_states": [
+          {
+            "state": "progression_state",
+            "value": "level_up"
+          }
+        ],
+        "visible_nodes": [
+          "/root/Main/HUD/LevelLabel"
+        ],
+        "playtest_assertions": [
+          "assert_text_contains",
+          "assert_event_count",
+          "assert_metric_range",
+          "assert_state_entered"
+        ]
+      }
+    },
+    {
+      "id": "ui.xp_level_hud",
+      "kind": "ui_feedback",
+      "label": "XP and level HUD feedback",
+      "required": true,
+      "feature_tags": [
+        "xp_progression",
+        "level_up"
+      ],
+      "cards": [
+        {
+          "id": "concept.feedback",
+          "card_type": "concept",
+          "name": "Feedback"
+        },
+        {
+          "id": "evidence.ui_text_visible",
+          "card_type": "evidence_hook",
+          "name": "UI Text Visible"
+        }
+      ],
+      "card_guidance": {
+        "failure_risks": [
+          "failure.ui_clutter",
+          "failure.unclear_feedback"
+        ]
+      },
+      "evidence_requirements": {
+        "codex_task": "Expose stable XP and level HUD text that Godot Sight can assert.",
+        "runtime_evidence": [
+          "scene_tree",
+          "screenshot",
+          "run_playtest"
+        ],
+        "telemetry_events": [
+          "feedback_shown"
+        ],
+        "visible_nodes": [
+          "/root/Main/HUD/XPLabel",
+          "/root/Main/HUD/LevelLabel"
+        ],
+        "playtest_assertions": [
+          "assert_text_contains"
+        ]
+      }
+    }
+  ],
+  "coverage_requirements": {
+    "required_atom_ids": [
+      "actor.enemy",
+      "ui.enemy_health_bar",
+      "mechanic.enemy_damage_defeat",
+      "mechanic.xp_drop",
+      "mechanic.xp_pickup",
+      "resource.xp",
+      "progression.level_threshold",
+      "progression.player_level_up",
+      "ui.xp_level_hud"
+    ],
+    "required_coverage": [
+      "codex_task",
+      "runtime_evidence",
+      "playtest_assertions"
+    ],
+    "block_experiment_validation_when_missing": true
+  },
+  "provenance": {
+    "created_by": {
+      "tool": "sight-creative",
+      "operation": "creative_feature_spec_create"
+    },
+    "source_artifacts": [
+      "brief.json",
+      "precedents.json"
+    ],
+    "generation_method": "deterministic_request_atomizer_with_card_enrichment"
+  },
+  "security": {
+    "runtime_output_is_untrusted": true,
+    "card_text_is_untrusted": true,
+    "allowed_write_roots": [
+      "/design/",
+      "/playtests/",
+      "/.godot_sight/"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "godot-sight": {
+      "command": "node",
+      "args": ["D:\\work\\Godot-Sight-Upgrade\\godot-sight\\packages\\mcp-server\\src\\server.js"],
+      "cwd": "D:\\work\\Godot-Sight-Upgrade\\godot-sight"
+    },
+    "sight-creative": {
+      "command": "node",
+      "args": ["D:\\work\\Godot-Sight-Upgrade\\godot-sight\\packages\\creative-mcp-server\\src\\server.js"],
+      "cwd": "D:\\work\\Godot-Sight-Upgrade\\godot-sight"
+    }
+  }
+}

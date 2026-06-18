@@ -1,0 +1,14 @@
+{
+  "schema_version": "sight.evaluation_matrix.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "evaluations": [
+    {
+      "concept_id": "concept_momentum_debt_001",
+      "novelty": 0.82,
+      "player_value": 0.76,
+      "feasibility": 0.68,
+      "risk": 0.42,
+      "confidence": 0.61
+    }
+  ]
+}

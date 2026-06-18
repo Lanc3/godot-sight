@@ -1,0 +1,125 @@
+{
+  "schema_version": "sight.design.concept_card.v1",
+  "card_type": "concept",
+  "id": "concept.economy",
+  "name": "Economy",
+  "category": "systems",
+  "status": "draft",
+  "definition": "A network of sources, sinks, conversions, scarcity, rewards, and tradeoffs that governs resources.",
+  "why_it_matters": [
+    "Helps the agent reason about economy as a design object rather than a vague feature request.",
+    "Supports design-space mapping, assumption mining, and evaluation before implementation.",
+    "Connects abstract design intent to testable runtime evidence inside Godot."
+  ],
+  "related_concepts": [
+    "concept.challenge",
+    "concept.degenerate_strategy",
+    "concept.feedback",
+    "concept.core_gameplay_loop",
+    "concept.fellowship"
+  ],
+  "design_questions": [
+    "What role does economy play in the current project DNA?",
+    "Which player verb, state, loop, or feedback channel does economy modify?",
+    "What assumption would be broken if this concept were transformed?",
+    "What evidence would show that this concept improved the target player experience?",
+    "What failure mode would make this concept harmful or irrelevant?"
+  ],
+  "common_failure_modes": [
+    "failure.dominant_strategy",
+    "failure.degenerate_strategy",
+    "failure.economy_inflation",
+    "failure.resource_starvation"
+  ],
+  "creative_operators": {
+    "combinational": [
+      "Combine economy with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+      "Pair economy with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+    ],
+    "exploratory": [
+      "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+      "Generate low-cost and high-risk variants to expose the shape of the design space."
+    ],
+    "transformational": [
+      "Change what economy means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+      "Invert a hidden assumption and ask what new core loop emerges."
+    ]
+  },
+  "evidence_requirements": {
+    "functional": [
+      "The relevant object, UI, input, or system exists at runtime.",
+      "A player action or game event changes state in a way connected to this concept.",
+      "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+    ],
+    "experiential_proxy": [
+      "The player can understand what changed without reading implementation notes.",
+      "Telemetry or Playwrite evidence shows the player responding to the concept.",
+      "The concept affects the intended mechanics-dynamics-aesthetics chain."
+    ],
+    "negative_checks": [
+      "No new runtime errors appear in logs.",
+      "The concept does not create a dominant or degenerate strategy.",
+      "The concept does not obscure feedback, UI state, or player agency."
+    ]
+  },
+  "godot_sight_checks": [
+    "verify_project",
+    "run_scene",
+    "get_scene_tree",
+    "screenshot",
+    "run_playtest",
+    "get_logs",
+    "get_telemetry",
+    "playwrite_capture"
+  ],
+  "telemetry_signals": [
+    "economy_introduced",
+    "economy_used",
+    "economy_state_changed",
+    "economy_feedback_shown",
+    "economy_loop_impact"
+  ],
+  "agent_usage": {
+    "use_when": [
+      "A creative task mentions this concept or a related player experience.",
+      "The agent needs to map a vague request into design vocabulary.",
+      "The agent needs to compile a concept into a Godot Sight experiment."
+    ],
+    "do_not_use_when": [
+      "The task is a purely mechanical bug fix with no design implication.",
+      "The project has explicitly rejected this concept for the current feature."
+    ],
+    "likely_tools": [
+      "creative_design_space_map",
+      "creative_assumption_mine",
+      "creative_concept_generate",
+      "creative_concept_evaluate",
+      "creative_experiment_compile",
+      "creative_evidence_analyze"
+    ]
+  },
+  "evidence_confidence": {
+    "no_runtime_evidence": "low",
+    "sight_functional_evidence": "medium",
+    "sight_telemetry_evidence": "medium_high",
+    "human_playwrite_evidence": "high",
+    "repeated_playtest_evidence": "high"
+  },
+  "source_refs": [
+    {
+      "source_id": "src.sight_original",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.gamedesignskills_systems",
+      "use": "original structured summary or framework reference"
+    }
+  ],
+  "license_notes": "All explanatory text in this card is original seed content. External sources are references only.",
+  "review": {
+    "author": "Lanc3 / Sight Creative seed",
+    "status_notes": "Seed card. Review and adapt to project-specific design pillars before relying on it as a validated rule.",
+    "last_reviewed": null,
+    "confidence": "medium"
+  }
+}

@@ -1,0 +1,44 @@
+schema_version: sight.design_experiment.v1
+experiment_id: exp_twin_stick_controls
+session_id: session_twin_stick_controls_2026_06_17
+concept_id: concept_direct_responsive_wasd_mouse_001
+hypothesis: Smooth WASD velocity, mouse-facing aim, and a right-click fire pulse can
+  make the empty demo feel immediately controllable while staying small enough for
+  Godot Sight evidence.
+scene:
+  path: res://main.tscn
+implementation_plan:
+  codex_tasks:
+  - Add smooth velocity-based W/A/S/D movement to PlayerMarker.
+  - Aim the marker and aim line toward the mouse position.
+  - Treat right click as a visible fire intent with a count and pulse.
+  - Add a wrapper playtest backed by a raw keyboard/mouse Playwrite.
+runtime_evidence:
+  verify_project: true
+  run_scene: true
+  run_playtest: true
+  run_playwrite_replay: true
+telemetry_requirements:
+  deferred_events:
+  - control_experiment_started
+  - player_moved
+  - aim_updated
+  - right_click_fired
+  deferred_reason: Godot-side SightTelemetry is documented as a proposed API and is
+    not present in this harness yet; labels, scene tree state, screenshots, logs,
+    and Playwrite replay are used as evidence for this experiment.
+success_criteria:
+  functional:
+  - project verifies
+  - scene launches
+  - playtest confirms right click updates the visible shot count
+  - standalone Playwrite replay emits a runtime log proving W/D movement
+  - right click increments the visible shot count
+  - aim label reports the replayed mouse coordinate
+failure_criteria:
+- project fails to verify
+- PlayerMarker does not move under replayed W/D input
+- right click is not observed through the HUD state
+reframe_triggers:
+- runtime evidence contradicts the hypothesis
+- movement feels too floaty or the aim/firing state is not legible in screenshots

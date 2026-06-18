@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/reframe-proposal.schema.json",
+  "title": "ReframeProposal",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reframe_id",
+    "session_id",
+    "original_frame",
+    "new_frame",
+    "new_design_question"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.reframe_proposal.v1"
+    },
+    "reframe_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "source_experiment_id": {
+      "type": "string"
+    },
+    "original_frame": {
+      "type": "string"
+    },
+    "observed_anomaly": {
+      "type": "string"
+    },
+    "failed_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "new_frame": {
+      "type": "string"
+    },
+    "new_design_question": {
+      "type": "string"
+    },
+    "next_experiments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "brief": "Add smooth top-down twin-stick shooter controls to the demo scene. The player should move with W, A, S, and D; aim toward the mouse position as the mouse moves; and use right click as the firing/control action. The result should be a minimum playable Godot experiment that visibly demonstrates movement, facing, and right-click intent in the existing demo.",
+  "constraints": [
+    "Keep the experiment inside the test/new-game-project demo harness.",
+    "Use Godot Sight as the runtime evidence layer; do not duplicate bridge/runtime supervision.",
+    "Preserve the smoke-test harness while updating it for the new interaction where appropriate.",
+    "Avoid OS-level or global input capture; only use Godot input events.",
+    "Make the controls feel smooth and responsive, with acceleration/deceleration or interpolation rather than harsh teleporting."
+  ],
+  "non_goals": [
+    "Do not build a full combat game, enemies, health system, or level progression.",
+    "Do not add networking, asset pipelines, or production art.",
+    "Do not make final creative taste decisions silently; record the selected direction as a design decision after evidence."
+  ],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "target_aesthetics": [
+    "immediate",
+    "smooth",
+    "legible",
+    "arcade-ready",
+    "testable"
+  ]
+}

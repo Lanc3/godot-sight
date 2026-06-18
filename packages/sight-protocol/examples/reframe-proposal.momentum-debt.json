@@ -1,0 +1,16 @@
+{
+  "schema_version": "sight.reframe_proposal.v1",
+  "reframe_id": "reframe_dash_commitment_001",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "source_experiment_id": "exp_momentum_debt_001",
+  "original_frame": "Make dash faster and more exciting.",
+  "observed_anomaly": "The interesting behavior is baiting enemy commitment after the dash.",
+  "failed_assumptions": [
+    "dash value is mostly repositioning"
+  ],
+  "new_frame": "Dash is enemy-commitment manipulation, not movement.",
+  "new_design_question": "How can dash make enemies overcommit without adding buttons?",
+  "next_experiments": [
+    "exp_enemy_commitment_dash_001"
+  ]
+}

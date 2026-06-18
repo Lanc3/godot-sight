@@ -1,0 +1,28 @@
+[project]
+name = "sight-creative-supervisor"
+version = "0.1.0"
+description = "Creative workflow supervisor for Sight Creative sessions and artifacts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Aaron Keating", email = "aaron@expansion.ie" }
+]
+dependencies = [
+  "PyYAML>=6.0"
+]
+
+[project.scripts]
+sight-creative = "sight_creative_supervisor.cli:console_main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "tests"
+]

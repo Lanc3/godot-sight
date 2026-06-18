@@ -1,0 +1,12 @@
+{
+  "schema_version": "sight.assumption_map.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "assumptions": [
+    {
+      "id": "asm_dash_cost_immediate",
+      "claim": "Dash cost must be immediate to be legible.",
+      "risk": "This may make dash tuning predictable and flat.",
+      "evidence_hook": "evidence__mechanic_triggered"
+    }
+  ]
+}

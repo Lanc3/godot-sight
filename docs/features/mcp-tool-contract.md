@@ -24,6 +24,9 @@ godot_sight_get_scene_tree
 godot_sight_screenshot
 godot_sight_input_action
 godot_sight_run_playtest
+godot_sight_get_telemetry
+godot_sight_clear_telemetry
+godot_sight_export_telemetry
 godot_sight_latest_report
 ```
 

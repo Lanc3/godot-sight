@@ -15,7 +15,7 @@ from .playwrite_replay_plan import (
     plan_playwrite_replay,
     resolve_speed_multiplier,
 )
-from .run_artifacts import new_run_id, write_command_report, write_run_artifacts
+from .run_artifacts import capture_runtime_logs_tail, new_run_id, write_command_report, write_run_artifacts
 from .run_stop import read_runtime_state, stop_project
 
 SUPPORTED_SCHEMA_VERSION = "1"
@@ -459,6 +459,7 @@ def run_playwrite_replay(
     *,
     strict_compatibility: bool = False,
     speed_multiplier: float | None = None,
+    stop_managed_runtime: bool = True,
 ) -> dict:
     project_dir = Path(project_path).expanduser().resolve()
     try:
@@ -579,18 +580,25 @@ def run_playwrite_replay(
         result["replay_contamination"] = contamination
         warnings.extend(contamination_warnings(contamination))
 
-    _stop_managed_runtime_after_replay(project_dir, result, warnings)
+    logs_text = None
+    if stop_managed_runtime:
+        logs_text = _stop_managed_runtime_after_replay(project_dir, result, warnings)
 
     return _finalize_playwrite_replay(
-        run_dir, project_dir, result, errors, warnings,
+        run_dir, project_dir, result, errors, warnings, logs_text=logs_text,
     )
 
 
-def _stop_managed_runtime_after_replay(project_dir: Path, result: dict, warnings: list[str]) -> None:
+def _stop_managed_runtime_after_replay(project_dir: Path, result: dict, warnings: list[str]) -> str | None:
     runtime_state = read_runtime_state(str(project_dir))
     process = (runtime_state.get("data") or {}).get("process") or {}
     if runtime_state.get("status") != "success" or not process.get("running"):
-        return
+        return None
+    logs_text = capture_runtime_logs_tail(
+        project_dir,
+        header=PLAYWRITE_LOG_HEADER,
+        unmanaged_message=PLAYWRITE_UNMANAGED_MESSAGE,
+    )
     stop_response = stop_project(str(project_dir))
     if stop_response.get("status") == "success":
         result["managed_runtime_stopped"] = True
@@ -601,6 +609,7 @@ def _stop_managed_runtime_after_replay(project_dir: Path, result: dict, warnings
             warnings.append(f"Replay finished but managed runtime stop failed: {stop_errors[0].get('message', 'unknown error')}")
         else:
             warnings.append("Replay finished but managed runtime stop failed.")
+    return logs_text
 
 
 def _finalize_playwrite_replay(
@@ -609,9 +618,10 @@ def _finalize_playwrite_replay(
     result: dict,
     errors: list[dict],
     warnings: list[str],
+    logs_text: str | None = None,
 ) -> dict:
     write_replay_report(Path(result["report_path"]), project_dir, result, errors, warnings)
-    _write_playwrite_artifacts(run_dir, project_dir, result, errors)
+    _write_playwrite_artifacts(run_dir, project_dir, result, errors, logs_text=logs_text)
     return {
         "status": result["status"],
         "command": "playwrite-replay",
@@ -667,6 +677,7 @@ def _write_playwrite_artifacts(
     project_dir: Path,
     result: dict,
     errors: list[dict],
+    logs_text: str | None = None,
 ) -> None:
     write_run_artifacts(
         run_dir,
@@ -676,6 +687,7 @@ def _write_playwrite_artifacts(
         errors=errors,
         log_header=PLAYWRITE_LOG_HEADER,
         unmanaged_message=PLAYWRITE_UNMANAGED_MESSAGE,
+        logs_text=logs_text,
     )
 
 

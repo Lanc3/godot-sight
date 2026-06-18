@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/sight-evidence-bundle.schema.json",
+  "title": "SightEvidenceBundle",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "experiment_id",
+    "godot_sight"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.evidence_bundle.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "godot_sight": {
+      "type": "object"
+    },
+    "functional_findings": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "object"
+    }
+  }
+}

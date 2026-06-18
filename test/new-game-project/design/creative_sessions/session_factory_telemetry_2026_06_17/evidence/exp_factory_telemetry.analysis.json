@@ -1,0 +1,60 @@
+{
+  "confidence": "inconclusive",
+  "created_at": "2026-06-17T13:13:09Z",
+  "experiment_id": "exp_factory_telemetry",
+  "functional_status": "failed",
+  "proven_claims": [
+    "project verifies",
+    "target scene launches",
+    "scene tree and screenshot evidence are captured",
+    "deterministic feature playtest passes",
+    "player position changes after replayed movement input",
+    "movement is asserted in the same playtest that captures screenshot evidence",
+    "aim state reflects replayed pointer coordinate",
+    "right click produces observable fire state",
+    "movement, aim, and fire are proven in one runtime evidence bundle",
+    "telemetry trace collected",
+    "telemetry event observed: feedback_shown",
+    "telemetry event observed: mechanic_triggered",
+    "telemetry event observed: player_position_changed",
+    "telemetry event observed: right_click_fired",
+    "telemetry event observed: shot_feedback_visible"
+  ],
+  "recommendation": "iterate",
+  "runtime_sources": [
+    "latest_report",
+    "logs",
+    "playtest",
+    "run_scene",
+    "scene_tree",
+    "screenshot",
+    "stop",
+    "telemetry",
+    "telemetry_clear",
+    "verify_project"
+  ],
+  "schema_version": "sight.evidence_analysis.v1",
+  "screenshots": [],
+  "session_id": "session_factory_telemetry_2026_06_17",
+  "telemetry": {
+    "event_count": 6,
+    "event_names": [
+      "feedback_shown",
+      "mechanic_triggered",
+      "player_position_changed",
+      "right_click_fired",
+      "shot_feedback_visible"
+    ],
+    "missing_events": [
+      "aim_updated",
+      "experiment_started",
+      "movement_feedback_shown"
+    ],
+    "status": "success",
+    "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131309Z-8f5b138e\\telemetry-trace.json"
+  },
+  "unproven_claims": [
+    "feature playtest did not pass",
+    "telemetry events missing: aim_updated, experiment_started, movement_feedback_shown"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "sight.concept_card.v1",
+  "id": "concept_momentum_debt_001",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "title": "Momentum Debt Dash",
+  "creativity_mode": "transformational",
+  "target_aesthetics": [
+    "speed",
+    "tension",
+    "mastery"
+  ],
+  "broken_assumptions": [
+    "Dash cost must be immediate",
+    "Dash cost must be cooldown or stamina"
+  ],
+  "core_change": "Dashing borrows future stability and creates a vulnerable repayment window.",
+  "player_verbs": [
+    "dash",
+    "borrow momentum",
+    "repay",
+    "bait"
+  ],
+  "mda_prediction": {
+    "mechanics": [
+      "dash creates debt",
+      "debt increases stagger vulnerability"
+    ],
+    "dynamics": [
+      "players chain speed into risky repayment windows"
+    ],
+    "aesthetics": [
+      "controlled panic",
+      "mastery"
+    ]
+  },
+  "minimum_playable_slice": {
+    "scene": "res://experiments/momentum_debt/MomentumDebtArena.tscn"
+  },
+  "risks": [
+    "may feel punitive",
+    "meter may be illegible"
+  ]
+}

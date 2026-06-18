@@ -1,0 +1,28 @@
+{
+  "schema_version": "sight.telemetry_trace.v1",
+  "run_id": "20260617T100309Z-e3bbc563",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "experiment_id": "exp_momentum_debt_001",
+  "events": [
+    {
+      "name": "dash_started",
+      "time_ms": 1200,
+      "payload": {
+        "debt_before": 0,
+        "debt_after": 1
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "name": "dash_distance",
+      "value": 96
+    }
+  ],
+  "states": [
+    {
+      "name": "dash_debt_state",
+      "value": "repayment"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "artifacts": {
+    "latest_report": {
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242"
+    },
+    "logs": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\report.md"
+    },
+    "playtest": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242"
+    },
+    "run_scene": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-3e550207",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "scene_tree": {
+      "localhost_only": true
+    },
+    "screenshot": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-429020de\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-429020de"
+    },
+    "stop": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-3e550207",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "telemetry": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\telemetry-trace.json"
+    },
+    "verify_project": {
+      "command_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-a5002976\\command.json",
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-a5002976\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-a5002976\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-a5002976\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131746Z-a5002976",
+      "run_id": "20260617T131746Z-a5002976"
+    }
+  },
+  "created_at": "2026-06-17T13:17:50Z",
+  "errors": [],
+  "experiment_id": "exp_factory_telemetry_final",
+  "functional_findings": {
+    "assertion_kinds": [
+      "assert_event_count",
+      "assert_event_sequence",
+      "assert_metric_range",
+      "assert_node_exists",
+      "assert_position_changed",
+      "assert_state_entered",
+      "assert_text_contains"
+    ],
+    "missing_or_unproven": [],
+    "proven": [
+      "project verifies",
+      "target scene launches",
+      "scene tree and screenshot evidence are captured",
+      "deterministic feature playtest passes",
+      "player position changes after replayed movement input",
+      "movement is asserted in the same playtest that captures screenshot evidence",
+      "aim state reflects replayed pointer coordinate",
+      "right click produces observable fire state",
+      "movement, aim, and fire are proven in one runtime evidence bundle",
+      "telemetry trace collected",
+      "telemetry event observed: aim_updated",
+      "telemetry event observed: experiment_started",
+      "telemetry event observed: feedback_shown",
+      "telemetry event observed: mechanic_triggered",
+      "telemetry event observed: movement_feedback_shown",
+      "telemetry event observed: player_position_changed",
+      "telemetry event observed: right_click_fired",
+      "telemetry event observed: shot_feedback_visible"
+    ],
+    "status": "success",
+    "telemetry": {
+      "event_count": 9,
+      "event_names": [
+        "aim_updated",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible"
+      ],
+      "missing_events": [],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\telemetry-trace.json"
+    }
+  },
+  "godot_sight": {
+    "latest_report": {
+      "command": "report latest",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "logs": {
+      "command": "logs",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "playtest": {
+      "assertions": [
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main",
+          "ok": true,
+          "path": "/root/Main"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/PlayerMarker",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/AimLine",
+          "ok": true,
+          "path": "/root/Main/AimLine"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/FirePulse",
+          "ok": true,
+          "path": "/root/Main/FirePulse"
+        },
+        {
+          "delta": 99.25008008736822,
+          "final_position": {
+            "x": 230.180404663086,
+            "y": 109.819595336914
+          },
+          "initial_position": {
+            "x": 160.0,
+            "y": 180.0
+          },
+          "kind": "assert_position_changed",
+          "message": "Position of /root/Main/PlayerMarker changed by 99.25 (160.0,180.0) -> (230.2,109.8)",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "actual_text": "Twin-stick ready | Moved: yes | Speed: 0",
+          "expected_substring": "Moved: yes",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/StatusLabel: 'Moved: yes' found in 'Twin-stick ready | Moved: yes | Speed: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/StatusLabel"
+        },
+        {
+          "actual_text": "Shots: 1",
+          "expected_substring": "Shots: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/FireLabel: 'Shots: 1' found in 'Shots: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/FireLabel"
+        },
+        {
+          "count": 1,
+          "event": "player_position_changed",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'player_position_changed' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "movement_feedback_shown",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'movement_feedback_shown' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "right_click_fired",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'right_click_fired' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "events": [
+            "aim_updated",
+            "player_position_changed",
+            "movement_feedback_shown",
+            "right_click_fired",
+            "shot_feedback_visible"
+          ],
+          "kind": "assert_event_sequence",
+          "message": "Telemetry event sequence observed: aim_updated -> player_position_changed -> movement_feedback_shown -> right_click_fired -> shot_feedback_visible",
+          "observed_events": [
+            "experiment_started",
+            "aim_updated",
+            "mechanic_triggered",
+            "player_position_changed",
+            "movement_feedback_shown",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible"
+          ],
+          "ok": true
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'player_speed' entered requested range with value 140.000.",
+          "metric": "player_speed",
+          "min": 1,
+          "ok": true,
+          "values": [
+            140.0
+          ]
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'combat_phase' entered value 'firing_feedback'.",
+          "ok": true,
+          "state": "combat_phase",
+          "value": "firing_feedback"
+        }
+      ],
+      "command": "playtest",
+      "errors": [],
+      "failed_step": null,
+      "playtest_status": "success",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-8fec8242\\screenshots\\015_after_move_aim_fire.png"
+      ],
+      "status": "success",
+      "warnings": []
+    },
+    "run_scene": {
+      "command": "run",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "scene_tree": {
+      "command": "scene-tree",
+      "errors": [],
+      "root": "/root/Main",
+      "status": "success",
+      "warnings": []
+    },
+    "screenshot": {
+      "command": "screenshot",
+      "errors": [],
+      "screenshot": {
+        "height": 648,
+        "mime_type": "image/png",
+        "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131748Z-429020de\\screenshots\\screenshot.png",
+        "width": 1152
+      },
+      "status": "success",
+      "warnings": []
+    },
+    "stop": {
+      "command": "stop",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "telemetry": {
+      "command": "telemetry-get",
+      "errors": [],
+      "event_count": 9,
+      "event_names": [
+        "aim_updated",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible"
+      ],
+      "metric_count": 1,
+      "metric_names": [
+        "player_speed"
+      ],
+      "run_id": "1781702268-1185",
+      "state_count": 3,
+      "state_names": [
+        "combat_phase",
+        "movement_state"
+      ],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131750Z-391a927c\\telemetry-trace.json",
+      "warnings": []
+    },
+    "verify_project": {
+      "command": "verify",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    }
+  },
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_factory_telemetry_final_2026_06_17"
+}

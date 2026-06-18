@@ -1,0 +1,186 @@
+{
+  "artifacts": {
+    "latest_report": {
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125216Z-e33fb007\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125216Z-e33fb007"
+    },
+    "logs": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125216Z-e33fb007\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125216Z-e33fb007\\report.md"
+    },
+    "playtest": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-599ce77a\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-599ce77a\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-599ce77a\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-599ce77a"
+    },
+    "run_scene": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-f1f60518",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "scene_tree": {
+      "localhost_only": true
+    },
+    "screenshot": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-85eccd6d\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-85eccd6d"
+    },
+    "stop": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-f1f60518",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "verify_project": {
+      "command_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-3a632f5b\\command.json",
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-3a632f5b\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-3a632f5b\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-3a632f5b\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125214Z-3a632f5b",
+      "run_id": "20260617T125214Z-3a632f5b"
+    }
+  },
+  "created_at": "2026-06-17T12:52:17Z",
+  "errors": [],
+  "experiment_id": "exp_factory_twin_stick",
+  "functional_findings": {
+    "assertion_kinds": [
+      "assert_node_exists",
+      "assert_position_changed",
+      "assert_text_contains"
+    ],
+    "missing_or_unproven": [],
+    "proven": [
+      "project verifies",
+      "target scene launches",
+      "scene tree and screenshot evidence are captured",
+      "deterministic feature playtest passes",
+      "player position changes after replayed movement input",
+      "movement is asserted in the same playtest that captures screenshot evidence",
+      "aim state reflects replayed pointer coordinate",
+      "right click produces observable fire state",
+      "movement, aim, and fire are proven in one runtime evidence bundle"
+    ],
+    "status": "success"
+  },
+  "godot_sight": {
+    "latest_report": {
+      "command": "report latest",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "logs": {
+      "command": "logs",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "playtest": {
+      "assertions": [
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main",
+          "ok": true,
+          "path": "/root/Main"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/PlayerMarker",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/AimLine",
+          "ok": true,
+          "path": "/root/Main/AimLine"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/FirePulse",
+          "ok": true,
+          "path": "/root/Main/FirePulse"
+        },
+        {
+          "delta": 99.25008008736822,
+          "final_position": {
+            "x": 230.180404663086,
+            "y": 109.819595336914
+          },
+          "initial_position": {
+            "x": 160.0,
+            "y": 180.0
+          },
+          "kind": "assert_position_changed",
+          "message": "Position of /root/Main/PlayerMarker changed by 99.25 (160.0,180.0) -> (230.2,109.8)",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "actual_text": "Twin-stick ready | Moved: yes | Speed: 0",
+          "expected_substring": "Moved: yes",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/StatusLabel: 'Moved: yes' found in 'Twin-stick ready | Moved: yes | Speed: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/StatusLabel"
+        },
+        {
+          "actual_text": "Shots: 1",
+          "expected_substring": "Shots: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/FireLabel: 'Shots: 1' found in 'Shots: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/FireLabel"
+        }
+      ],
+      "command": "playtest",
+      "errors": [],
+      "failed_step": null,
+      "playtest_status": "success",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-599ce77a\\screenshots\\009_after_move_aim_fire.png"
+      ],
+      "status": "success",
+      "warnings": []
+    },
+    "run_scene": {
+      "command": "run",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "scene_tree": {
+      "command": "scene-tree",
+      "errors": [],
+      "root": "/root/Main",
+      "status": "success",
+      "warnings": []
+    },
+    "screenshot": {
+      "command": "screenshot",
+      "errors": [],
+      "screenshot": {
+        "height": 648,
+        "mime_type": "image/png",
+        "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T125215Z-85eccd6d\\screenshots\\screenshot.png",
+        "width": 1152
+      },
+      "status": "success",
+      "warnings": []
+    },
+    "stop": {
+      "command": "stop",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "verify_project": {
+      "command": "verify",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    }
+  },
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_factory_smoke_2026_06_17"
+}

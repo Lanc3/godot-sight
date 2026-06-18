@@ -1,0 +1,84 @@
+schema_version: '1'
+name: exp_enemy_xp_loop
+scene: res://main.tscn
+replay_environment:
+  viewport:
+    width: 1152
+    height: 648
+events:
+- wait_ms: 100
+- pointer_path:
+    x: 276
+    y: 96
+    drag: false
+- wait_ms: 50
+- key:
+    physical_keycode: 87
+    keycode: 87
+    key_label: W
+    pressed: true
+- key:
+    physical_keycode: 68
+    keycode: 68
+    key_label: D
+    pressed: true
+- wait_ms: 420
+- key:
+    physical_keycode: 87
+    keycode: 87
+    key_label: W
+    pressed: false
+- key:
+    physical_keycode: 68
+    keycode: 68
+    key_label: D
+    pressed: false
+- wait_ms: 120
+- pointer_path:
+    x: 276
+    y: 96
+    drag: false
+- wait_ms: 40
+- mouse_click:
+    x: 276
+    y: 96
+    button: right
+    pressed: true
+- mouse_click:
+    x: 276
+    y: 96
+    button: right
+    pressed: false
+- wait_ms: 180
+- pointer_path:
+    x: 344
+    y: 144
+    drag: false
+- wait_ms: 40
+- mouse_click:
+    x: 344
+    y: 144
+    button: right
+    pressed: true
+- mouse_click:
+    x: 344
+    y: 144
+    button: right
+    pressed: false
+- wait_ms: 180
+- pointer_path:
+    x: 412
+    y: 96
+    drag: false
+- wait_ms: 40
+- mouse_click:
+    x: 412
+    y: 96
+    button: right
+    pressed: true
+- mouse_click:
+    x: 412
+    y: 96
+    button: right
+    pressed: false
+- wait_ms: 300

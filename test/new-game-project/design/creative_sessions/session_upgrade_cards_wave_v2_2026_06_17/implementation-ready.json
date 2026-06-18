@@ -1,0 +1,9 @@
+{
+  "compiled_playtest_exists": true,
+  "experiment_id": "exp_upgrade_cards_wave_v2",
+  "next_required_tool": "creative_experiment_run",
+  "session_id": "session_upgrade_cards_wave_v2_2026_06_17",
+  "spec_coverage_status": "covered",
+  "status": "implementation_ready",
+  "validated_at": "2026-06-17T15:29:54Z"
+}

@@ -614,6 +614,58 @@ def test_assert_position_changed_passes_when_position_moves(monkeypatch) -> None
     assert assertion["final_position"] == {"x": 50.0, "y": 30.0}
 
 
+def test_assert_position_changed_uses_first_seen_position_baseline(monkeypatch, tmp_path) -> None:
+    playtest_file = tmp_path / "input_then_position.yml"
+    playtest_file.write_text(
+        """
+name: input_then_position
+scene: res://main.tscn
+steps:
+  - assert_node_exists:
+      path: /root/Main
+  - input_action:
+      action: ui_accept
+      duration_ms: 100
+  - assert_position_changed:
+      path: /root/Main/Player
+      within_ms: 1000
+""".strip(),
+        encoding="utf8",
+    )
+    state = {"moved": False}
+
+    def tree() -> dict:
+        x_pos = 50.0 if state["moved"] else 0.0
+        return _node(
+            "Main",
+            "Node2D",
+            "/root/Main",
+            children=[_node("Player", "Node2D", "/root/Main/Player", position=(x_pos, 0.0))],
+        )
+
+    def handle_input(request: dict) -> dict:
+        state["moved"] = True
+        return {"status": "success", "data": {**request.get("params", {}), "accepted": True}}
+
+    port, thread = start_flexible_bridge(
+        tree,
+        method_handlers={"input.action": handle_input},
+        max_requests=10,
+    )
+    _, response = run_cli(
+        ["playtest", "--project", str(PLAYTEST_PROJECT), "--file", str(playtest_file), "--port", str(port), "--json"],
+        monkeypatch,
+    )
+    thread.join(timeout=3)
+
+    result = response["data"]["playtest_result"]
+    assert response["status"] == "success", result
+    assertion = result["assertions"][1]
+    assert assertion["kind"] == "assert_position_changed"
+    assert assertion["initial_position"] == {"x": 0.0, "y": 0.0}
+    assert assertion["final_position"] == {"x": 50.0, "y": 0.0}
+
+
 def test_assert_position_changed_fails_when_position_stays_still(monkeypatch) -> None:
     def tree() -> dict:
         return _node(
@@ -634,3 +686,115 @@ def test_assert_position_changed_fails_when_position_stays_still(monkeypatch) ->
     assert response["status"] == "failed", result
     assert result["failed_step"]["assertion"] == "assert_position_changed"
     assert "did not change" in result["failed_step"]["message"]
+
+
+# ----- telemetry assertions ------------------------------------------------
+
+
+def test_telemetry_assertions_pass_against_runtime_trace(monkeypatch, tmp_path: Path) -> None:
+    playtest_file = tmp_path / "telemetry_assertions.yml"
+    playtest_file.write_text(
+        """
+name: telemetry_assertions
+scene: res://main.tscn
+steps:
+  - assert_event_count:
+      event: dash_started
+      min: 1
+  - assert_event_sequence:
+      events:
+        - dash_started
+        - momentum_debt_added
+        - debt_repayment_started
+  - assert_metric_range:
+      metric: dash_debt
+      min: 10
+      max: 50
+  - assert_state_entered:
+      state: combat_phase
+      value: repayment_window
+""".strip(),
+        encoding="utf8",
+    )
+    trace = {
+        "schema_version": "sight.telemetry_trace.v1",
+        "run_id": "trace-1",
+        "events": [
+            {"t_ms": 10, "name": "dash_started", "payload": {}},
+            {"t_ms": 20, "name": "momentum_debt_added", "payload": {}},
+            {"t_ms": 30, "name": "debt_repayment_started", "payload": {}},
+        ],
+        "metrics": [{"t_ms": 20, "name": "dash_debt", "value": 20}],
+        "states": [{"t_ms": 30, "name": "combat_phase", "value": "repayment_window"}],
+    }
+
+    def tree() -> dict:
+        return _node("Main", "Node2D", "/root/Main")
+
+    def handle_telemetry(_request: dict) -> dict:
+        return {"status": "success", "data": trace}
+
+    port, thread = start_flexible_bridge(
+        tree,
+        method_handlers={"telemetry.get": handle_telemetry},
+        max_requests=8,
+    )
+    _, response = run_cli(
+        ["playtest", "--project", str(PLAYTEST_PROJECT), "--file", str(playtest_file), "--port", str(port), "--json"],
+        monkeypatch,
+    )
+    thread.join(timeout=2)
+
+    result = response["data"]["playtest_result"]
+    assert response["status"] == "success", result
+    assert [assertion["kind"] for assertion in result["assertions"]] == [
+        "assert_event_count",
+        "assert_event_sequence",
+        "assert_metric_range",
+        "assert_state_entered",
+    ]
+    assert result["assertions"][0]["count"] == 1
+
+
+def test_telemetry_event_count_fails_when_event_missing(monkeypatch, tmp_path: Path) -> None:
+    playtest_file = tmp_path / "telemetry_missing_event.yml"
+    playtest_file.write_text(
+        """
+name: telemetry_missing_event
+scene: res://main.tscn
+steps:
+  - assert_event_count:
+      event: dash_started
+      min: 1
+""".strip(),
+        encoding="utf8",
+    )
+    trace = {
+        "schema_version": "sight.telemetry_trace.v1",
+        "run_id": "trace-1",
+        "events": [],
+        "metrics": [],
+        "states": [],
+    }
+
+    def tree() -> dict:
+        return _node("Main", "Node2D", "/root/Main")
+
+    def handle_telemetry(_request: dict) -> dict:
+        return {"status": "success", "data": trace}
+
+    port, thread = start_flexible_bridge(
+        tree,
+        method_handlers={"telemetry.get": handle_telemetry},
+        max_requests=4,
+    )
+    _, response = run_cli(
+        ["playtest", "--project", str(PLAYTEST_PROJECT), "--file", str(playtest_file), "--port", str(port), "--json"],
+        monkeypatch,
+    )
+    thread.join(timeout=2)
+
+    result = response["data"]["playtest_result"]
+    assert response["status"] == "failed", result
+    assert result["failed_step"]["assertion"] == "assert_event_count"
+    assert "dash_started" in result["failed_step"]["message"]

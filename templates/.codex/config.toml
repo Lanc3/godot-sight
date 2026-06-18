@@ -1,0 +1,13 @@
+[mcp_servers.godot-sight]
+command = "node"
+args = ["/absolute/path/to/godot-sight/packages/mcp-server/src/server.js"]
+cwd = "/absolute/path/to/godot-sight"
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.sight-creative]
+command = "node"
+args = ["/absolute/path/to/godot-sight/packages/creative-mcp-server/src/server.js"]
+cwd = "/absolute/path/to/godot-sight"
+startup_timeout_sec = 20
+tool_timeout_sec = 180

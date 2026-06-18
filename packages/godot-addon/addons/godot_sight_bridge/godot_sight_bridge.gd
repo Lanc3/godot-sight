@@ -25,6 +25,13 @@ var _replay_active := false
 var _replay_contamination_count := 0
 var _replay_expected_inputs: Array = []
 
+var _telemetry_run_id := ""
+var _telemetry_started_ms := 0
+var _telemetry_events: Array = []
+var _telemetry_metrics: Array = []
+var _telemetry_states: Array = []
+const _TELEMETRY_MAX_ITEMS := 5000
+
 var _overlay_layer: CanvasLayer
 var _overlay_root: PanelContainer
 var _overlay_status: Label
@@ -54,6 +61,7 @@ func _ready() -> void:
 	_poll_timer.start()
 	set_process(true)
 	set_process_input(true)
+	_telemetry_reset()
 	print("GodotSightBridge: listening on %s:%d" % [bind_host, port])
 	_build_overlay()
 
@@ -229,6 +237,12 @@ func _handle_request(peer: StreamPeerTCP, request_text: String) -> void:
 		_send_response(peer, request.get("id", ""), "success", _input_action(request.get("params", {})), [])
 	elif method == "input.mouse_click":
 		_send_response(peer, request.get("id", ""), "success", _input_mouse_click(request.get("params", {})), [])
+	elif method == "telemetry.get":
+		_send_response(peer, request.get("id", ""), "success", _telemetry_trace(request.get("params", {})), [])
+	elif method == "telemetry.clear":
+		_send_response(peer, request.get("id", ""), "success", _telemetry_clear(), [])
+	elif method == "telemetry.export":
+		_send_response(peer, request.get("id", ""), "success", _telemetry_trace(request.get("params", {})), [])
 	elif method == "playwrite.runtime.get":
 		_send_response(peer, request.get("id", ""), "success", _playwrite_runtime_get(), [])
 	elif method == "playwrite.replay":
@@ -281,6 +295,145 @@ func _serialize_node(node: Node) -> Dictionary:
 		if typeof(text_value) == TYPE_STRING:
 			result["text"] = text_value
 	return result
+
+
+func event(name: String, payload: Dictionary = {}) -> void:
+	_telemetry_record_event(name, payload)
+
+
+func metric(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	_telemetry_record_metric(name, value, payload)
+
+
+func state(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	_telemetry_record_state(name, value, payload)
+
+
+func telemetry_event(name: String, payload: Dictionary = {}) -> void:
+	_telemetry_record_event(name, payload)
+
+
+func telemetry_metric(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	_telemetry_record_metric(name, value, payload)
+
+
+func telemetry_state(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	_telemetry_record_state(name, value, payload)
+
+
+func _telemetry_reset() -> void:
+	_telemetry_started_ms = Time.get_ticks_msec()
+	_telemetry_run_id = "%d-%d" % [int(Time.get_unix_time_from_system()), _telemetry_started_ms]
+	_telemetry_events = []
+	_telemetry_metrics = []
+	_telemetry_states = []
+
+
+func _telemetry_now_ms() -> int:
+	return max(Time.get_ticks_msec() - _telemetry_started_ms, 0)
+
+
+func _telemetry_record_event(name: String, payload: Dictionary = {}) -> void:
+	var event_name := name.strip_edges()
+	if event_name == "":
+		return
+	_telemetry_events.append({
+		"t_ms": _telemetry_now_ms(),
+		"name": event_name,
+		"payload": _telemetry_sanitize(payload),
+	})
+	_telemetry_trim()
+
+
+func _telemetry_record_metric(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	var metric_name := name.strip_edges()
+	if metric_name == "":
+		return
+	_telemetry_metrics.append({
+		"t_ms": _telemetry_now_ms(),
+		"name": metric_name,
+		"value": _telemetry_sanitize(value),
+		"payload": _telemetry_sanitize(payload),
+	})
+	_telemetry_trim()
+
+
+func _telemetry_record_state(name: String, value: Variant, payload: Dictionary = {}) -> void:
+	var state_name := name.strip_edges()
+	if state_name == "":
+		return
+	_telemetry_states.append({
+		"t_ms": _telemetry_now_ms(),
+		"name": state_name,
+		"value": _telemetry_sanitize(value),
+		"payload": _telemetry_sanitize(payload),
+	})
+	_telemetry_trim()
+
+
+func _telemetry_trace(params: Dictionary = {}) -> Dictionary:
+	var session_id := String(params.get("session_id", ""))
+	var experiment_id := String(params.get("experiment_id", ""))
+	var trace := {
+		"schema_version": "sight.telemetry_trace.v1",
+		"run_id": _telemetry_run_id,
+		"events": _telemetry_events.duplicate(true),
+		"metrics": _telemetry_metrics.duplicate(true),
+		"states": _telemetry_states.duplicate(true),
+	}
+	if session_id != "":
+		trace["session_id"] = session_id
+	if experiment_id != "":
+		trace["experiment_id"] = experiment_id
+	return trace
+
+
+func _telemetry_clear() -> Dictionary:
+	var cleared := {
+		"events": _telemetry_events.size(),
+		"metrics": _telemetry_metrics.size(),
+		"states": _telemetry_states.size(),
+	}
+	_telemetry_reset()
+	cleared["run_id"] = _telemetry_run_id
+	return {"cleared": cleared}
+
+
+func _telemetry_trim() -> void:
+	while _telemetry_events.size() > _TELEMETRY_MAX_ITEMS:
+		_telemetry_events.pop_front()
+	while _telemetry_metrics.size() > _TELEMETRY_MAX_ITEMS:
+		_telemetry_metrics.pop_front()
+	while _telemetry_states.size() > _TELEMETRY_MAX_ITEMS:
+		_telemetry_states.pop_front()
+
+
+func _telemetry_sanitize(value: Variant) -> Variant:
+	match typeof(value):
+		TYPE_NIL, TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING:
+			return value
+		TYPE_VECTOR2:
+			return {"x": value.x, "y": value.y}
+		TYPE_VECTOR2I:
+			return {"x": value.x, "y": value.y}
+		TYPE_VECTOR3:
+			return {"x": value.x, "y": value.y, "z": value.z}
+		TYPE_VECTOR3I:
+			return {"x": value.x, "y": value.y, "z": value.z}
+		TYPE_COLOR:
+			return {"r": value.r, "g": value.g, "b": value.b, "a": value.a}
+		TYPE_DICTIONARY:
+			var dict_output := {}
+			for key in value.keys():
+				dict_output[String(key)] = _telemetry_sanitize(value[key])
+			return dict_output
+		TYPE_ARRAY:
+			var array_output := []
+			for item in value:
+				array_output.append(_telemetry_sanitize(item))
+			return array_output
+		_:
+			return str(value)
 
 
 func _input_mouse_click(params: Dictionary) -> Dictionary:
@@ -343,8 +496,17 @@ func _input_action(params: Dictionary) -> Dictionary:
 	var duration_ms := int(params.get("duration_ms", 0))
 	if not InputMap.has_action(action):
 		return {"action": action, "duration_ms": duration_ms, "accepted": false}
-	Input.action_press(action)
-	Input.action_release(action)
+	var press_event: InputEventAction = InputEventAction.new()
+	press_event.action = action
+	press_event.pressed = true
+	press_event.strength = 1.0
+	Input.parse_input_event(press_event)
+
+	var release_event: InputEventAction = InputEventAction.new()
+	release_event.action = action
+	release_event.pressed = false
+	release_event.strength = 0.0
+	Input.parse_input_event(release_event)
 	return {"action": action, "duration_ms": duration_ms, "accepted": true}
 
 

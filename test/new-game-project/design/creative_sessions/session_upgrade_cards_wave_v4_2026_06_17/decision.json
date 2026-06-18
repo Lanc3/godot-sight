@@ -1,0 +1,51 @@
+{
+  "accepted_by": "agent_with_policy",
+  "created_at": "2026-06-17T15:36:19Z",
+  "decision_id": "decision_generated_001",
+  "evidence_summary": {
+    "confidence": "runtime_verified",
+    "experiment_id": "exp_upgrade_cards_wave_v4",
+    "functional_status": "success",
+    "human_taste_reviewed": false,
+    "mda_recommendation": "accept",
+    "telemetry": {
+      "event_count": 40,
+      "event_names": [
+        "aim_updated",
+        "enemy_defeated",
+        "enemy_hit",
+        "enemy_wave_completed",
+        "enemy_wave_spawned",
+        "enemy_wave_started",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_leveled_up",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible",
+        "upgrade_card_chosen",
+        "upgrade_choices_presented",
+        "upgrade_pool_created",
+        "weapon_upgraded",
+        "xp_drop_spawned",
+        "xp_picked_up"
+      ],
+      "missing_events": [],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\telemetry-trace.json"
+    },
+    "unproven_claims": []
+  },
+  "experiment_id": "exp_upgrade_cards_wave_v4",
+  "next_steps": [
+    "Human reviews whether the 1-of-3 upgrade choice has the desired feel and pacing before acceptance."
+  ],
+  "reasoning": [
+    "Runtime evidence proves the upgrade-card and wave mechanics function, but final creative acceptance requires human taste review."
+  ],
+  "schema_version": "sight.design_decision.v1",
+  "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+  "status": "iterate"
+}

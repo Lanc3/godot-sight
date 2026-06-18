@@ -1,0 +1,21 @@
+# Telemetry Plan: exp_upgrade_cards_wave_v4
+
+- `experiment_started`
+- `mechanic_triggered`
+- `feedback_shown`
+- `enemy_wave_spawned`
+- `enemy_hit`
+- `enemy_defeated`
+- `xp_picked_up`
+- `player_leveled_up`
+- `upgrade_pool_created`
+- `upgrade_choices_presented`
+- `upgrade_card_chosen`
+- `weapon_upgraded`
+- `enemy_wave_started`
+- `enemy_wave_completed`
+- `player_position_changed`
+- `movement_feedback_shown`
+- `right_click_fired`
+- `shot_feedback_visible`
+- `xp_drop_spawned`

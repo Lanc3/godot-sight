@@ -67,6 +67,7 @@ def run_playtest(
 
     errors = []
     started = time.perf_counter()
+    context = {"position_baselines": {}}
     for index, step in enumerate(playtest["steps"]):
         if int((time.perf_counter() - started) * 1000) > timeout_ms:
             result["status"] = "timeout"
@@ -83,6 +84,7 @@ def run_playtest(
             host=host,
             port=port,
             timeout_ms=timeout_ms,
+            context=context,
         )
         result["steps_run"] += 1
         if step_result["kind"].startswith("assert_"):
@@ -155,9 +157,12 @@ def run_step(
     host: str,
     port: int,
     timeout_ms: int,
+    context: dict | None = None,
 ) -> dict:
+    context = context if context is not None else {"position_baselines": {}}
     if "wait_ms" in step:
-        time.sleep(min(int(step["wait_ms"]) / 1000, 0.01))
+        wait_ms = max(int(step["wait_ms"]), 0)
+        time.sleep(min(wait_ms, timeout_ms) / 1000)
         return {"kind": "wait_ms", "ok": True, "message": "wait complete"}
 
     if "input_action" in step:
@@ -189,6 +194,7 @@ def run_step(
         if error or not response or response.get("status") != "success":
             return {"kind": "assert_node_exists", "ok": False, "message": error["message"] if error else "Scene tree request failed."}
         root = response.get("data", {}).get("root")
+        remember_position_baselines(root, context)
         exists = find_node(root, path)
         return {
             "kind": "assert_node_exists",
@@ -198,16 +204,28 @@ def run_step(
         }
 
     if "assert_node_visible" in step:
-        return run_assert_node_visible_step(step, host=host, port=port, timeout_ms=timeout_ms)
+        return run_assert_node_visible_step(step, host=host, port=port, timeout_ms=timeout_ms, context=context)
 
     if "assert_text_contains" in step:
-        return run_assert_text_contains_step(step, host=host, port=port, timeout_ms=timeout_ms)
+        return run_assert_text_contains_step(step, host=host, port=port, timeout_ms=timeout_ms, context=context)
 
     if "mouse_click" in step:
         return run_mouse_click_step(step, host=host, port=port, timeout_ms=timeout_ms)
 
     if "assert_position_changed" in step:
-        return run_assert_position_changed_step(step, host=host, port=port, timeout_ms=timeout_ms)
+        return run_assert_position_changed_step(step, host=host, port=port, timeout_ms=timeout_ms, context=context)
+
+    if "assert_event_count" in step:
+        return run_assert_event_count_step(step, host=host, port=port, timeout_ms=timeout_ms)
+
+    if "assert_event_sequence" in step:
+        return run_assert_event_sequence_step(step, host=host, port=port, timeout_ms=timeout_ms)
+
+    if "assert_metric_range" in step:
+        return run_assert_metric_range_step(step, host=host, port=port, timeout_ms=timeout_ms)
+
+    if "assert_state_entered" in step:
+        return run_assert_state_entered_step(step, host=host, port=port, timeout_ms=timeout_ms)
 
     if "screenshot" in step:
         return run_screenshot_step(step, index=index, run_dir=run_dir, host=host, port=port, timeout_ms=timeout_ms)
@@ -238,6 +256,7 @@ def run_playwrite_replay_step(
         host=host,
         port=port,
         timeout_ms=timeout_ms,
+        stop_managed_runtime=False,
     )
     result = response.get("data", {}).get("playwrite_result", {})
     ok = response.get("status") == "success" and result.get("status") == "success"
@@ -254,7 +273,13 @@ def run_playwrite_replay_step(
     }
 
 
-def _fetch_node_snapshot(path: str, host: str, port: int, timeout_ms: int) -> tuple[dict | None, dict | None]:
+def _fetch_node_snapshot(
+    path: str,
+    host: str,
+    port: int,
+    timeout_ms: int,
+    context: dict | None = None,
+) -> tuple[dict | None, dict | None]:
     """Look up a node by exact path in the live scene tree.
 
     Returns (node_dict, error_dict). On success node_dict is populated; on
@@ -267,6 +292,7 @@ def _fetch_node_snapshot(path: str, host: str, port: int, timeout_ms: int) -> tu
             "message": error["message"] if error else "Scene tree request failed.",
         }
     root = response.get("data", {}).get("root")
+    remember_position_baselines(root, context)
     node = find_node_dict(root, path)
     if node is None:
         return None, {
@@ -276,12 +302,19 @@ def _fetch_node_snapshot(path: str, host: str, port: int, timeout_ms: int) -> tu
     return node, None
 
 
-def run_assert_node_visible_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+def run_assert_node_visible_step(
+    step: dict,
+    *,
+    host: str,
+    port: int,
+    timeout_ms: int,
+    context: dict | None = None,
+) -> dict:
     params = step["assert_node_visible"] or {}
     path = params.get("path") if isinstance(params, dict) else None
     if not path:
         return {"kind": "assert_node_visible", "ok": False, "message": "assert_node_visible requires a `path`."}
-    node, err = _fetch_node_snapshot(path, host, port, timeout_ms)
+    node, err = _fetch_node_snapshot(path, host, port, timeout_ms, context)
     if err is not None:
         return {"kind": "assert_node_visible", "ok": False, "path": path, "message": err["message"]}
     if "visible_in_tree" not in node and "visible" not in node:
@@ -307,7 +340,14 @@ def run_assert_node_visible_step(step: dict, *, host: str, port: int, timeout_ms
     }
 
 
-def run_assert_text_contains_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+def run_assert_text_contains_step(
+    step: dict,
+    *,
+    host: str,
+    port: int,
+    timeout_ms: int,
+    context: dict | None = None,
+) -> dict:
     params = step["assert_text_contains"] or {}
     path = params.get("path") if isinstance(params, dict) else None
     needle = params.get("text") if isinstance(params, dict) else None
@@ -317,7 +357,7 @@ def run_assert_text_contains_step(step: dict, *, host: str, port: int, timeout_m
             "ok": False,
             "message": "assert_text_contains requires both `path` and `text`.",
         }
-    node, err = _fetch_node_snapshot(path, host, port, timeout_ms)
+    node, err = _fetch_node_snapshot(path, host, port, timeout_ms, context)
     if err is not None:
         return {"kind": "assert_text_contains", "ok": False, "path": path, "message": err["message"]}
     if "text" not in node:
@@ -385,7 +425,14 @@ def run_mouse_click_step(step: dict, *, host: str, port: int, timeout_ms: int) -
     }
 
 
-def run_assert_position_changed_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+def run_assert_position_changed_step(
+    step: dict,
+    *,
+    host: str,
+    port: int,
+    timeout_ms: int,
+    context: dict | None = None,
+) -> dict:
     params = step["assert_position_changed"] or {}
     path = params.get("path") if isinstance(params, dict) else None
     if not path:
@@ -399,7 +446,8 @@ def run_assert_position_changed_step(step: dict, *, host: str, port: int, timeou
     use_global = bool(params.get("global", False)) if isinstance(params, dict) else False
     pos_key = "global_position" if use_global else "position"
 
-    initial, err = _fetch_node_snapshot(path, host, port, timeout_ms)
+    baseline = get_position_baseline(context, path, pos_key)
+    initial, err = _fetch_node_snapshot(path, host, port, timeout_ms, context if baseline is not None else None)
     if err is not None:
         return {"kind": "assert_position_changed", "ok": False, "path": path, "message": err["message"]}
     if pos_key not in initial:
@@ -412,15 +460,16 @@ def run_assert_position_changed_step(step: dict, *, host: str, port: int, timeou
                 "Node2D / Control subclasses."
             ),
         }
-    initial_x = float((initial[pos_key] or {}).get("x", 0.0))
-    initial_y = float((initial[pos_key] or {}).get("y", 0.0))
+    initial_position = baseline if baseline is not None else initial[pos_key]
+    initial_x = float((initial_position or {}).get("x", 0.0))
+    initial_y = float((initial_position or {}).get("y", 0.0))
 
     poll_interval_s = max(0.05, min(within_ms / 1000.0 / 10.0, 0.25))
     deadline = time.perf_counter() + (within_ms / 1000.0)
 
     while time.perf_counter() < deadline:
         time.sleep(poll_interval_s)
-        latest, err = _fetch_node_snapshot(path, host, port, timeout_ms)
+        latest, err = _fetch_node_snapshot(path, host, port, timeout_ms, context if baseline is not None else None)
         if err is not None:
             return {
                 "kind": "assert_position_changed",
@@ -460,6 +509,161 @@ def run_assert_position_changed_step(step: dict, *, host: str, port: int, timeou
     }
 
 
+def _fetch_telemetry_trace(host: str, port: int, timeout_ms: int) -> tuple[dict | None, dict | None]:
+    response, error = call_bridge_method(host, port, "telemetry.get", {}, timeout_ms)
+    if error or not response or response.get("status") != "success":
+        return None, {
+            "category": "bridge_error",
+            "message": error["message"] if error else "Telemetry request failed.",
+        }
+    trace = response.get("data", {})
+    if not isinstance(trace, dict):
+        return None, {"category": "parse_error", "message": "Telemetry response must be an object."}
+    for key in ("events", "metrics", "states"):
+        if not isinstance(trace.get(key), list):
+            return None, {"category": "parse_error", "message": f"Telemetry trace `{key}` must be a list."}
+    return trace, None
+
+
+def run_assert_event_count_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+    params = step["assert_event_count"] or {}
+    event_name = _named_param(params, "event", "name")
+    if not event_name:
+        return {"kind": "assert_event_count", "ok": False, "message": "assert_event_count requires `event`."}
+    min_count = int(params.get("min", params.get("at_least", 1))) if isinstance(params, dict) else 1
+    max_count = params.get("max") if isinstance(params, dict) else None
+    exact_count = params.get("exact") if isinstance(params, dict) else None
+    trace, err = _fetch_telemetry_trace(host, port, timeout_ms)
+    if err is not None:
+        return {"kind": "assert_event_count", "ok": False, "event": event_name, "message": err["message"]}
+    matches = [item for item in trace.get("events", []) if item.get("name") == event_name]
+    count = len(matches)
+    if exact_count is not None:
+        ok = count == int(exact_count)
+        expectation = f"exactly {int(exact_count)}"
+    else:
+        ok = count >= min_count and (max_count is None or count <= int(max_count))
+        expectation = f"between {min_count} and {max_count}" if max_count is not None else f"at least {min_count}"
+    return {
+        "kind": "assert_event_count",
+        "ok": ok,
+        "event": event_name,
+        "count": count,
+        "message": (
+            f"Telemetry event {event_name!r} occurred {count} time(s)."
+            if ok
+            else f"Expected telemetry event {event_name!r} {expectation} time(s), got {count}."
+        ),
+    }
+
+
+def run_assert_event_sequence_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+    params = step["assert_event_sequence"] or {}
+    expected = params.get("events") if isinstance(params, dict) else None
+    if not isinstance(expected, list) or not expected:
+        return {"kind": "assert_event_sequence", "ok": False, "message": "assert_event_sequence requires `events` list."}
+    expected_names = [str(item) for item in expected]
+    trace, err = _fetch_telemetry_trace(host, port, timeout_ms)
+    if err is not None:
+        return {"kind": "assert_event_sequence", "ok": False, "events": expected_names, "message": err["message"]}
+    actual_names = [str(item.get("name", "")) for item in trace.get("events", [])]
+    cursor = 0
+    for actual in actual_names:
+        if cursor < len(expected_names) and actual == expected_names[cursor]:
+            cursor += 1
+    ok = cursor == len(expected_names)
+    return {
+        "kind": "assert_event_sequence",
+        "ok": ok,
+        "events": expected_names,
+        "observed_events": actual_names,
+        "message": (
+            f"Telemetry event sequence observed: {' -> '.join(expected_names)}"
+            if ok
+            else f"Expected telemetry event sequence {' -> '.join(expected_names)}, observed {actual_names}."
+        ),
+    }
+
+
+def run_assert_metric_range_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+    params = step["assert_metric_range"] or {}
+    metric_name = _named_param(params, "metric", "name")
+    if not metric_name:
+        return {"kind": "assert_metric_range", "ok": False, "message": "assert_metric_range requires `metric`."}
+    minimum = params.get("min") if isinstance(params, dict) else None
+    maximum = params.get("max") if isinstance(params, dict) else None
+    trace, err = _fetch_telemetry_trace(host, port, timeout_ms)
+    if err is not None:
+        return {"kind": "assert_metric_range", "ok": False, "metric": metric_name, "message": err["message"]}
+    values = [
+        float(item.get("value"))
+        for item in trace.get("metrics", [])
+        if item.get("name") == metric_name and _is_number(item.get("value"))
+    ]
+    in_range = [
+        value
+        for value in values
+        if (minimum is None or value >= float(minimum)) and (maximum is None or value <= float(maximum))
+    ]
+    ok = bool(in_range)
+    return {
+        "kind": "assert_metric_range",
+        "ok": ok,
+        "metric": metric_name,
+        "values": values,
+        "min": minimum,
+        "max": maximum,
+        "message": (
+            f"Telemetry metric {metric_name!r} entered requested range with value {in_range[0]:.3f}."
+            if ok
+            else f"Expected telemetry metric {metric_name!r} in range min={minimum} max={maximum}, got {values}."
+        ),
+    }
+
+
+def run_assert_state_entered_step(step: dict, *, host: str, port: int, timeout_ms: int) -> dict:
+    params = step["assert_state_entered"] or {}
+    state_name = _named_param(params, "state", "name")
+    expected_value = params.get("value") if isinstance(params, dict) else None
+    if not state_name:
+        return {"kind": "assert_state_entered", "ok": False, "message": "assert_state_entered requires `state`."}
+    trace, err = _fetch_telemetry_trace(host, port, timeout_ms)
+    if err is not None:
+        return {"kind": "assert_state_entered", "ok": False, "state": state_name, "message": err["message"]}
+    matches = [
+        item
+        for item in trace.get("states", [])
+        if item.get("name") == state_name
+        and (expected_value is None or str(item.get("value")) == str(expected_value))
+    ]
+    ok = bool(matches)
+    return {
+        "kind": "assert_state_entered",
+        "ok": ok,
+        "state": state_name,
+        "value": expected_value,
+        "message": (
+            f"Telemetry state {state_name!r} entered value {matches[0].get('value')!r}."
+            if ok
+            else f"Expected telemetry state {state_name!r} to enter {expected_value!r}."
+        ),
+    }
+
+
+def _named_param(params: Any, *names: str) -> str | None:
+    if not isinstance(params, dict):
+        return None
+    for name in names:
+        value = params.get(name)
+        if value is not None and str(value) != "":
+            return str(value)
+    return None
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
 def find_node_dict(node: Any, path: str) -> dict | None:
     if not isinstance(node, dict):
         return None
@@ -470,6 +674,30 @@ def find_node_dict(node: Any, path: str) -> dict | None:
         if result is not None:
             return result
     return None
+
+
+def remember_position_baselines(node: Any, context: dict | None) -> None:
+    if context is None or not isinstance(node, dict):
+        return
+    baselines = context.setdefault("position_baselines", {})
+    path = node.get("path")
+    if isinstance(path, str) and path:
+        for key in ("position", "global_position"):
+            value = node.get(key)
+            if isinstance(value, dict):
+                baselines.setdefault(
+                    (path, key),
+                    {"x": float(value.get("x", 0.0)), "y": float(value.get("y", 0.0))},
+                )
+    for child in node.get("children", []) or []:
+        remember_position_baselines(child, context)
+
+
+def get_position_baseline(context: dict | None, path: str, pos_key: str) -> dict | None:
+    if context is None:
+        return None
+    baseline = context.get("position_baselines", {}).get((path, pos_key))
+    return dict(baseline) if isinstance(baseline, dict) else None
 
 
 def run_screenshot_step(

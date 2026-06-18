@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/design-experiment.schema.json",
+  "title": "DesignExperiment",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "session_id",
+    "concept_id",
+    "hypothesis",
+    "scene",
+    "success_criteria"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.design_experiment.v1"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "concept_id": {
+      "type": "string"
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "target_aesthetics": {
+      "type": "object"
+    },
+    "scene": {
+      "type": "object"
+    },
+    "implementation_plan": {
+      "type": "object"
+    },
+    "runtime_evidence": {
+      "type": "object"
+    },
+    "telemetry_requirements": {
+      "type": "object"
+    },
+    "success_criteria": {
+      "type": "object"
+    },
+    "failure_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reframe_triggers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

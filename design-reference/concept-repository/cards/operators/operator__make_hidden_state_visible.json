@@ -1,0 +1,92 @@
+{
+  "schema_version": "sight.design.creative_operator.v1",
+  "card_type": "creative_operator",
+  "id": "operator.make_hidden_state_visible",
+  "name": "Make Hidden State Visible",
+  "operator_family": "exploratory",
+  "status": "draft",
+  "definition": "Expose a previously hidden rule, meter, intention, cooldown, or relationship through feedback.",
+  "use_when": [
+    "The current concept is plausible but predictable.",
+    "The agent needs a concrete mutation method instead of generic brainstorming.",
+    "The design space has become too safe, too derivative, or too narrow.",
+    "A runtime failure or human Playwrite suggests unexpected value."
+  ],
+  "do_not_use_when": [
+    "The project is in a strict bug-fix phase with no design changes allowed.",
+    "The operator violates established design pillars or accessibility constraints.",
+    "There is no plan to compile the result into testable evidence."
+  ],
+  "transformation_rule": {
+    "input": "concept, pattern, assumption, failure mode, or evidence anomaly",
+    "operation": "Expose a previously hidden rule, meter, intention, cooldown, or relationship through feedback.",
+    "output": "new ConceptCard candidate with explicit changed assumption and evidence requirements"
+  },
+  "steps": [
+    "Name the original assumption or pattern.",
+    "Apply the operator to change one design variable or relation.",
+    "State what new player decision, state, or feedback should appear.",
+    "Predict mechanics, dynamics, and aesthetics.",
+    "List one functional test, one telemetry signal, and one likely failure mode."
+  ],
+  "before_after_example": {
+    "before": "Dash is a short movement burst with cooldown.",
+    "after": "Apply make hidden state visible: dash now changes its cost, information, feedback, or relationship to enemies in a way that creates a testable new decision."
+  },
+  "risks": [
+    "Novelty may reduce legibility.",
+    "The operator may create scope creep if applied to too many systems at once.",
+    "A clever transformation may not improve player value.",
+    "The idea may look strong in prose but fail at runtime."
+  ],
+  "evidence_requirements": {
+    "functional": [
+      "The transformed concept can be implemented as a minimum playable slice.",
+      "The changed assumption appears in a runtime-visible state, input, or interaction.",
+      "Godot Sight can capture at least one before/after evidence artifact."
+    ],
+    "experiential_proxy": [
+      "Telemetry or Playwrite evidence shows different player behavior after the transformation.",
+      "The MDA analysis distinguishes the new dynamics from the original pattern."
+    ],
+    "negative_checks": [
+      "Do not accept novelty without value.",
+      "Do not retain transformation if it harms coherence or feedback."
+    ]
+  },
+  "likely_tools": [
+    "creative_design_space_map",
+    "creative_concept_mutate",
+    "creative_frontier_select",
+    "creative_concept_evaluate",
+    "creative_experiment_compile",
+    "creative_evidence_analyze"
+  ],
+  "telemetry_signals": [
+    "make_hidden_state_visible_candidate_generated",
+    "make_hidden_state_visible_experiment_run",
+    "transformed_assumption_observed",
+    "new_player_behavior_observed"
+  ],
+  "source_refs": [
+    {
+      "source_id": "src.sight_original",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.boden_creativity",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.dorst_cross",
+      "use": "original structured summary or framework reference"
+    }
+  ],
+  "license_notes": "Original operator card using general computational-creativity framing.",
+  "review": {
+    "author": "Lanc3 / Sight Creative seed",
+    "status_notes": "Seed card. Review and adapt to project-specific design pillars before relying on it as a validated rule.",
+    "last_reviewed": null,
+    "confidence": "medium"
+  }
+}

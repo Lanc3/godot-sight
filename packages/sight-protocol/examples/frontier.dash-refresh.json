@@ -1,0 +1,16 @@
+{
+  "schema_version": "sight.frontier.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "frontier": [
+    {
+      "slot": "transformational",
+      "concept_id": "concept_momentum_debt_001",
+      "reason": "Changes dash from escape to enemy commitment manipulation."
+    },
+    {
+      "slot": "low-cost prototype",
+      "concept_id": "concept_dash_meter_feedback_002",
+      "reason": "Tests legibility before deeper tuning."
+    }
+  ]
+}

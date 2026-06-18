@@ -1,0 +1,170 @@
+{
+  "schema_version": "sight.concept_candidates.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "concepts": [
+    {
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_twin_stick_controls_2026_06_17",
+      "id": "concept_direct_responsive_wasd_mouse_001",
+      "title": "Responsive WASD Mouse Aim",
+      "creativity_mode": "combinational",
+      "creative_operators": [
+        "combine_mechanics",
+        "control_feedback_pairing"
+      ],
+      "core_change": "Combine smooth velocity-based W/A/S/D movement with mouse-facing aim and an immediate right-click fire pulse.",
+      "player_verbs": [
+        "move",
+        "aim",
+        "fire"
+      ],
+      "target_aesthetics": [
+        "immediacy",
+        "smoothness",
+        "legibility"
+      ],
+      "mda_prediction": {
+        "mechanics": [
+          "Acceleration/deceleration movement",
+          "Mouse-facing aim line",
+          "Right-click fire pulse"
+        ],
+        "dynamics": [
+          "Players can separate travel direction from intent direction.",
+          "Right click reads as a deliberate combat verb without requiring enemies."
+        ],
+        "aesthetics": [
+          "arcade-ready",
+          "responsive",
+          "clear"
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add smooth top-down twin-stick shooter controls to the demo scene with W/A/S/D movement, mouse aim, and right-click fire intent.",
+        "scene": "res://main.tscn",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "run_playtest",
+          "screenshot"
+        ]
+      },
+      "broken_assumptions": [],
+      "risks": [
+        "No enemies means firing can only prove input and feedback, not combat value.",
+        "Mouse aim must remain legible with simple placeholder art."
+      ]
+    },
+    {
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_twin_stick_controls_2026_06_17",
+      "id": "concept_momentum_drift_aim_001",
+      "title": "Momentum Drift Aiming",
+      "creativity_mode": "exploratory",
+      "creative_operators": [
+        "parameter_space_expansion",
+        "feel_curve_variation"
+      ],
+      "core_change": "Explore heavier acceleration and drift so movement produces more inertia while aim remains mouse-precise.",
+      "player_verbs": [
+        "steer",
+        "coast",
+        "aim",
+        "fire"
+      ],
+      "target_aesthetics": [
+        "flow",
+        "mastery",
+        "tension"
+      ],
+      "mda_prediction": {
+        "mechanics": [
+          "Lower acceleration",
+          "Longer deceleration",
+          "Persistent aim reticle"
+        ],
+        "dynamics": [
+          "Players plan arcs instead of stopping instantly.",
+          "Aiming stays stable while movement carries risk."
+        ],
+        "aesthetics": [
+          "slippery",
+          "expressive",
+          "less immediately readable"
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Tune the same W/A/S/D and mouse controls toward heavier inertia.",
+        "scene": "res://main.tscn",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "run_playtest",
+          "screenshot"
+        ]
+      },
+      "broken_assumptions": [
+        "Smooth controls always mean low inertia."
+      ],
+      "risks": [
+        "Could feel floaty in a blank harness.",
+        "Requires human feel judgment beyond automated movement assertions."
+      ]
+    },
+    {
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_twin_stick_controls_2026_06_17",
+      "id": "concept_anchor_right_click_001",
+      "title": "Anchored Fire Commitment",
+      "creativity_mode": "transformational",
+      "creative_operators": [
+        "assumption_inversion",
+        "input_commitment"
+      ],
+      "core_change": "Invert the assumption that right click is only a fire tap by making it a short commitment that briefly anchors the player to the aim direction.",
+      "player_verbs": [
+        "move",
+        "commit",
+        "fire",
+        "recover"
+      ],
+      "target_aesthetics": [
+        "commitment",
+        "tension",
+        "impact"
+      ],
+      "mda_prediction": {
+        "mechanics": [
+          "Right-click pulse",
+          "Brief movement dampening",
+          "Strong aim ray"
+        ],
+        "dynamics": [
+          "Players choose when to trade mobility for a clearer attack moment."
+        ],
+        "aesthetics": [
+          "punchy",
+          "riskier",
+          "less neutral as a control foundation"
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Prototype right click as a fire commitment rather than a neutral tap.",
+        "scene": "res://main.tscn",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "run_playtest",
+          "screenshot"
+        ]
+      },
+      "broken_assumptions": [
+        "Firing should never interrupt motion."
+      ],
+      "risks": [
+        "Too opinionated before the basic control foundation is proven.",
+        "Could conflict with the user's request for smooth controls."
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ steps:
 
 ## Supported Steps (Shipped in v0.9.0)
 
-All 8 step kinds in the contract are implemented and tested. Each is exercised
+All 12 step kinds in the contract are implemented and tested. Each is exercised
 by at least one passing test in `packages/supervisor/tests/test_playtest.py`.
 
 ```yaml
@@ -46,6 +46,18 @@ by at least one passing test in `packages/supervisor/tests/test_playtest.py`.
     within_ms: 1000       # max wait time before failing
     min_delta: 1.0        # optional; minimum euclidean distance (default: 1.0)
     global: false         # optional; use global_position if true (default: false)
+- assert_event_count:
+    event: dash_started
+    min: 1
+- assert_event_sequence:
+    events: [dash_started, momentum_debt_added, debt_repayment_started]
+- assert_metric_range:
+    metric: dash_debt
+    min: 10
+    max: 50
+- assert_state_entered:
+    state: combat_phase
+    value: repayment_window
 - screenshot:
     name: after_action
 ```
@@ -54,13 +66,17 @@ Step semantics:
 
 | Step | Behavior | Bridge method | Failure mode |
 |------|----------|---------------|--------------|
-| `wait_ms: <int>` | Sleep N ms (capped at 10 ms per step internally — see playbooks for why). | none (pure Python) | never fails |
+| `wait_ms: <int>` | Sleep N ms, capped only by the playtest timeout. | none (pure Python) | never fails |
 | `input_action: { action, duration_ms }` | Trigger an `InputMap` action. | `input.action` | bridge unreachable or action not in InputMap |
 | `mouse_click: { x, y, button? }` | Synthesise a mouse button press + release at viewport coordinates `(x, y)`. | `input.mouse_click` | bridge error, invalid coords, unknown button |
 | `assert_node_exists: { path }` | Look up the live scene tree and verify a node at exact path. | `scene_tree.get` | path not found in tree |
 | `assert_node_visible: { path }` | Verify the node at `path` has `visible == true` AND `is_visible_in_tree() == true`. | `scene_tree.get` | path not found, node is not a `CanvasItem`, or node not visible-in-tree |
 | `assert_text_contains: { path, text }` | Verify the node's `text` property contains the substring `text`. | `scene_tree.get` | path not found, node has no `text` property, or substring not found |
-| `assert_position_changed: { path, within_ms, min_delta?, global? }` | Snapshot the node's `position` (or `global_position` if `global: true`), poll the scene tree every ~100 ms, pass when the euclidean delta meets `min_delta` (default 1.0) before `within_ms` elapses. | `scene_tree.get` (multiple) | path not found, node has no position, or `within_ms` elapsed without sufficient movement |
+| `assert_position_changed: { path, within_ms, min_delta?, global? }` | Compare against the node's first-seen `position` (or `global_position` if `global: true`) from earlier scene-tree assertions, then poll the scene tree every ~100 ms until the euclidean delta meets `min_delta` (default 1.0). If no earlier baseline exists, snapshot at the start of this step and use the same polling behavior. | `scene_tree.get` (multiple) | path not found, node has no position, or `within_ms` elapsed without sufficient movement |
+| `assert_event_count: { event, min?, max?, exact? }` | Count telemetry events by name and verify the count. | `telemetry.get` | bridge error, malformed trace, or count outside requested bounds |
+| `assert_event_sequence: { events }` | Verify telemetry event names occurred in order, allowing other events between them. | `telemetry.get` | bridge error, malformed trace, or missing ordered sequence |
+| `assert_metric_range: { metric, min?, max? }` | Verify at least one numeric telemetry metric sample falls inside the requested range. | `telemetry.get` | bridge error, malformed trace, no numeric sample, or no sample in range |
+| `assert_state_entered: { state, value? }` | Verify telemetry state transition entered the named state, optionally with a specific value. | `telemetry.get` | bridge error, malformed trace, or state/value not observed |
 | `screenshot: { name? }` | Capture viewport PNG and write `<run>/screenshots/<NNN>_<sanitised_name>.png`. Path appended to `result.screenshots` and listed in the markdown report. | `screenshot.capture` | bridge error, missing image data, or invalid base64 |
 
 ### Scene tree serialisation

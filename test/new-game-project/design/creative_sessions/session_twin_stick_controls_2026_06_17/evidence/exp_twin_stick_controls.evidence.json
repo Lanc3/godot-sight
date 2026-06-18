@@ -1,0 +1,88 @@
+{
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "experiment_id": "exp_twin_stick_controls",
+  "concept_id": "concept_direct_responsive_wasd_mouse_001",
+  "created_at": "2026-06-17T12:00:45Z",
+  "created_by": {
+    "tool": "codex",
+    "version": "gpt-5"
+  },
+  "godot_sight_runs": {
+    "verify_project": {
+      "run_id": "20260617T115958Z-326aa45e",
+      "status": "success",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T115958Z-326aa45e\\result.json",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T115958Z-326aa45e\\report.md"
+    },
+    "run_scene_for_experiment": {
+      "run_id": "20260617T120004Z-d0c3d7c7",
+      "status": "success",
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120004Z-d0c3d7c7\\logs.txt"
+    },
+    "creative_playtest": {
+      "run_id": "20260617T120011Z-61025a29",
+      "status": "success",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120011Z-61025a29\\result.json",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120011Z-61025a29\\report.md",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120011Z-61025a29\\screenshots\\008_after_right_click.png"
+      ]
+    },
+    "playwrite_replay": {
+      "run_id": "20260617T120018Z-12ecaf39",
+      "status": "success",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120018Z-12ecaf39\\result.json",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120018Z-12ecaf39\\report.md",
+      "events_replayed": 12,
+      "replay_contamination_detected": false,
+      "warnings": [
+        "Replay viewport mismatch: captured 1280x720 vs runtime 1152x648; coordinate events were scaled."
+      ]
+    },
+    "smoke_playtest": {
+      "run_id": "20260617T120037Z-88717183",
+      "status": "success",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120037Z-88717183\\result.json",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120037Z-88717183\\report.md",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T120037Z-88717183\\screenshots\\006_after_right_click.png"
+      ]
+    }
+  },
+  "runtime_observations": [
+    {
+      "source": "creative_playtest",
+      "claim": "Right click increments the visible shot count.",
+      "evidence": "FireLabel contained `Shots: 1` after a right-click at 420,160."
+    },
+    {
+      "source": "creative_playtest",
+      "claim": "Mouse coordinate is reflected in aim state.",
+      "evidence": "AimLabel contained `Aim: 420,160` after the right-click event."
+    },
+    {
+      "source": "playwrite_replay",
+      "claim": "W/D replay moved the player.",
+      "evidence": "Managed run log contained `TwinStickEvidence: moved player=(166.6,173.4) displacement=9.3 velocity=(99.0,-99.0)`."
+    },
+    {
+      "source": "playwrite_replay",
+      "claim": "Replay was not contaminated by unexpected user input.",
+      "evidence": "Playwrite result reported `replay_contamination.detected: false`."
+    }
+  ],
+  "unverified_or_deferred": [
+    "Human review reported the experiment as not producing the requested working feature.",
+    "The screenshot evidence shows right-click HUD state but not a clear persistent shooter action.",
+    "The automated playtest did not assert movement, aim, and fire together in one observed runtime state.",
+    "Human feel quality is not verified by automated evidence.",
+    "Godot-side SightTelemetry events are deferred because that API is not present in the harness yet."
+  ],
+  "postmortem": {
+    "status_after_human_review": "iterate",
+    "root_issue": "The acceptance criteria validated proxy evidence rather than the playable twin-stick shooter behavior requested by the user.",
+    "missing_evidence_loop": "A deterministic playtest or Playwrite replay that leaves the scene running long enough to assert player displacement, aim direction, and visible firing feedback in one runtime state.",
+    "process_failure": "The design decision was recorded as accepted before human taste approval, violating the project rule that final creative taste decisions must not be silently made by the system."
+  }
+}

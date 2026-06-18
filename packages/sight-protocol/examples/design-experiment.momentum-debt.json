@@ -1,0 +1,53 @@
+{
+  "schema_version": "sight.design_experiment.v1",
+  "experiment_id": "exp_momentum_debt_001",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "concept_id": "concept_momentum_debt_001",
+  "hypothesis": "A delayed movement cost creates more tension and mastery than an immediate dash cooldown.",
+  "target_aesthetics": {
+    "speed": 0.9,
+    "tension": 0.75,
+    "mastery": 0.7,
+    "frustration_max": 0.4
+  },
+  "scene": {
+    "path": "res://experiments/momentum_debt/MomentumDebtArena.tscn"
+  },
+  "implementation_plan": {
+    "codex_tasks": [
+      "Add dash input action if missing",
+      "Add MomentumDebtDash component",
+      "Add visible debt meter"
+    ]
+  },
+  "runtime_evidence": {
+    "verify_project": true,
+    "run_scene": true,
+    "screenshots": [
+      "opening_state",
+      "after_dash"
+    ],
+    "playtests": [
+      "playtests/creative/exp_momentum_debt_001.yml"
+    ]
+  },
+  "telemetry_requirements": {
+    "required_events": [
+      "dash_started",
+      "momentum_debt_added"
+    ]
+  },
+  "success_criteria": {
+    "functional": [
+      "project verifies",
+      "scene launches",
+      "dash changes player position"
+    ]
+  },
+  "failure_criteria": [
+    "scene fails to launch"
+  ],
+  "reframe_triggers": [
+    "players use dash only for escape"
+  ]
+}

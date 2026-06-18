@@ -1,0 +1,19 @@
+{
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "experiment_id": "exp_momentum_debt_001",
+  "godot_sight": {
+    "verify": "success",
+    "run_scene": "success",
+    "scene_tree": "success",
+    "screenshot": "success",
+    "playtest": "success"
+  },
+  "functional_findings": {
+    "scene_loaded": true,
+    "dash_changed_position": true
+  },
+  "artifacts": {
+    "report": ".godot_sight/runs/20260617T100309Z-e3bbc563/report.md"
+  }
+}

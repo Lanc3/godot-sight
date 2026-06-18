@@ -1,0 +1,23 @@
+{
+  "accepted_by": "agent_with_policy",
+  "created_at": "2026-06-17T12:52:35Z",
+  "decision_id": "decision_generated_001",
+  "evidence_summary": {
+    "confidence": "runtime_verified",
+    "experiment_id": "exp_factory_twin_stick",
+    "functional_status": "success",
+    "human_taste_reviewed": false,
+    "mda_recommendation": "accept",
+    "unproven_claims": []
+  },
+  "experiment_id": "exp_factory_twin_stick",
+  "next_steps": [
+    "Patch the implementation or evidence contract, then rerun creative_experiment_run."
+  ],
+  "reasoning": [
+    "Runtime evidence proves the control plumbing, but final taste still requires human play approval."
+  ],
+  "schema_version": "sight.design_decision.v1",
+  "session_id": "session_factory_smoke_2026_06_17",
+  "status": "iterate"
+}

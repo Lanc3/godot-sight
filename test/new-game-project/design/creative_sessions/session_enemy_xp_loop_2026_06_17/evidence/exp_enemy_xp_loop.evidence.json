@@ -1,0 +1,520 @@
+{
+  "artifacts": {
+    "latest_report": {
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142003Z-4503e1e3\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142003Z-4503e1e3"
+    },
+    "logs": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142003Z-4503e1e3\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142003Z-4503e1e3\\report.md"
+    },
+    "playtest": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-2ec3a11b\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-2ec3a11b\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-2ec3a11b\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-2ec3a11b"
+    },
+    "run_scene": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-8324f548",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "scene_tree": {
+      "localhost_only": true
+    },
+    "screenshot": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-c586f8e3\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-c586f8e3"
+    },
+    "stop": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-8324f548",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "telemetry": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564\\telemetry-trace.json"
+    },
+    "verify_project": {
+      "command_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-121ef079\\command.json",
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-121ef079\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-121ef079\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-121ef079\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142001Z-121ef079",
+      "run_id": "20260617T142001Z-121ef079"
+    }
+  },
+  "created_at": "2026-06-17T14:20:06Z",
+  "errors": [],
+  "experiment_id": "exp_enemy_xp_loop",
+  "functional_findings": {
+    "assertion_kinds": [
+      "assert_event_count",
+      "assert_event_sequence",
+      "assert_metric_range",
+      "assert_node_exists",
+      "assert_position_changed",
+      "assert_state_entered",
+      "assert_text_contains"
+    ],
+    "missing_or_unproven": [],
+    "proven": [
+      "project verifies",
+      "target scene launches",
+      "scene tree and screenshot evidence are captured",
+      "deterministic feature playtest passes",
+      "player position changes after replayed movement input",
+      "movement is asserted in the same playtest that captures screenshot evidence",
+      "aim state reflects replayed pointer coordinate",
+      "right click produces observable fire state",
+      "movement, aim, and fire are proven in one runtime evidence bundle",
+      "enemies expose visible health bars before combat",
+      "defeated enemies drop XP",
+      "the player picks up enough XP to level up",
+      "telemetry trace collected",
+      "telemetry event observed: aim_updated",
+      "telemetry event observed: enemy_defeated",
+      "telemetry event observed: enemy_hit",
+      "telemetry event observed: enemy_wave_spawned",
+      "telemetry event observed: experiment_started",
+      "telemetry event observed: feedback_shown",
+      "telemetry event observed: mechanic_triggered",
+      "telemetry event observed: movement_feedback_shown",
+      "telemetry event observed: player_leveled_up",
+      "telemetry event observed: player_position_changed",
+      "telemetry event observed: right_click_fired",
+      "telemetry event observed: shot_feedback_visible",
+      "telemetry event observed: xp_drop_spawned",
+      "telemetry event observed: xp_picked_up"
+    ],
+    "status": "success",
+    "telemetry": {
+      "event_count": 31,
+      "event_names": [
+        "aim_updated",
+        "enemy_defeated",
+        "enemy_hit",
+        "enemy_wave_spawned",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_leveled_up",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible",
+        "xp_drop_spawned",
+        "xp_picked_up"
+      ],
+      "missing_events": [],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564\\telemetry-trace.json"
+    }
+  },
+  "godot_sight": {
+    "latest_report": {
+      "command": "report latest",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "logs": {
+      "command": "logs",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "playtest": {
+      "assertions": [
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main",
+          "ok": true,
+          "path": "/root/Main"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/PlayerMarker",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/AimLine",
+          "ok": true,
+          "path": "/root/Main/AimLine"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/FirePulse",
+          "ok": true,
+          "path": "/root/Main/FirePulse"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy01",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy02",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy02"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy03",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy03"
+        },
+        {
+          "actual_text": "Enemy HP: 1/1",
+          "expected_substring": "Enemy HP: 1/1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/Enemies/Enemy01/HealthText: 'Enemy HP: 1/1' found in 'Enemy HP: 1/1'",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01/HealthText"
+        },
+        {
+          "actual_text": "XP: 0/3 | Total: 0",
+          "expected_substring": "XP: 0/3",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/XPLabel: 'XP: 0/3' found in 'XP: 0/3 | Total: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/XPLabel"
+        },
+        {
+          "actual_text": "Level: 1",
+          "expected_substring": "Level: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/LevelLabel: 'Level: 1' found in 'Level: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/LevelLabel"
+        },
+        {
+          "delta": 99.25008008736822,
+          "final_position": {
+            "x": 230.180404663086,
+            "y": 109.819595336914
+          },
+          "initial_position": {
+            "x": 160.0,
+            "y": 180.0
+          },
+          "kind": "assert_position_changed",
+          "message": "Position of /root/Main/PlayerMarker changed by 99.25 (160.0,180.0) -> (230.2,109.8)",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "actual_text": "Twin-stick ready | Moved: yes | Speed: 0",
+          "expected_substring": "Moved: yes",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/StatusLabel: 'Moved: yes' found in 'Twin-stick ready | Moved: yes | Speed: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/StatusLabel"
+        },
+        {
+          "actual_text": "Shots: 3",
+          "expected_substring": "Shots: 3",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/FireLabel: 'Shots: 3' found in 'Shots: 3'",
+          "ok": true,
+          "path": "/root/Main/HUD/FireLabel"
+        },
+        {
+          "actual_text": "Defeated | XP dropped",
+          "expected_substring": "Defeated",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/Enemies/Enemy01/HealthText: 'Defeated' found in 'Defeated | XP dropped'",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01/HealthText"
+        },
+        {
+          "actual_text": "Defeated | XP dropped",
+          "expected_substring": "Defeated",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/Enemies/Enemy03/HealthText: 'Defeated' found in 'Defeated | XP dropped'",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy03/HealthText"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/XPDrops/XPDrop01",
+          "ok": true,
+          "path": "/root/Main/XPDrops/XPDrop01"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/XPDrops/XPDrop03",
+          "ok": true,
+          "path": "/root/Main/XPDrops/XPDrop03"
+        },
+        {
+          "actual_text": "XP +1 collected",
+          "expected_substring": "collected",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/XPDrops/XPDrop03/XPText: 'collected' found in 'XP +1 collected'",
+          "ok": true,
+          "path": "/root/Main/XPDrops/XPDrop03/XPText"
+        },
+        {
+          "actual_text": "XP: 0/3 | Total: 3",
+          "expected_substring": "XP: 0/3 | Total: 3",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/XPLabel: 'XP: 0/3 | Total: 3' found in 'XP: 0/3 | Total: 3'",
+          "ok": true,
+          "path": "/root/Main/HUD/XPLabel"
+        },
+        {
+          "actual_text": "Level: 2",
+          "expected_substring": "Level: 2",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/LevelLabel: 'Level: 2' found in 'Level: 2'",
+          "ok": true,
+          "path": "/root/Main/HUD/LevelLabel"
+        },
+        {
+          "count": 1,
+          "event": "player_position_changed",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'player_position_changed' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "movement_feedback_shown",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'movement_feedback_shown' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "right_click_fired",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'right_click_fired' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "enemy_hit",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_hit' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "enemy_defeated",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_defeated' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "xp_drop_spawned",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'xp_drop_spawned' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "xp_picked_up",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'xp_picked_up' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "player_leveled_up",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'player_leveled_up' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "events": [
+            "aim_updated",
+            "player_position_changed",
+            "movement_feedback_shown",
+            "right_click_fired",
+            "enemy_defeated",
+            "xp_picked_up",
+            "player_leveled_up"
+          ],
+          "kind": "assert_event_sequence",
+          "message": "Telemetry event sequence observed: aim_updated -> player_position_changed -> movement_feedback_shown -> right_click_fired -> enemy_defeated -> xp_picked_up -> player_leveled_up",
+          "observed_events": [
+            "enemy_wave_spawned",
+            "experiment_started",
+            "aim_updated",
+            "mechanic_triggered",
+            "player_position_changed",
+            "movement_feedback_shown",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "xp_picked_up",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "xp_picked_up",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "xp_picked_up",
+            "player_leveled_up"
+          ],
+          "ok": true
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'player_speed' entered requested range with value 140.000.",
+          "metric": "player_speed",
+          "min": 1,
+          "ok": true,
+          "values": [
+            140.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'xp_total' entered requested range with value 3.000.",
+          "metric": "xp_total",
+          "min": 3,
+          "ok": true,
+          "values": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'player_level' entered requested range with value 2.000.",
+          "metric": "player_level",
+          "min": 2,
+          "ok": true,
+          "values": [
+            2.0
+          ]
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'combat_phase' entered value 'firing_feedback'.",
+          "ok": true,
+          "state": "combat_phase",
+          "value": "firing_feedback"
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'progression_state' entered value 'level_up'.",
+          "ok": true,
+          "state": "progression_state",
+          "value": "level_up"
+        }
+      ],
+      "command": "playtest",
+      "errors": [],
+      "failed_step": null,
+      "playtest_status": "success",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-2ec3a11b\\screenshots\\036_after_enemy_xp_level_up.png"
+      ],
+      "status": "success",
+      "warnings": []
+    },
+    "run_scene": {
+      "command": "run",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "scene_tree": {
+      "command": "scene-tree",
+      "errors": [],
+      "root": "/root/Main",
+      "status": "success",
+      "warnings": []
+    },
+    "screenshot": {
+      "command": "screenshot",
+      "errors": [],
+      "screenshot": {
+        "height": 648,
+        "mime_type": "image/png",
+        "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142002Z-c586f8e3\\screenshots\\screenshot.png",
+        "width": 1152
+      },
+      "status": "success",
+      "warnings": []
+    },
+    "stop": {
+      "command": "stop",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "telemetry": {
+      "command": "telemetry-get",
+      "errors": [],
+      "event_count": 31,
+      "event_names": [
+        "aim_updated",
+        "enemy_defeated",
+        "enemy_hit",
+        "enemy_wave_spawned",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_leveled_up",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible",
+        "xp_drop_spawned",
+        "xp_picked_up"
+      ],
+      "metric_count": 5,
+      "metric_names": [
+        "player_level",
+        "player_speed",
+        "xp_total"
+      ],
+      "run_id": "1781706002-847",
+      "state_count": 7,
+      "state_names": [
+        "combat_phase",
+        "movement_state",
+        "progression_state"
+      ],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T142006Z-8445b564\\telemetry-trace.json",
+      "warnings": []
+    },
+    "verify_project": {
+      "command": "verify",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    }
+  },
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_enemy_xp_loop_2026_06_17"
+}

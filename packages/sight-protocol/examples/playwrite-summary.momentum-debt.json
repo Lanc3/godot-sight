@@ -1,0 +1,10 @@
+{
+  "schema_version": "sight.playwrite_summary.v1",
+  "experiment_id": "exp_momentum_debt_001",
+  "draft_path": ".godot_sight/playwrites/momentum_debt.playwrite.yml",
+  "replay_status": "success",
+  "promoted_playtest": "playtests/creative/exp_momentum_debt_001.yml",
+  "human_notes": [
+    "The repayment window was understandable after the second dash."
+  ]
+}

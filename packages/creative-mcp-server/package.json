@@ -1,0 +1,23 @@
+{
+  "name": "@godot-sight/creative-mcp-server",
+  "version": "0.1.0",
+  "description": "Thin MCP server exposing the Sight Creative supervisor.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/server.js",
+  "bin": {
+    "sight-creative-mcp": "src/server.js"
+  },
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}

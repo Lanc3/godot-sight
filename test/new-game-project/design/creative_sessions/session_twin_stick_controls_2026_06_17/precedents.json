@@ -1,0 +1,23 @@
+{
+  "schema_version": "sight.precedent_hit.v1",
+  "query": "top down twin stick shooter WASD mouse aim right click smooth movement Godot demo controls",
+  "near_matches": [
+    "arena-shooter keyboard movement with independent mouse aim",
+    "visible aim ray or reticle for placeholder-art prototypes",
+    "right-click as fire or alternate fire intent"
+  ],
+  "overused_patterns": [
+    "instant velocity with no acceleration",
+    "invisible input state with no runtime evidence",
+    "adding enemies before the control feel is proven"
+  ],
+  "underexplored_axes": [
+    "using evidence labels as temporary test probes",
+    "separating movement proof from combat proof",
+    "reframing right click after baseline movement evidence"
+  ],
+  "novelty_risks": [
+    "over-designing fire commitment before basic movement is verified",
+    "mistaking a screenshot-visible pulse for proven combat feel"
+  ]
+}

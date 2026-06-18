@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/codex-handoff.schema.json",
+  "title": "CodexHandoff",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "tasks"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.codex_handoff.v1"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "files_expected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tests_expected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

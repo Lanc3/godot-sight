@@ -1,0 +1,17 @@
+{
+  "accepted_by": "agent_with_policy",
+  "decision_id": "decision_twin_stick_controls_baseline",
+  "next_steps": [
+    "Tune acceleration/deceleration with human play evidence once an arena or target exists.",
+    "Add SightTelemetry events when the Godot-side telemetry API lands in the harness."
+  ],
+  "reasoning": [
+    "Selected concept concept_direct_responsive_wasd_mouse_001 matches the requested W/A/S/D movement, mouse aim, and right-click action.",
+    "Godot Sight verify, scene launch, creative playtest, raw Playwrite replay, and smoke playtest all succeeded.",
+    "Runtime logs include W/D movement evidence and playtest assertions cover right-click and aim state.",
+    "Final feel remains a human-playtest follow-up rather than an automated claim."
+  ],
+  "schema_version": "sight.design_decision.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "status": "accepted"
+}

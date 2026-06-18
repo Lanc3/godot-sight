@@ -1,0 +1,20 @@
+{
+  "schema_version": "sight.precedent_hit.v1",
+  "query": "dash without adding buttons",
+  "near_matches": [
+    "pattern__dash",
+    "pattern__cooldown",
+    "failure__cooldown_opacity"
+  ],
+  "overused_patterns": [
+    "simple cooldown",
+    "stamina drain"
+  ],
+  "underexplored_axes": [
+    "delayed cost",
+    "enemy commitment"
+  ],
+  "novelty_risks": [
+    "delayed cost may read as random punishment"
+  ]
+}

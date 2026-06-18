@@ -1,0 +1,135 @@
+{
+  "schema_version": "sight.design.pattern_card.v1",
+  "card_type": "pattern",
+  "id": "pattern.dash",
+  "name": "Dash",
+  "category": "movement",
+  "status": "draft",
+  "definition": "A short burst of movement that rapidly changes player position, often used for evasion, engagement, traversal, or expression.",
+  "design_intent": [
+    "Use dash to create a clear player verb, system interaction, or encounter structure.",
+    "Make the pattern serve the project core loop rather than existing as isolated feature bloat.",
+    "Tie feedback and consequence directly to the player's decision or execution."
+  ],
+  "common_variants": [
+    "low_cost_dash",
+    "high_risk_dash",
+    "timing_based_dash",
+    "resource_limited_dash",
+    "feedback_heavy_dash"
+  ],
+  "related_concepts": [
+    "concept.core_mechanic",
+    "concept.feedback",
+    "concept.risk_reward",
+    "concept.legibility",
+    "concept.state"
+  ],
+  "design_questions": [
+    "What player problem does dash solve or create?",
+    "What state changes when dash is used?",
+    "What feedback makes the result visible, audible, or otherwise legible?",
+    "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+    "How does this pattern participate in the core gameplay loop?"
+  ],
+  "common_failure_modes": [
+    "failure.input_frustration",
+    "failure.bad_telegraph",
+    "failure.mechanic_mandatory",
+    "failure.feedback_delay"
+  ],
+  "creative_operators": {
+    "combinational": [
+      "Combine dash with a resource, UI pattern, enemy behavior, or progression rule.",
+      "Transfer dash into a genre where it normally does not appear."
+    ],
+    "exploratory": [
+      "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+      "Create a safe variant, a risky variant, and a legibility-first variant."
+    ],
+    "transformational": [
+      "Make dash change information, social state, or world state instead of only immediate mechanics.",
+      "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+    ]
+  },
+  "evidence_requirements": {
+    "functional": [
+      "The player can trigger or encounter dash during a running scene.",
+      "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+      "The project verifies and runs without new errors."
+    ],
+    "experiential_proxy": [
+      "A screenshot or telemetry trace shows feedback when the pattern is used.",
+      "A playtest or Playwrite shows that the pattern affects player behavior.",
+      "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+    ],
+    "negative_checks": [
+      "The pattern does not bypass all challenge.",
+      "The pattern does not create unreadable hidden state.",
+      "The pattern does not create a dominant strategy without counterpressure."
+    ]
+  },
+  "godot_sight_checks": [
+    "verify_project",
+    "run_scene",
+    "assert_position_changed",
+    "screenshot",
+    "get_telemetry",
+    "playwrite_capture",
+    "get_logs"
+  ],
+  "telemetry_signals": [
+    "dash_available",
+    "dash_started",
+    "dash_completed",
+    "dash_state_changed",
+    "dash_feedback_shown"
+  ],
+  "evidence_tags": [
+    "requires_movement_evidence",
+    "requires_runtime_state_change",
+    "requires_feedback_check"
+  ],
+  "agent_usage": {
+    "use_when": [
+      "The user asks to add, improve, balance, or reframe dash.",
+      "A project mechanic resembles dash but lacks evidence or clarity.",
+      "The creative system is compiling a minimum playable experiment."
+    ],
+    "do_not_use_when": [
+      "The pattern conflicts with explicit project design pillars.",
+      "The pattern has already been rejected in project-local design memory."
+    ],
+    "likely_tools": [
+      "concept_repo_get",
+      "creative_concept_generate",
+      "creative_concept_evaluate",
+      "creative_experiment_compile",
+      "creative_evidence_analyze"
+    ]
+  },
+  "evidence_confidence": {
+    "no_runtime_evidence": "low",
+    "sight_functional_evidence": "medium",
+    "sight_telemetry_evidence": "medium_high",
+    "human_playwrite_evidence": "high",
+    "repeated_playtest_evidence": "high"
+  },
+  "source_refs": [
+    {
+      "source_id": "src.sight_original",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.mda",
+      "use": "original structured summary or framework reference"
+    }
+  ],
+  "license_notes": "Original pattern card. Names describe general design concepts and do not copy third-party content.",
+  "review": {
+    "author": "Lanc3 / Sight Creative seed",
+    "status_notes": "Seed card. Review and adapt to project-specific design pillars before relying on it as a validated rule.",
+    "last_reviewed": null,
+    "confidence": "medium"
+  }
+}

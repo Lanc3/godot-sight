@@ -23,6 +23,7 @@ from .project_info import run_project_info
 from .run_stop import read_runtime_state, run_project, stop_project
 from .scene_tree import run_scene_tree
 from .screenshot import run_screenshot
+from .telemetry import run_telemetry_clear, run_telemetry_export, run_telemetry_get
 from .verify import run_verify
 
 
@@ -105,6 +106,34 @@ def build_parser() -> argparse.ArgumentParser:
     playtest.add_argument("--port", type=int, default=8765)
     playtest.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
     playtest.add_argument("--timeout-ms", type=int, default=10000)
+
+    telemetry = subparsers.add_parser("telemetry", help="Read or clear runtime telemetry from the bridge.")
+    telemetry_subcommands = telemetry.add_subparsers(dest="telemetry_command", required=True)
+    telemetry_get = telemetry_subcommands.add_parser("get", help="Collect the current runtime telemetry trace.")
+    telemetry_get.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    telemetry_get.add_argument("--host", default="127.0.0.1")
+    telemetry_get.add_argument("--port", type=int, default=8765)
+    telemetry_get.add_argument("--session-id")
+    telemetry_get.add_argument("--experiment-id")
+    telemetry_get.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    telemetry_get.add_argument("--timeout-ms", type=int, default=5000)
+
+    telemetry_clear = telemetry_subcommands.add_parser("clear", help="Clear the current runtime telemetry trace.")
+    telemetry_clear.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    telemetry_clear.add_argument("--host", default="127.0.0.1")
+    telemetry_clear.add_argument("--port", type=int, default=8765)
+    telemetry_clear.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    telemetry_clear.add_argument("--timeout-ms", type=int, default=5000)
+
+    telemetry_export = telemetry_subcommands.add_parser("export", help="Export the current runtime telemetry trace.")
+    telemetry_export.add_argument("--project", required=True, help="Path to a Godot project directory.")
+    telemetry_export.add_argument("--output", help="Output JSON path. Defaults under .godot_sight/telemetry/.")
+    telemetry_export.add_argument("--host", default="127.0.0.1")
+    telemetry_export.add_argument("--port", type=int, default=8765)
+    telemetry_export.add_argument("--session-id")
+    telemetry_export.add_argument("--experiment-id")
+    telemetry_export.add_argument("--json", action="store_true", help="Emit a structured JSON response.")
+    telemetry_export.add_argument("--timeout-ms", type=int, default=5000)
 
     playwrite = subparsers.add_parser("playwrite", help="Record or replay Godot Sight playwrites.")
     playwrite_subcommands = playwrite.add_subparsers(dest="playwrite_command", required=True)
@@ -266,6 +295,32 @@ def main(argv: Sequence[str] | None = None) -> int:
             host=args.host,
             port=args.port,
             timeout_ms=args.timeout_ms,
+        )
+    elif args.command == "telemetry" and args.telemetry_command == "get":
+        response = run_telemetry_get(
+            project_path=args.project,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+            session_id=args.session_id,
+            experiment_id=args.experiment_id,
+        )
+    elif args.command == "telemetry" and args.telemetry_command == "clear":
+        response = run_telemetry_clear(
+            project_path=args.project,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+        )
+    elif args.command == "telemetry" and args.telemetry_command == "export":
+        response = run_telemetry_export(
+            project_path=args.project,
+            output=args.output,
+            host=args.host,
+            port=args.port,
+            timeout_ms=args.timeout_ms,
+            session_id=args.session_id,
+            experiment_id=args.experiment_id,
         )
     elif args.command == "playwrite" and args.playwrite_command == "replay":
         response = run_playwrite_replay(

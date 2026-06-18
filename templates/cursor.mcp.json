@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "godot-sight": {
+      "command": "node",
+      "args": ["/absolute/path/to/godot-sight/packages/mcp-server/src/server.js"],
+      "cwd": "/absolute/path/to/godot-sight"
+    },
+    "sight-creative": {
+      "command": "node",
+      "args": ["/absolute/path/to/godot-sight/packages/creative-mcp-server/src/server.js"],
+      "cwd": "/absolute/path/to/godot-sight"
+    }
+  }
+}

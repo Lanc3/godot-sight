@@ -1,0 +1,804 @@
+{
+  "artifacts": {
+    "latest_report": {
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153614Z-e886039d\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153614Z-e886039d"
+    },
+    "logs": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153614Z-e886039d\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153614Z-e886039d\\report.md"
+    },
+    "playtest": {
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-4fd210b2\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-4fd210b2\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-4fd210b2\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-4fd210b2"
+    },
+    "run_scene": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-af92ef02",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "scene_tree": {
+      "localhost_only": true
+    },
+    "screenshot": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-b06fbf6e\\report.md",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-b06fbf6e"
+    },
+    "stop": {
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-af92ef02",
+      "runtime_state_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runtime.json"
+    },
+    "telemetry": {
+      "localhost_only": true,
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\telemetry-trace.json"
+    },
+    "verify_project": {
+      "command_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-ed9a5361\\command.json",
+      "logs_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-ed9a5361\\logs.txt",
+      "report_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-ed9a5361\\report.md",
+      "result_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-ed9a5361\\result.json",
+      "run_dir": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153611Z-ed9a5361",
+      "run_id": "20260617T153611Z-ed9a5361"
+    }
+  },
+  "created_at": "2026-06-17T15:36:18Z",
+  "errors": [],
+  "experiment_id": "exp_upgrade_cards_wave_v4",
+  "functional_findings": {
+    "assertion_kinds": [
+      "assert_event_count",
+      "assert_event_sequence",
+      "assert_metric_range",
+      "assert_node_exists",
+      "assert_position_changed",
+      "assert_state_entered",
+      "assert_text_contains"
+    ],
+    "missing_or_unproven": [],
+    "proven": [
+      "project verifies",
+      "target scene launches",
+      "scene tree and screenshot evidence are captured",
+      "deterministic feature playtest passes",
+      "feature atom proven: Enemy actor",
+      "feature atom proven: Enemy damage and defeat",
+      "feature atom proven: XP resource total",
+      "feature atom proven: Player level-up",
+      "feature atom proven: 20-card weapon upgrade pool",
+      "feature atom proven: Level-up weapon upgrade choice",
+      "feature atom proven: Chosen weapon upgrade applied",
+      "feature atom proven: Simple enemy wave system",
+      "feature atom proven: XP and level HUD feedback",
+      "feature atom proven: Player movement",
+      "feature atom proven: Right-click fire",
+      "feature atom proven: XP pickup",
+      "feature atom proven: Level threshold",
+      "feature atom proven: XP drop from defeated enemy",
+      "telemetry trace collected",
+      "telemetry event observed: aim_updated",
+      "telemetry event observed: enemy_defeated",
+      "telemetry event observed: enemy_hit",
+      "telemetry event observed: enemy_wave_completed",
+      "telemetry event observed: enemy_wave_spawned",
+      "telemetry event observed: enemy_wave_started",
+      "telemetry event observed: experiment_started",
+      "telemetry event observed: feedback_shown",
+      "telemetry event observed: mechanic_triggered",
+      "telemetry event observed: movement_feedback_shown",
+      "telemetry event observed: player_leveled_up",
+      "telemetry event observed: player_position_changed",
+      "telemetry event observed: right_click_fired",
+      "telemetry event observed: shot_feedback_visible",
+      "telemetry event observed: upgrade_card_chosen",
+      "telemetry event observed: upgrade_choices_presented",
+      "telemetry event observed: upgrade_pool_created",
+      "telemetry event observed: weapon_upgraded",
+      "telemetry event observed: xp_drop_spawned",
+      "telemetry event observed: xp_picked_up"
+    ],
+    "status": "success",
+    "telemetry": {
+      "event_count": 40,
+      "event_names": [
+        "aim_updated",
+        "enemy_defeated",
+        "enemy_hit",
+        "enemy_wave_completed",
+        "enemy_wave_spawned",
+        "enemy_wave_started",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_leveled_up",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible",
+        "upgrade_card_chosen",
+        "upgrade_choices_presented",
+        "upgrade_pool_created",
+        "weapon_upgraded",
+        "xp_drop_spawned",
+        "xp_picked_up"
+      ],
+      "missing_events": [],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\telemetry-trace.json"
+    }
+  },
+  "godot_sight": {
+    "latest_report": {
+      "command": "report latest",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "logs": {
+      "command": "logs",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "playtest": {
+      "assertions": [
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main",
+          "ok": true,
+          "path": "/root/Main"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy01",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy01/HealthText",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01/HealthText"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/XPLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/XPLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/LevelLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/LevelLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradeDeckLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradeDeckLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradePanel",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradePanel/Card1",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card1"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradePanel/Card2",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card2"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradePanel/Card3",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card3"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/WeaponLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/WeaponLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/UpgradeCountLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradeCountLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/HUD/WaveLabel",
+          "ok": true,
+          "path": "/root/Main/HUD/WaveLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/PlayerMarker",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/FirePulse",
+          "ok": true,
+          "path": "/root/Main/FirePulse"
+        },
+        {
+          "actual_text": "XP: 0/3 | Total: 0",
+          "expected_substring": "XP:",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/XPLabel: 'XP:' found in 'XP: 0/3 | Total: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/XPLabel"
+        },
+        {
+          "actual_text": "Level: 1",
+          "expected_substring": "Level: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/LevelLabel: 'Level: 1' found in 'Level: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/LevelLabel"
+        },
+        {
+          "actual_text": "Upgrade pool: 20",
+          "expected_substring": "Upgrade pool: 20",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradeDeckLabel: 'Upgrade pool: 20' found in 'Upgrade pool: 20'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradeDeckLabel"
+        },
+        {
+          "actual_text": "Weapon: Blaster | Damage: 1",
+          "expected_substring": "Weapon:",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/WeaponLabel: 'Weapon:' found in 'Weapon: Blaster | Damage: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/WeaponLabel"
+        },
+        {
+          "actual_text": "Wave: 1 | Enemies: 3",
+          "expected_substring": "Wave: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/WaveLabel: 'Wave: 1' found in 'Wave: 1 | Enemies: 3'",
+          "ok": true,
+          "path": "/root/Main/HUD/WaveLabel"
+        },
+        {
+          "delta": 95.25007577255342,
+          "final_position": {
+            "x": 227.351974487305,
+            "y": 112.648025512695
+          },
+          "initial_position": {
+            "x": 160.0,
+            "y": 180.0
+          },
+          "kind": "assert_position_changed",
+          "message": "Position of /root/Main/PlayerMarker changed by 95.25 (160.0,180.0) -> (227.4,112.6)",
+          "ok": true,
+          "path": "/root/Main/PlayerMarker"
+        },
+        {
+          "actual_text": "Twin-stick ready | Moved: yes | Speed: 0",
+          "expected_substring": "Moved: yes",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/StatusLabel: 'Moved: yes' found in 'Twin-stick ready | Moved: yes | Speed: 0'",
+          "ok": true,
+          "path": "/root/Main/HUD/StatusLabel"
+        },
+        {
+          "actual_text": "Shots: 3",
+          "expected_substring": "Shots: 3",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/FireLabel: 'Shots: 3' found in 'Shots: 3'",
+          "ok": true,
+          "path": "/root/Main/HUD/FireLabel"
+        },
+        {
+          "actual_text": "Defeated",
+          "expected_substring": "Defeated",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/Enemies/Enemy01/HealthText: 'Defeated' found in 'Defeated'",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy01/HealthText"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/XPDrops/XPDrop01",
+          "ok": true,
+          "path": "/root/Main/XPDrops/XPDrop01"
+        },
+        {
+          "actual_text": "collected",
+          "expected_substring": "collected",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/XPDrops/XPDrop03/XPText: 'collected' found in 'collected'",
+          "ok": true,
+          "path": "/root/Main/XPDrops/XPDrop03/XPText"
+        },
+        {
+          "actual_text": "XP: 0/3 | Total: 3",
+          "expected_substring": "Total: 3",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/XPLabel: 'Total: 3' found in 'XP: 0/3 | Total: 3'",
+          "ok": true,
+          "path": "/root/Main/HUD/XPLabel"
+        },
+        {
+          "actual_text": "Level: 2",
+          "expected_substring": "Level: 2",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/LevelLabel: 'Level: 2' found in 'Level: 2'",
+          "ok": true,
+          "path": "/root/Main/HUD/LevelLabel"
+        },
+        {
+          "actual_text": "Chosen: Rapid Barrel",
+          "expected_substring": "Chosen:",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradePanel/Title: 'Chosen:' found in 'Chosen: Rapid Barrel'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Title"
+        },
+        {
+          "actual_text": "Rapid Barrel - +1 weapon damage",
+          "expected_substring": "Rapid Barrel",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradePanel/Card1: 'Rapid Barrel' found in 'Rapid Barrel - +1 weapon damage'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card1"
+        },
+        {
+          "actual_text": "Heavy Rounds - +1 knockback",
+          "expected_substring": "Heavy Rounds",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradePanel/Card2: 'Heavy Rounds' found in 'Heavy Rounds - +1 knockback'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card2"
+        },
+        {
+          "actual_text": "Piercing Shot - shots pierce one enemy",
+          "expected_substring": "Piercing Shot",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradePanel/Card3: 'Piercing Shot' found in 'Piercing Shot - shots pierce one enemy'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradePanel/Card3"
+        },
+        {
+          "actual_text": "Upgrades: 1",
+          "expected_substring": "Upgrades: 1",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/UpgradeCountLabel: 'Upgrades: 1' found in 'Upgrades: 1'",
+          "ok": true,
+          "path": "/root/Main/HUD/UpgradeCountLabel"
+        },
+        {
+          "actual_text": "Weapon: Blaster | Damage: 2",
+          "expected_substring": "Damage: 2",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/WeaponLabel: 'Damage: 2' found in 'Weapon: Blaster | Damage: 2'",
+          "ok": true,
+          "path": "/root/Main/HUD/WeaponLabel"
+        },
+        {
+          "actual_text": "Wave: 2 | Enemies: 4",
+          "expected_substring": "Wave: 2",
+          "kind": "assert_text_contains",
+          "message": "Text contains substring at /root/Main/HUD/WaveLabel: 'Wave: 2' found in 'Wave: 2 | Enemies: 4'",
+          "ok": true,
+          "path": "/root/Main/HUD/WaveLabel"
+        },
+        {
+          "kind": "assert_node_exists",
+          "message": "Node exists: /root/Main/Enemies/Enemy04",
+          "ok": true,
+          "path": "/root/Main/Enemies/Enemy04"
+        },
+        {
+          "count": 2,
+          "event": "enemy_wave_spawned",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_wave_spawned' occurred 2 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "enemy_hit",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_hit' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "enemy_defeated",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_defeated' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "xp_picked_up",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'xp_picked_up' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "player_leveled_up",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'player_leveled_up' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "upgrade_pool_created",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'upgrade_pool_created' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "upgrade_choices_presented",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'upgrade_choices_presented' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "upgrade_card_chosen",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'upgrade_card_chosen' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "weapon_upgraded",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'weapon_upgraded' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 2,
+          "event": "enemy_wave_started",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_wave_started' occurred 2 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "enemy_wave_completed",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'enemy_wave_completed' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 4,
+          "event": "feedback_shown",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'feedback_shown' occurred 4 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "player_position_changed",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'player_position_changed' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 1,
+          "event": "movement_feedback_shown",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'movement_feedback_shown' occurred 1 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "right_click_fired",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'right_click_fired' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "shot_feedback_visible",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'shot_feedback_visible' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "count": 3,
+          "event": "xp_drop_spawned",
+          "kind": "assert_event_count",
+          "message": "Telemetry event 'xp_drop_spawned' occurred 3 time(s).",
+          "ok": true
+        },
+        {
+          "events": [
+            "player_position_changed",
+            "movement_feedback_shown",
+            "right_click_fired",
+            "enemy_defeated",
+            "xp_picked_up",
+            "player_leveled_up",
+            "upgrade_choices_presented",
+            "upgrade_card_chosen",
+            "weapon_upgraded",
+            "enemy_wave_started"
+          ],
+          "kind": "assert_event_sequence",
+          "message": "Telemetry event sequence observed: player_position_changed -> movement_feedback_shown -> right_click_fired -> enemy_defeated -> xp_picked_up -> player_leveled_up -> upgrade_choices_presented -> upgrade_card_chosen -> weapon_upgraded -> enemy_wave_started",
+          "observed_events": [
+            "upgrade_pool_created",
+            "enemy_wave_spawned",
+            "enemy_wave_started",
+            "experiment_started",
+            "aim_updated",
+            "mechanic_triggered",
+            "player_position_changed",
+            "movement_feedback_shown",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "xp_picked_up",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "xp_picked_up",
+            "mechanic_triggered",
+            "right_click_fired",
+            "feedback_shown",
+            "shot_feedback_visible",
+            "enemy_hit",
+            "enemy_defeated",
+            "xp_drop_spawned",
+            "enemy_wave_completed",
+            "xp_picked_up",
+            "player_leveled_up",
+            "upgrade_choices_presented",
+            "feedback_shown",
+            "upgrade_card_chosen",
+            "weapon_upgraded",
+            "enemy_wave_spawned",
+            "enemy_wave_started"
+          ],
+          "ok": true
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'xp_total' entered requested range with value 3.000.",
+          "metric": "xp_total",
+          "min": 3,
+          "ok": true,
+          "values": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'player_level' entered requested range with value 2.000.",
+          "metric": "player_level",
+          "min": 2,
+          "ok": true,
+          "values": [
+            2.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'upgrade_pool_size' entered requested range with value 20.000.",
+          "metric": "upgrade_pool_size",
+          "min": 20,
+          "ok": true,
+          "values": [
+            20.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'upgrade_choices_available' entered requested range with value 3.000.",
+          "metric": "upgrade_choices_available",
+          "min": 3,
+          "ok": true,
+          "values": [
+            3.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'weapon_damage' entered requested range with value 2.000.",
+          "metric": "weapon_damage",
+          "min": 2,
+          "ok": true,
+          "values": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'current_wave' entered requested range with value 2.000.",
+          "metric": "current_wave",
+          "min": 2,
+          "ok": true,
+          "values": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "kind": "assert_metric_range",
+          "max": null,
+          "message": "Telemetry metric 'player_speed' entered requested range with value 140.000.",
+          "metric": "player_speed",
+          "min": 1,
+          "ok": true,
+          "values": [
+            140.0
+          ]
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'progression_state' entered value 'level_up'.",
+          "ok": true,
+          "state": "progression_state",
+          "value": "level_up"
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'upgrade_state' entered value 'choosing'.",
+          "ok": true,
+          "state": "upgrade_state",
+          "value": "choosing"
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'upgrade_state' entered value 'chosen'.",
+          "ok": true,
+          "state": "upgrade_state",
+          "value": "chosen"
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'wave_state' entered value 'active'.",
+          "ok": true,
+          "state": "wave_state",
+          "value": "active"
+        },
+        {
+          "kind": "assert_state_entered",
+          "message": "Telemetry state 'combat_phase' entered value 'firing_feedback'.",
+          "ok": true,
+          "state": "combat_phase",
+          "value": "firing_feedback"
+        }
+      ],
+      "command": "playtest",
+      "errors": [],
+      "failed_step": null,
+      "playtest_status": "success",
+      "screenshots": [
+        "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-4fd210b2\\screenshots\\068_after_upgrade_choice_wave.png"
+      ],
+      "status": "success",
+      "warnings": []
+    },
+    "run_scene": {
+      "command": "run",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "scene_tree": {
+      "command": "scene-tree",
+      "errors": [],
+      "root": "/root/Main",
+      "status": "success",
+      "warnings": []
+    },
+    "screenshot": {
+      "command": "screenshot",
+      "errors": [],
+      "screenshot": {
+        "height": 648,
+        "mime_type": "image/png",
+        "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153613Z-b06fbf6e\\screenshots\\screenshot.png",
+        "width": 1152
+      },
+      "status": "success",
+      "warnings": []
+    },
+    "stop": {
+      "command": "stop",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    },
+    "telemetry": {
+      "command": "telemetry-get",
+      "errors": [],
+      "event_count": 40,
+      "event_names": [
+        "aim_updated",
+        "enemy_defeated",
+        "enemy_hit",
+        "enemy_wave_completed",
+        "enemy_wave_spawned",
+        "enemy_wave_started",
+        "experiment_started",
+        "feedback_shown",
+        "mechanic_triggered",
+        "movement_feedback_shown",
+        "player_leveled_up",
+        "player_position_changed",
+        "right_click_fired",
+        "shot_feedback_visible",
+        "upgrade_card_chosen",
+        "upgrade_choices_presented",
+        "upgrade_pool_created",
+        "weapon_upgraded",
+        "xp_drop_spawned",
+        "xp_picked_up"
+      ],
+      "metric_count": 11,
+      "metric_names": [
+        "current_wave",
+        "player_level",
+        "player_speed",
+        "upgrade_choices_available",
+        "upgrade_pool_size",
+        "weapon_damage",
+        "xp_total"
+      ],
+      "run_id": "1781710572-787",
+      "state_count": 12,
+      "state_names": [
+        "combat_phase",
+        "movement_state",
+        "progression_state",
+        "upgrade_state",
+        "wave_state"
+      ],
+      "status": "success",
+      "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T153618Z-5722dad6\\telemetry-trace.json",
+      "warnings": []
+    },
+    "verify_project": {
+      "command": "verify",
+      "errors": [],
+      "status": "success",
+      "warnings": []
+    }
+  },
+  "schema_version": "sight.evidence_bundle.v1",
+  "session_id": "session_upgrade_cards_wave_v4_2026_06_17"
+}

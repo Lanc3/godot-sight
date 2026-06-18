@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/concept-card.schema.json",
+  "title": "ConceptCard",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "session_id",
+    "title",
+    "creativity_mode",
+    "target_aesthetics",
+    "core_change",
+    "mda_prediction",
+    "minimum_playable_slice"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.concept_card.v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "creativity_mode": {
+      "enum": [
+        "combinational",
+        "exploratory",
+        "transformational"
+      ]
+    },
+    "target_aesthetics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "broken_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "core_change": {
+      "type": "string"
+    },
+    "player_verbs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mda_prediction": {
+      "type": "object"
+    },
+    "minimum_playable_slice": {
+      "type": "object"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

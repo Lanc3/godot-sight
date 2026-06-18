@@ -1,0 +1,88 @@
+schema_version: sight.design_experiment.v1
+experiment_id: exp_factory_telemetry
+session_id: session_factory_telemetry_2026_06_17
+concept_id: concept_combine_twin_stick_or_combat_movement_feedback_001
+hypothesis: Combine independent movement, aim, and fire with persistent feedback so
+  the player can read action, consequence, and recovery in one scene state.
+feature_kind: twin_stick_or_combat_movement
+scene:
+  path: res://main.tscn
+implementation_plan:
+  codex_tasks:
+  - Implement smooth W/A/S/D movement on a visible player marker.
+  - Implement independent mouse/pointer aim with visible aim line and reticle.
+  - Implement right-click fire feedback that remains visible long enough for screenshot
+    evidence.
+  - Emit telemetry events for experiment_started, mechanic_triggered, player_position_changed,
+    aim_updated, right_click_fired, feedback_shown, and shot_feedback_visible.
+  - Emit telemetry metric player_speed and state combat_phase=firing_feedback during
+    the interaction.
+  - Expose stable HUD or scene state that the playtest can assert after replay.
+  - Do not record acceptance until Sight Creative has analyzed Godot Sight evidence.
+runtime_evidence:
+  verify_project: true
+  run_scene: true
+  scene_tree: true
+  screenshot: true
+  run_playtest: true
+  get_logs: true
+  get_telemetry: true
+telemetry_requirements:
+  required_events: &id001
+  - experiment_started
+  - mechanic_triggered
+  - feedback_shown
+  - player_position_changed
+  - movement_feedback_shown
+  - aim_updated
+  - right_click_fired
+  - shot_feedback_visible
+  deferred_if_unavailable: true
+evidence_contract:
+  telemetry_required: true
+  telemetry_events: *id001
+  required_nodes:
+  - /root/Main
+  - /root/Main/PlayerMarker
+  - /root/Main/AimLine
+  - /root/Main/AimReticle
+  - /root/Main/FirePulse
+  required_claims: &id004
+  - project verifies
+  - target scene launches
+  - scene tree and screenshot evidence are captured
+  - deterministic feature playtest passes
+  - player position changes after replayed movement input
+  - movement is asserted in the same playtest that captures screenshot evidence
+  - aim state reflects replayed pointer coordinate
+  - right click produces observable fire state
+  - movement, aim, and fire are proven in one runtime evidence bundle
+  failure_criteria: &id005
+  - project fails to verify
+  - target scene fails to launch
+  - playtest does not assert the requested feature behavior
+  knowledge_refs: &id002
+  - evidence.player_position_changed
+  - pattern.projectile
+  - concept.game_feel
+  - failure.input_frustration
+  - operator.constrain_input
+  - pattern.blink
+  - pattern.dash
+  - pattern.dodge
+  - pattern.double_jump
+  - pattern.grapple
+  evidence_hooks: &id003
+  - evidence.player_position_changed
+  - evidence.damage_dealt
+  failure_modes:
+  - failure.input_frustration
+knowledge_refs: *id002
+evidence_hooks: *id003
+success_criteria:
+  functional: *id004
+failure_criteria: *id005
+reframe_triggers:
+- runtime evidence contradicts the hypothesis
+- functional evidence passes but the requested player behavior is only proven by proxy
+- human play evidence rejects the direction

@@ -14,6 +14,8 @@ const STRING_ARGS = {
   output: "Output path for a generated artifact.",
   name: "Name for a Playwrite capture or generated wrapper playtest.",
   action: "Godot input action name to press.",
+  session_id: "Sight Creative session id to stamp onto telemetry evidence.",
+  experiment_id: "Sight Creative experiment id to stamp onto telemetry evidence.",
   host: "Bridge host name or IP address."
 };
 

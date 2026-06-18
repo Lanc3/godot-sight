@@ -1,0 +1,1354 @@
+{
+  "concepts": [
+    {
+      "broken_assumptions": [],
+      "core_change": "Combine enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire into one readable loop where combat consequence, reward, pickup, and progression are visible in the same runtime evidence bundle.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "combine_mechanics",
+        "card_grounded_atom_synthesis"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_combine_combat_target_fire_health_bar_atom_loop_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "legibility",
+          "reward",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Combine enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire into one readable loop where combat consequence, reward, pickup, and progression are visible in the same runtime evidence bundle."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "legibility",
+        "reward",
+        "mastery"
+      ],
+      "title": "Card-Grounded Feature Loop"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Explore timing, visibility, pickup radius, reward amount, and level threshold for enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire while preserving every required atom.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "constraint_injection"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_explore_combat_target_fire_health_bar_pacing_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "clarity",
+          "pacing",
+          "confidence"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Explore timing, visibility, pickup radius, reward amount, and level threshold for enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire while preserving every required atom."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "clarity",
+        "pacing",
+        "confidence"
+      ],
+      "title": "Reward Pacing Envelope"
+    },
+    {
+      "broken_assumptions": [
+        "assumption_inversion"
+      ],
+      "core_change": "Invert the reward assumption for enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire: gaining progression should create a readable future decision or risk, not only a bigger number.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "assumption_inversion",
+        "The current project loop is understood enough to mutate safely."
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "transforms"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_invert_combat_target_fire_health_bar_reward_risk_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "tension",
+          "agency",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Invert the reward assumption for enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire: gaining progression should create a readable future decision or risk, not only a bigger number."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "tension",
+        "agency",
+        "mastery"
+      ],
+      "title": "Reward Risk Inversion"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Transfer feedback emphasis from the card repository into enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire: every state change must be readable through HUD, scene state, telemetry, and screenshot evidence.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "mechanic_transfer"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_transfer_combat_target_fire_health_bar_feedback_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "legibility",
+          "control",
+          "reward"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Transfer feedback emphasis from the card repository into enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire: every state change must be readable through HUD, scene state, telemetry, and screenshot evidence."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "legibility",
+        "control",
+        "reward"
+      ],
+      "title": "Feedback Transfer"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Repurpose likely failures in enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire into explicit rules: weak reward, unclear feedback, or hidden state must become visible test failures.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "failure_mode_repurposing"
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_repurpose_combat_target_fire_health_bar_failure_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "clarity",
+          "trust",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Repurpose likely failures in enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire into explicit rules: weak reward, unclear feedback, or hidden state must become visible test failures."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "clarity",
+        "trust",
+        "mastery"
+      ],
+      "title": "Failure-Proof Progression Slice"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Build the smallest playable slice that proves enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire with one deterministic playtest, telemetry trace, screenshot, and coverage report.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "ui.enemy_health_bar",
+        "mechanic.enemy_damage_defeat",
+        "mechanic.xp_drop",
+        "mechanic.xp_pickup",
+        "resource.xp",
+        "progression.level_threshold",
+        "progression.player_level_up",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire"
+      ],
+      "creative_operators": [
+        "exploratory_generation"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.ui_text_visible",
+        "evidence.damage_dealt",
+        "evidence.reward_granted",
+        "evidence.resource_gained",
+        "evidence.meter_changed",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_onboarding",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.cooldown_opacity",
+        "failure.degenerate_strategy",
+        "failure.dominant_strategy"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.enemy_health_bar",
+          "label": "Visible enemy health bar",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "xp_progression"
+      ],
+      "id": "concept_low_cost_combat_target_fire_health_bar_proof_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.source",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.resource",
+        "concept.progression_loop",
+        "concept.juice",
+        "pattern.health",
+        "concept.feedback",
+        "evidence.ui_text_visible",
+        "failure.unclear_feedback",
+        "pattern.projectile",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "pattern.loot_drop",
+        "concept.reward",
+        "evidence.reward_granted",
+        "failure.weak_reward",
+        "failure.unintended_exploit",
+        "pattern.resource_gathering",
+        "evidence.resource_gained",
+        "failure.mechanic_ignored",
+        "concept.sink",
+        "failure.resource_starvation",
+        "concept.difficulty_curve",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.upgrade",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "evidence.feedback_shown",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "confidence",
+          "learnability",
+          "legibility"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Build the smallest playable slice that proves enemy actor, visible enemy health bar, enemy damage and defeat, xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player level-up, xp and level hud feedback, player movement, and right-click fire with one deterministic playtest, telemetry trace, screenshot, and coverage report."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.health",
+        "pattern.projectile",
+        "pattern.loot_drop",
+        "pattern.resource_gathering",
+        "pattern.upgrade",
+        "pattern.sprint"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "commit"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17",
+      "target_aesthetics": [
+        "confidence",
+        "learnability",
+        "legibility"
+      ],
+      "title": "Atom Coverage Runtime Proof"
+    }
+  ],
+  "schema_version": "sight.concept_candidates.v1",
+  "session_id": "session_enemy_xp_feature_spec_codex_v2_2026_06_17"
+}

@@ -1,0 +1,10 @@
+{
+  "brief": "Add smooth twin-stick shooter controls with WASD movement, mouse aim, right click fire, and telemetry-backed runtime evidence.",
+  "constraints": [],
+  "non_goals": [],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_factory_telemetry_2026_06_17",
+  "target_aesthetics": [
+    "control"
+  ]
+}

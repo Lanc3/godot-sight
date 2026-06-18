@@ -27,7 +27,8 @@
     "node": ">=22"
   },
   "workspaces": [
-    "packages/mcp-server"
+    "packages/mcp-server",
+    "packages/creative-mcp-server"
   ],
   "scripts": {
     "test": "npm test --workspaces",

@@ -1,0 +1,11 @@
+{
+  "brief": "Add smooth top-down twin-stick shooter controls using W/A/S/D, mouse movement, and right click.",
+  "constraints": [],
+  "non_goals": [],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_factory_smoke_2026_06_17",
+  "target_aesthetics": [
+    "control",
+    "responsiveness"
+  ]
+}

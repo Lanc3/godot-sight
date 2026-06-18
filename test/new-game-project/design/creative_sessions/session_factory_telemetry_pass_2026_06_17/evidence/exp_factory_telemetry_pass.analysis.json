@@ -1,0 +1,60 @@
+{
+  "confidence": "runtime_verified",
+  "created_at": "2026-06-17T13:15:58Z",
+  "experiment_id": "exp_factory_telemetry_pass",
+  "functional_status": "success",
+  "proven_claims": [
+    "project verifies",
+    "target scene launches",
+    "scene tree and screenshot evidence are captured",
+    "deterministic feature playtest passes",
+    "player position changes after replayed movement input",
+    "movement is asserted in the same playtest that captures screenshot evidence",
+    "aim state reflects replayed pointer coordinate",
+    "right click produces observable fire state",
+    "movement, aim, and fire are proven in one runtime evidence bundle",
+    "telemetry trace collected",
+    "telemetry event observed: aim_updated",
+    "telemetry event observed: experiment_started",
+    "telemetry event observed: feedback_shown",
+    "telemetry event observed: mechanic_triggered",
+    "telemetry event observed: movement_feedback_shown",
+    "telemetry event observed: player_position_changed",
+    "telemetry event observed: right_click_fired",
+    "telemetry event observed: shot_feedback_visible"
+  ],
+  "recommendation": "mda_review",
+  "runtime_sources": [
+    "latest_report",
+    "logs",
+    "playtest",
+    "run_scene",
+    "scene_tree",
+    "screenshot",
+    "stop",
+    "telemetry",
+    "verify_project"
+  ],
+  "schema_version": "sight.evidence_analysis.v1",
+  "screenshots": [
+    "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131556Z-6f2a238f\\screenshots\\015_after_move_aim_fire.png"
+  ],
+  "session_id": "session_factory_telemetry_pass_2026_06_17",
+  "telemetry": {
+    "event_count": 9,
+    "event_names": [
+      "aim_updated",
+      "experiment_started",
+      "feedback_shown",
+      "mechanic_triggered",
+      "movement_feedback_shown",
+      "player_position_changed",
+      "right_click_fired",
+      "shot_feedback_visible"
+    ],
+    "missing_events": [],
+    "status": "success",
+    "trace_file": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\.godot_sight\\runs\\20260617T131558Z-5965cc7d\\telemetry-trace.json"
+  },
+  "unproven_claims": []
+}

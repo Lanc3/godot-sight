@@ -1,0 +1,22 @@
+{
+  "example_task": "Make dash more creative without adding buttons.",
+  "recommended_card_queries": [
+    "pattern.dash",
+    "concept.risk_reward",
+    "concept.game_feel",
+    "failure.mechanic_mandatory",
+    "failure.cooldown_opacity",
+    "operator.delay_cost",
+    "operator.make_enemy_use_player_mechanic",
+    "evidence.player_position_changed",
+    "evidence.meter_changed",
+    "evidence.player_repeated_action"
+  ],
+  "expected_agent_behavior": [
+    "Generate alternatives across combinational, exploratory, and transformational modes.",
+    "Select a quality-diversity frontier, not just the safest idea.",
+    "Compile one candidate into a Godot Sight experiment.",
+    "Add telemetry for dash_started, dash_completed, dash_cost_paid, feedback_shown.",
+    "Record evidence confidence separately from creative prediction."
+  ]
+}

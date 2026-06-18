@@ -1,0 +1,47 @@
+schema_version: '1'
+name: exp_factory_telemetry_pass
+scene: res://main.tscn
+replay_environment:
+  viewport:
+    width: 1152
+    height: 648
+events:
+- wait_ms: 100
+- pointer_path:
+    x: 420
+    y: 160
+    drag: false
+- wait_ms: 50
+- key:
+    physical_keycode: 87
+    keycode: 87
+    key_label: W
+    pressed: true
+- key:
+    physical_keycode: 68
+    keycode: 68
+    key_label: D
+    pressed: true
+- wait_ms: 420
+- key:
+    physical_keycode: 87
+    keycode: 87
+    key_label: W
+    pressed: false
+- key:
+    physical_keycode: 68
+    keycode: 68
+    key_label: D
+    pressed: false
+- wait_ms: 80
+- mouse_click:
+    x: 420
+    y: 160
+    button: right
+    pressed: true
+- mouse_click:
+    x: 420
+    y: 160
+    button: right
+    pressed: false
+- wait_ms: 80

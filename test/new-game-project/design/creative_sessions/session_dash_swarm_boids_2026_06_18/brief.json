@@ -1,0 +1,20 @@
+{
+  "brief": "Add a small player dash tied to the space bar key that dashes the player in the mouse direction. Add enemy AI that follows and swarms the player using boids-like steering.",
+  "constraints": [
+    "Use the existing test Godot project only; do not edit Godot Sight runtime code.",
+    "Dash must be triggered by the Space key and travel toward the current mouse direction.",
+    "Enemy movement should read as a swarm, with separation to avoid identical stacking.",
+    "Feature must include visual feedback, UI/player feedback, telemetry, and deterministic playtest evidence."
+  ],
+  "non_goals": [
+    "Do not implement a full pathfinding/navigation system.",
+    "Do not add a new weapon or progression system in this experiment."
+  ],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_dash_swarm_boids_2026_06_18",
+  "target_aesthetics": [
+    "responsive kinetic control",
+    "readable pressure",
+    "survivable swarm tension"
+  ]
+}

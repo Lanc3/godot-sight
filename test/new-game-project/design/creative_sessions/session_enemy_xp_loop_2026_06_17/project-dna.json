@@ -1,0 +1,11 @@
+{
+  "autoloads": [
+    "GodotSightBridge"
+  ],
+  "design_pillars": [],
+  "input_actions": [],
+  "main_scene": "res://main.tscn",
+  "project": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project",
+  "schema_version": "sight.project_dna.v1",
+  "session_id": "session_enemy_xp_loop_2026_06_17"
+}

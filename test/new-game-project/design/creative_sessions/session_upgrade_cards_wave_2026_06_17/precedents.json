@@ -1,0 +1,1173 @@
+{
+  "matches": [
+    {
+      "card_type": "pattern",
+      "category": "progression",
+      "creative_operators": {
+        "combinational": [
+          "Combine upgrade with a resource, UI pattern, enemy behavior, or progression rule.",
+          "Transfer upgrade into a genre where it normally does not appear."
+        ],
+        "exploratory": [
+          "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+          "Create a safe variant, a risky variant, and a legibility-first variant."
+        ],
+        "transformational": [
+          "Make upgrade change information, social state, or world state instead of only immediate mechanics.",
+          "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+        ]
+      },
+      "definition": "A change that increases capability, unlocks options, or alters how existing verbs behave.",
+      "design_questions": [
+        "What player problem does upgrade solve or create?",
+        "What state changes when upgrade is used?",
+        "What feedback makes the result visible, audible, or otherwise legible?",
+        "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+        "How does this pattern participate in the core gameplay loop?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter upgrade during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_progression_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.power_creep",
+        "failure.grind",
+        "failure.false_choice",
+        "failure.progression_dead_end"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_property",
+        "get_telemetry",
+        "run_playtest",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.upgrade",
+      "name": "Upgrade",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__upgrade.json",
+      "related_concepts": [
+        "concept.core_mechanic",
+        "concept.feedback",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.state"
+      ],
+      "score": 12,
+      "telemetry_signals": [
+        "upgrade_available",
+        "upgrade_started",
+        "upgrade_completed",
+        "upgrade_state_changed",
+        "upgrade_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "creative_operators": {},
+      "definition": "Detects that an enemy changed intent, alertness, phase, vulnerability, target, or behavior.",
+      "design_questions": [],
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "get_telemetry",
+        "run_playtest",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "evidence.enemy_state_changed",
+      "name": "Enemy State Changed",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__enemy_state_changed.json",
+      "related_concepts": [],
+      "score": 11,
+      "telemetry_signals": [
+        "enemy_state_changed",
+        "enemy_state_changed_before",
+        "enemy_state_changed_after",
+        "enemy_state_changed_feedback",
+        "enemy_state_changed_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "structure",
+      "creative_operators": {
+        "combinational": [
+          "Combine random encounter with a resource, UI pattern, enemy behavior, or progression rule.",
+          "Transfer random encounter into a genre where it normally does not appear."
+        ],
+        "exploratory": [
+          "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+          "Create a safe variant, a risky variant, and a legibility-first variant."
+        ],
+        "transformational": [
+          "Make random encounter change information, social state, or world state instead of only immediate mechanics.",
+          "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+        ]
+      },
+      "definition": "A variable event pattern that introduces uncertainty, replay variety, interruption, or systemic surprise.",
+      "design_questions": [
+        "What player problem does random encounter solve or create?",
+        "What state changes when random encounter is used?",
+        "What feedback makes the result visible, audible, or otherwise legible?",
+        "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+        "How does this pattern participate in the core gameplay loop?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter random encounter during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_structure_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.pacing_collapse",
+        "failure.difficulty_spike",
+        "failure.overlong_loop",
+        "failure.weak_reward"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture",
+        "latest_report",
+        "get_logs"
+      ],
+      "id": "pattern.random_encounter",
+      "name": "Random Encounter",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__random_encounter.json",
+      "related_concepts": [
+        "concept.core_mechanic",
+        "concept.feedback",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.state"
+      ],
+      "score": 8,
+      "telemetry_signals": [
+        "random_encounter_available",
+        "random_encounter_started",
+        "random_encounter_completed",
+        "random_encounter_state_changed",
+        "random_encounter_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "combat",
+      "creative_operators": {
+        "combinational": [
+          "Combine wave defense with a resource, UI pattern, enemy behavior, or progression rule.",
+          "Transfer wave defense into a genre where it normally does not appear."
+        ],
+        "exploratory": [
+          "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+          "Create a safe variant, a risky variant, and a legibility-first variant."
+        ],
+        "transformational": [
+          "Make wave defense change information, social state, or world state instead of only immediate mechanics.",
+          "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+        ]
+      },
+      "definition": "A survival structure where enemies or threats arrive in timed or triggered groups.",
+      "design_questions": [
+        "What player problem does wave defense solve or create?",
+        "What state changes when wave defense is used?",
+        "What feedback makes the result visible, audible, or otherwise legible?",
+        "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+        "How does this pattern participate in the core gameplay loop?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter wave defense during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_combat_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.bad_telegraph",
+        "failure.unfair_punishment",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_telemetry",
+        "run_playtest",
+        "screenshot",
+        "get_logs",
+        "get_logs"
+      ],
+      "id": "pattern.wave_defense",
+      "name": "Wave Defense",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__wave_defense.json",
+      "related_concepts": [
+        "concept.core_mechanic",
+        "concept.feedback",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.state"
+      ],
+      "score": 8,
+      "telemetry_signals": [
+        "wave_defense_available",
+        "wave_defense_started",
+        "wave_defense_completed",
+        "wave_defense_state_changed",
+        "wave_defense_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "systems",
+      "creative_operators": {
+        "combinational": [
+          "Combine constraint with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair constraint with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what constraint means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A rule, limit, cost, spatial boundary, timing requirement, or condition that shapes possible action.",
+      "design_questions": [
+        "What role does constraint play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does constraint modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.degenerate_strategy",
+        "failure.economy_inflation",
+        "failure.resource_starvation"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.constraint",
+      "name": "Constraint",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__constraint.json",
+      "related_concepts": [
+        "concept.progression_loop",
+        "concept.tension",
+        "concept.meaningful_choice",
+        "concept.reward",
+        "concept.tutorialization"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "constraint_introduced",
+        "constraint_used",
+        "constraint_state_changed",
+        "constraint_feedback_shown",
+        "constraint_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "player_experience",
+      "creative_operators": {
+        "combinational": [
+          "Combine meaningful choice with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair meaningful choice with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what meaningful choice means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A decision where alternatives differ in consequence, tradeoff, information, expression, or future possibility.",
+      "design_questions": [
+        "What role does meaningful choice play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does meaningful choice modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.meaningful_choice",
+      "name": "Meaningful Choice",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__meaningful_choice.json",
+      "related_concepts": [
+        "concept.pacing",
+        "concept.sink",
+        "concept.legibility",
+        "concept.dominant_strategy",
+        "concept.fellowship"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "meaningful_choice_introduced",
+        "meaningful_choice_used",
+        "meaningful_choice_state_changed",
+        "meaningful_choice_feedback_shown",
+        "meaningful_choice_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "loops",
+      "creative_operators": {
+        "combinational": [
+          "Combine progression loop with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair progression loop with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what progression loop means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A longer-term loop where play produces growth, unlocks, mastery, narrative change, or strategic options.",
+      "design_questions": [
+        "What role does progression loop play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does progression loop modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.progression_loop",
+      "name": "Progression Loop",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__progression_loop.json",
+      "related_concepts": [
+        "concept.source",
+        "concept.core_gameplay_loop",
+        "concept.punishment",
+        "concept.tension",
+        "concept.economy"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "progression_loop_introduced",
+        "progression_loop_used",
+        "progression_loop_state_changed",
+        "progression_loop_feedback_shown",
+        "progression_loop_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "player_experience",
+      "creative_operators": {
+        "combinational": [
+          "Combine reward with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair reward with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what reward means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A positive consequence that reinforces action, supports motivation, or opens new possibilities.",
+      "design_questions": [
+        "What role does reward play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does reward modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.reward",
+      "name": "Reward",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__reward.json",
+      "related_concepts": [
+        "concept.economy",
+        "concept.state",
+        "concept.legibility",
+        "concept.affordance",
+        "concept.difficulty_curve"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "reward_introduced",
+        "reward_used",
+        "reward_state_changed",
+        "reward_feedback_shown",
+        "reward_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "systems",
+      "creative_operators": {
+        "combinational": [
+          "Combine state with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair state with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what state means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A stored condition of the game, player, world, UI, or system that changes behavior or meaning.",
+      "design_questions": [
+        "What role does state play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does state modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.degenerate_strategy",
+        "failure.economy_inflation",
+        "failure.resource_starvation"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.state",
+      "name": "State",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__state.json",
+      "related_concepts": [
+        "concept.verb",
+        "concept.tutorialization",
+        "concept.tension",
+        "concept.pacing",
+        "concept.fellowship"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "state_introduced",
+        "state_used",
+        "state_state_changed",
+        "state_feedback_shown",
+        "state_loop_impact"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "creative_operators": {},
+      "definition": "Detects that an attack or hazard changed health, shield, stagger, or similar damage state.",
+      "design_questions": [],
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "get_telemetry",
+        "run_playtest",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "evidence.damage_dealt",
+      "name": "Damage Dealt",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__damage_dealt.json",
+      "related_concepts": [],
+      "score": 7,
+      "telemetry_signals": [
+        "damage_dealt",
+        "damage_dealt_before",
+        "damage_dealt_after",
+        "damage_dealt_feedback",
+        "damage_dealt_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "combat",
+      "creative_operators": {
+        "combinational": [
+          "Combine enemy telegraph with a resource, UI pattern, enemy behavior, or progression rule.",
+          "Transfer enemy telegraph into a genre where it normally does not appear."
+        ],
+        "exploratory": [
+          "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+          "Create a safe variant, a risky variant, and a legibility-first variant."
+        ],
+        "transformational": [
+          "Make enemy telegraph change information, social state, or world state instead of only immediate mechanics.",
+          "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+        ]
+      },
+      "definition": "A readable warning that communicates enemy intent before an attack, action, or state change.",
+      "design_questions": [
+        "What player problem does enemy telegraph solve or create?",
+        "What state changes when enemy telegraph is used?",
+        "What feedback makes the result visible, audible, or otherwise legible?",
+        "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+        "How does this pattern participate in the core gameplay loop?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter enemy telegraph during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_combat_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.bad_telegraph",
+        "failure.unfair_punishment",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_telemetry",
+        "run_playtest",
+        "screenshot",
+        "get_logs",
+        "get_logs"
+      ],
+      "id": "pattern.enemy_telegraph",
+      "name": "Enemy Telegraph",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__enemy_telegraph.json",
+      "related_concepts": [
+        "concept.core_mechanic",
+        "concept.feedback",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.state"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "enemy_telegraph_available",
+        "enemy_telegraph_started",
+        "enemy_telegraph_completed",
+        "enemy_telegraph_state_changed",
+        "enemy_telegraph_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "information",
+      "creative_operators": {
+        "combinational": [
+          "Combine fog of war with a resource, UI pattern, enemy behavior, or progression rule.",
+          "Transfer fog of war into a genre where it normally does not appear."
+        ],
+        "exploratory": [
+          "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+          "Create a safe variant, a risky variant, and a legibility-first variant."
+        ],
+        "transformational": [
+          "Make fog of war change information, social state, or world state instead of only immediate mechanics.",
+          "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+        ]
+      },
+      "definition": "A visibility pattern that hides unexplored or unobserved information until revealed by play.",
+      "design_questions": [
+        "What player problem does fog of war solve or create?",
+        "What state changes when fog of war is used?",
+        "What feedback makes the result visible, audible, or otherwise legible?",
+        "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+        "How does this pattern participate in the core gameplay loop?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter fog of war during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_information_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.hidden_state",
+        "failure.level_navigation_confusion",
+        "failure.objective_ambiguity",
+        "failure.no_readable_consequence"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "screenshot",
+        "get_scene_tree",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.fog_of_war",
+      "name": "Fog Of War",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__fog_of_war.json",
+      "related_concepts": [
+        "concept.core_mechanic",
+        "concept.feedback",
+        "concept.risk_reward",
+        "concept.legibility",
+        "concept.state"
+      ],
+      "score": 7,
+      "telemetry_signals": [
+        "fog_of_war_available",
+        "fog_of_war_started",
+        "fog_of_war_completed",
+        "fog_of_war_state_changed",
+        "fog_of_war_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "loops",
+      "creative_operators": {
+        "combinational": [
+          "Combine gameplay loop with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair gameplay loop with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what gameplay loop means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A repeatable cycle of challenge, action, feedback, and consequence that structures player engagement.",
+      "design_questions": [
+        "What role does gameplay loop play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does gameplay loop modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.gameplay_loop",
+      "name": "Gameplay Loop",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__gameplay_loop.json",
+      "related_concepts": [
+        "concept.progression_loop",
+        "concept.verb",
+        "concept.meaningful_choice",
+        "concept.fellowship",
+        "concept.dominant_strategy"
+      ],
+      "score": 6,
+      "telemetry_signals": [
+        "gameplay_loop_introduced",
+        "gameplay_loop_used",
+        "gameplay_loop_state_changed",
+        "gameplay_loop_feedback_shown",
+        "gameplay_loop_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "player_experience",
+      "creative_operators": {
+        "combinational": [
+          "Combine risk/reward with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair risk/reward with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what risk/reward means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A design relationship where greater danger, cost, or uncertainty is paired with greater potential value.",
+      "design_questions": [
+        "What role does risk/reward play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does risk/reward modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.unclear_feedback",
+        "failure.mechanic_disconnected_from_core_loop",
+        "failure.no_readable_consequence",
+        "failure.complexity_creep"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.risk_reward",
+      "name": "Risk/Reward",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__risk_reward.json",
+      "related_concepts": [
+        "concept.economy",
+        "concept.game_feel",
+        "concept.reward",
+        "concept.source",
+        "concept.resource"
+      ],
+      "score": 6,
+      "telemetry_signals": [
+        "risk_reward_introduced",
+        "risk_reward_used",
+        "risk_reward_state_changed",
+        "risk_reward_feedback_shown",
+        "risk_reward_loop_impact"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "systems",
+      "creative_operators": {
+        "combinational": [
+          "Combine sink with a mechanic, UI pattern, or genre loop that normally lives elsewhere.",
+          "Pair sink with a contrasting aesthetic such as tension, calm, mastery, discovery, or expression."
+        ],
+        "exploratory": [
+          "Vary timing, cost, visibility, frequency, reward size, risk, and information availability.",
+          "Generate low-cost and high-risk variants to expose the shape of the design space."
+        ],
+        "transformational": [
+          "Change what sink means: cost becomes reward, failure becomes resource, or feedback becomes mechanic.",
+          "Invert a hidden assumption and ask what new core loop emerges."
+        ]
+      },
+      "definition": "A system that removes or consumes a resource to control abundance, choice, pacing, or progression.",
+      "design_questions": [
+        "What role does sink play in the current project DNA?",
+        "Which player verb, state, loop, or feedback channel does sink modify?",
+        "What assumption would be broken if this concept were transformed?",
+        "What evidence would show that this concept improved the target player experience?",
+        "What failure mode would make this concept harmful or irrelevant?"
+      ],
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.degenerate_strategy",
+        "failure.economy_inflation",
+        "failure.resource_starvation"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.sink",
+      "name": "Sink",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__sink.json",
+      "related_concepts": [
+        "concept.emergence",
+        "concept.juice",
+        "concept.verb",
+        "concept.reward",
+        "concept.constraint"
+      ],
+      "score": 6,
+      "telemetry_signals": [
+        "sink_introduced",
+        "sink_used",
+        "sink_state_changed",
+        "sink_feedback_shown",
+        "sink_loop_impact"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "creative_operators": {},
+      "definition": "Detects that enemy behavior changed in response to player action.",
+      "design_questions": [],
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "get_telemetry",
+        "run_playtest",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "evidence.enemy_reacted",
+      "name": "Enemy Reacted",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__enemy_reacted.json",
+      "related_concepts": [],
+      "score": 6,
+      "telemetry_signals": [
+        "enemy_reacted",
+        "enemy_reacted_before",
+        "enemy_reacted_after",
+        "enemy_reacted_feedback",
+        "enemy_reacted_failed_or_missing"
+      ]
+    }
+  ],
+  "near_matches": [
+    "pattern.upgrade",
+    "evidence.enemy_state_changed",
+    "pattern.random_encounter",
+    "pattern.wave_defense",
+    "concept.constraint",
+    "concept.meaningful_choice",
+    "concept.progression_loop",
+    "concept.reward",
+    "concept.state",
+    "evidence.damage_dealt",
+    "pattern.enemy_telegraph",
+    "pattern.fog_of_war",
+    "concept.gameplay_loop",
+    "concept.risk_reward",
+    "concept.sink",
+    "evidence.enemy_reacted"
+  ],
+  "novelty_risks": [
+    "A screenshot may show feedback while timing, clarity, or context remain poor.",
+    "Telemetry may confirm function without confirming value.",
+    "The event may be emitted even though the player did not perceive it.",
+    "The playtest path may trigger the state but not represent normal player behavior.",
+    "failure.animation_lock_frustration",
+    "failure.bad_telegraph",
+    "failure.complexity_creep",
+    "failure.degenerate_strategy"
+  ],
+  "overused_patterns": [],
+  "query": "level up weapon upgrade card choice 1 of 3 upgrade cards enemy wave system",
+  "schema_version": "sight.precedent_hit.v1",
+  "underexplored_axes": [
+    "constraint_feedback_shown",
+    "constraint_introduced",
+    "constraint_loop_impact",
+    "constraint_state_changed",
+    "constraint_used",
+    "damage_dealt",
+    "damage_dealt_after",
+    "damage_dealt_before"
+  ]
+}

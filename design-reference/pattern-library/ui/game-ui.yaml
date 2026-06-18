@@ -1,0 +1,48 @@
+patterns:
+  - id: ui.hud.meter
+    name: HUD meter
+    common_patterns:
+      - resource bar
+      - cooldown ring
+      - icon fill
+    common_failure_modes:
+      - too small during action
+      - hidden relationship to mechanic
+      - changes not animated or audible
+    underexplored_axes:
+      - diegetic meter
+      - enemy-visible meter
+      - meter as interactable object
+    evidence_checks:
+      - assert_node_visible
+      - screenshot
+      - assert_text_contains
+
+  - id: ui.tutorial.progressive_disclosure
+    name: Progressive disclosure tutorial
+    common_patterns:
+      - introduce mechanic after first need
+      - show hint only in context
+    common_failure_modes:
+      - hint appears too late
+      - hint interrupts flow
+      - player cannot retry safely
+    underexplored_axes:
+      - tutorial as enemy behavior
+      - tutorial as environmental affordance
+      - tutorial as optional ghost replay
+
+  - id: ui.feedback.cooldown
+    name: Cooldown feedback
+    common_patterns:
+      - radial timer
+      - grayed icon
+      - sound on ready
+    common_failure_modes:
+      - player misses ready state
+      - conflicts with visual noise
+      - unclear why ability failed
+    underexplored_axes:
+      - cooldown represented in enemy animation
+      - cooldown represented through world lighting
+      - failure feedback explains state transition

@@ -146,3 +146,18 @@ def test_capture_shutdown_persists_recoverable_draft() -> None:
     assert "FileAccess.open" in source
     assert "JSON.stringify(_capture_playwrite_document())" in source
     assert 'JSON.stringify(_capture_playwrite_document(), "\\t")' not in source
+
+
+def test_bridge_exposes_telemetry_api_and_methods() -> None:
+    source = read_bridge()
+    handler = source.split("func _handle_request(")[1]
+    handler_body = handler.split("\nfunc ")[0]
+
+    assert "func event(" in source
+    assert "func metric(" in source
+    assert "func state(" in source
+    assert "func _telemetry_trace(" in source
+    assert '"telemetry.get"' in handler_body
+    assert '"telemetry.clear"' in handler_body
+    assert '"telemetry.export"' in handler_body
+    assert '"sight.telemetry_trace.v1"' in source

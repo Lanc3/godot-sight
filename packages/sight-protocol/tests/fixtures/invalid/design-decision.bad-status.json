@@ -1,0 +1,8 @@
+{
+  "schema_version": "sight.design_decision.v1",
+  "decision_id": "decision_invalid",
+  "session_id": "session_invalid",
+  "status": "park_for_later",
+  "accepted_by": "human",
+  "reasoning": []
+}

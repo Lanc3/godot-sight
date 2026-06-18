@@ -1,0 +1,10 @@
+{
+  "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+  "constraints": [],
+  "non_goals": [],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_upgrade_cards_wave_v2_2026_06_17",
+  "target_aesthetics": [
+    "strategic mastery"
+  ]
+}

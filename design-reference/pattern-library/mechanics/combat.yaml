@@ -1,0 +1,61 @@
+patterns:
+  - id: combat.parry.timing
+    name: Timing parry
+    common_in:
+      - soulslike
+      - character action
+      - metroidvania
+    common_patterns:
+      - perfect timing opens enemy stagger window
+      - parry restores resource
+      - parry reflects projectile
+    common_failure_modes:
+      - high skill floor
+      - unreadable enemy telegraphs
+      - dominant defensive rhythm
+    underexplored_axes:
+      - social parry
+      - information parry
+      - economic parry
+      - delayed parry consequence
+    creative_mutations:
+      - parry changes enemy belief state
+      - parry records a future counterbeat
+      - parry transfers risk to nearby enemies
+
+  - id: combat.stagger.commitment
+    name: Commitment and stagger
+    common_in:
+      - action RPG
+      - brawler
+    common_patterns:
+      - heavy attacks increase stagger
+      - repeated hits fill posture meter
+    common_failure_modes:
+      - players optimize one dominant combo
+      - feedback unclear
+      - enemies become damage sponges
+    underexplored_axes:
+      - stagger from deception
+      - stagger from spatial commitment
+      - stagger as negotiation state
+
+  - id: combat.status.effect
+    name: Status effect
+    common_in:
+      - RPG
+      - roguelike
+      - tactics
+    common_patterns:
+      - poison over time
+      - slow
+      - burn
+      - stun
+    common_failure_modes:
+      - too passive
+      - UI overload
+      - poor feedback timing
+    underexplored_axes:
+      - status as player-authored rule
+      - status with reversible ownership
+      - status that changes enemy goals

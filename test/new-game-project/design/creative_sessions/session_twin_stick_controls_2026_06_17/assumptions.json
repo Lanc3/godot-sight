@@ -1,0 +1,26 @@
+{
+  "schema_version": "sight.assumption_map.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "assumptions": [
+    {
+      "id": "asm_wasd_replay_moves_player",
+      "claim": "Raw Playwrite key events for W and D will be visible to Godot's physical-key state and move PlayerMarker during replay.",
+      "evidence_hook": "playtests/creative/exp_twin_stick_controls.yml assert_position_changed"
+    },
+    {
+      "id": "asm_mouse_aim_is_observable",
+      "claim": "Mouse motion and right-click coordinates can be reflected in AimLabel and screenshots.",
+      "evidence_hook": "AimLabel assertion and screenshot after_twin_stick_controls"
+    },
+    {
+      "id": "asm_fire_feedback_sufficient_without_enemies",
+      "claim": "A shot count plus fire pulse is enough to prove right-click intent in an empty harness.",
+      "evidence_hook": "FireLabel assertion and screenshot after_twin_stick_controls"
+    },
+    {
+      "id": "asm_smoothness_needs_human_followup",
+      "claim": "Automated evidence can prove movement happened, but final feel quality still needs human play judgment.",
+      "evidence_hook": "MDA analysis confidence note"
+    }
+  ]
+}

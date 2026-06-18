@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "assumptions": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\assumptions.json",
+    "brief": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\brief.json",
+    "candidates": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\candidates.json",
+    "codex_handoff": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\handoffs\\exp_enemy_xp_loop.codex.md",
+    "decision": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\decision.json",
+    "design_space": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\design-space.json",
+    "evaluation_matrix": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\evaluation-matrix.json",
+    "evidence_analysis": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\evidence\\exp_enemy_xp_loop.analysis.json",
+    "evidence_bundle": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\evidence\\exp_enemy_xp_loop.evidence.json",
+    "evidence_checklist": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\experiments\\exp_enemy_xp_loop.evidence.md",
+    "evidence_summary": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\evidence\\exp_enemy_xp_loop.summary.md",
+    "experiment": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\experiments\\exp_enemy_xp_loop.yaml",
+    "final_decision": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\final-decision.md",
+    "frontier": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\selected-frontier.json",
+    "implementation_ready": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\implementation-ready.json",
+    "mda_analysis": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\mda-analysis.json",
+    "mda_markdown": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\mda-analysis.md",
+    "playtest": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\playtests\\creative\\exp_enemy_xp_loop.yml",
+    "playwrite": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\playtests\\creative\\exp_enemy_xp_loop.playwrite.yml",
+    "precedents": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\precedents.json",
+    "project_dna": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\project-dna.json",
+    "scene_test_plan": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\experiments\\exp_enemy_xp_loop.scene-test-plan.md",
+    "telemetry_plan": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_enemy_xp_loop_2026_06_17\\experiments\\exp_enemy_xp_loop.telemetry.md"
+  },
+  "created_at": "2026-06-17T14:15:37Z",
+  "next_allowed_tools": [],
+  "project": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project",
+  "schema_version": "sight.creative_session.v1",
+  "session_id": "session_enemy_xp_loop_2026_06_17",
+  "state": "decision_recorded"
+}

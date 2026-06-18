@@ -1,0 +1,430 @@
+schema_version: sight.design_experiment.v1
+experiment_id: exp_enemy_xp_feature_spec_codex_v2
+session_id: session_enemy_xp_feature_spec_codex_v2_2026_06_17
+concept_id: concept_combine_combat_target_fire_health_bar_atom_loop_001
+hypothesis: Combine enemy actor, visible enemy health bar, enemy damage and defeat,
+  xp drop from defeated enemy, xp pickup, xp resource total, level threshold, player
+  level-up, xp and level hud feedback, player movement, and right-click fire into
+  one readable loop where combat consequence, reward, pickup, and progression are
+  visible in the same runtime evidence bundle.
+feature_kind: twin_stick_or_combat_movement
+feature_tags:
+- combat_target
+- fire
+- health_bar
+- level_up
+- loot_drop
+- movement
+- pickup_resource
+- xp_progression
+feature_spec:
+  path: D:\work\Godot-Sight-Upgrade\godot-sight\test\new-game-project\design\creative_sessions\session_enemy_xp_feature_spec_codex_v2_2026_06_17\feature-spec.json
+  required_atom_ids:
+  - actor.enemy
+  - ui.enemy_health_bar
+  - mechanic.enemy_damage_defeat
+  - mechanic.xp_drop
+  - mechanic.xp_pickup
+  - resource.xp
+  - progression.level_threshold
+  - progression.player_level_up
+  - ui.xp_level_hud
+  - control.player_movement
+  - mechanic.right_click_fire
+scene:
+  path: res://main.tscn
+implementation_plan:
+  codex_tasks:
+  - Add visible enemies under a stable scene path so Godot Sight can assert they exist.
+  - Add visible enemy health bars or health text that updates when enemies are hit
+    or defeated.
+  - Let player fire or attack reduce enemy health and mark enemies as defeated.
+  - Spawn visible XP drops from defeated enemies under a stable scene path.
+  - Let nearby player collision or proximity collect XP drops.
+  - Track XP gained from pickups and expose it through HUD text and telemetry metrics.
+  - Define an XP threshold and use the playtest path to reach it deterministically.
+  - Increase player level after enough XP is collected and expose the change in HUD
+    and telemetry.
+  - Expose stable XP and level HUD text that Godot Sight can assert.
+  - Implement smooth player movement with a stable visible player node.
+  - Implement right-click fire feedback and connect it to the target interaction.
+  - Emit telemetry events for enemy_wave_spawned, enemy_hit, enemy_defeated, xp_drop_spawned,
+    xp_picked_up, player_leveled_up, feedback_shown, player_position_changed, movement_feedback_shown,
+    right_click_fired, shot_feedback_visible.
+  - Emit telemetry metrics for xp_total, player_level, player_speed.
+  - Emit telemetry states for progression_state=level_up, combat_phase=firing_feedback.
+  - Expose stable runtime nodes and HUD text matching the generated playtest assertions.
+  - Do not record acceptance until Sight Creative has analyzed Godot Sight evidence
+    and human taste has reviewed accepted directions.
+  atom_task_map:
+    actor.enemy: Add visible enemies under a stable scene path so Godot Sight can
+      assert they exist.
+    ui.enemy_health_bar: Add visible enemy health bars or health text that updates
+      when enemies are hit or defeated.
+    mechanic.enemy_damage_defeat: Let player fire or attack reduce enemy health and
+      mark enemies as defeated.
+    mechanic.xp_drop: Spawn visible XP drops from defeated enemies under a stable
+      scene path.
+    mechanic.xp_pickup: Let nearby player collision or proximity collect XP drops.
+    resource.xp: Track XP gained from pickups and expose it through HUD text and telemetry
+      metrics.
+    progression.level_threshold: Define an XP threshold and use the playtest path
+      to reach it deterministically.
+    progression.player_level_up: Increase player level after enough XP is collected
+      and expose the change in HUD and telemetry.
+    ui.xp_level_hud: Expose stable XP and level HUD text that Godot Sight can assert.
+    control.player_movement: Implement smooth player movement with a stable visible
+      player node.
+    mechanic.right_click_fire: Implement right-click fire feedback and connect it
+      to the target interaction.
+runtime_evidence:
+  verify_project: true
+  run_scene: true
+  scene_tree: true
+  screenshot: true
+  run_playtest: true
+  get_logs: true
+  get_telemetry: true
+telemetry_requirements:
+  required_events: &id001
+  - experiment_started
+  - mechanic_triggered
+  - feedback_shown
+  - enemy_wave_spawned
+  - enemy_hit
+  - enemy_defeated
+  - xp_drop_spawned
+  - xp_picked_up
+  - player_leveled_up
+  - player_position_changed
+  - movement_feedback_shown
+  - right_click_fired
+  - shot_feedback_visible
+  deferred_if_unavailable: true
+evidence_contract:
+  telemetry_required: true
+  telemetry_events: *id001
+  telemetry_metrics:
+  - xp_total
+  - player_level
+  - player_speed
+  telemetry_states:
+  - state: progression_state
+    value: level_up
+  - state: combat_phase
+    value: firing_feedback
+  required_nodes:
+  - /root/Main
+  - /root/Main/Enemies/Enemy01
+  - /root/Main/Enemies/Enemy01/HealthText
+  - /root/Main/XPDrops/XPDrop01
+  - /root/Main/HUD/XPLabel
+  - /root/Main/HUD/LevelLabel
+  - /root/Main/PlayerMarker
+  - /root/Main/FirePulse
+  required_claims: &id002
+  - project verifies
+  - target scene launches
+  - scene tree and screenshot evidence are captured
+  - deterministic feature playtest passes
+  - 'feature atom proven: Enemy actor'
+  - 'feature atom proven: Visible enemy health bar'
+  - 'feature atom proven: Enemy damage and defeat'
+  - 'feature atom proven: XP drop from defeated enemy'
+  - 'feature atom proven: XP pickup'
+  - 'feature atom proven: XP resource total'
+  - 'feature atom proven: Level threshold'
+  - 'feature atom proven: Player level-up'
+  - 'feature atom proven: XP and level HUD feedback'
+  - 'feature atom proven: Player movement'
+  - 'feature atom proven: Right-click fire'
+  failure_criteria: &id003
+  - project fails to verify
+  - target scene fails to launch
+  - playtest does not assert every required FeatureSpec atom
+  - telemetry is missing for a dynamic FeatureSpec atom
+  - runtime evidence contradicts the requested feature behavior
+  knowledge_refs:
+  - pattern.weak_point
+  - pattern.wave_defense
+  - evidence.enemy_state_changed
+  - failure.enemy_sameness
+  - concept.source
+  - concept.risk_reward
+  - concept.legibility
+  - concept.resource
+  - concept.progression_loop
+  - concept.juice
+  - pattern.health
+  - concept.feedback
+  - evidence.ui_text_visible
+  - failure.unclear_feedback
+  - pattern.projectile
+  - evidence.damage_dealt
+  - failure.no_readable_consequence
+  - pattern.loot_drop
+  - concept.reward
+  - evidence.reward_granted
+  - failure.weak_reward
+  - failure.unintended_exploit
+  - pattern.resource_gathering
+  - evidence.resource_gained
+  - failure.mechanic_ignored
+  - concept.sink
+  - failure.resource_starvation
+  - concept.difficulty_curve
+  - evidence.meter_changed
+  - failure.progression_dead_end
+  - pattern.upgrade
+  - evidence.state_changed
+  - failure.power_creep
+  - evidence.feedback_shown
+  - failure.ui_clutter
+  - pattern.sprint
+  - concept.game_feel
+  - evidence.player_position_changed
+  - failure.input_frustration
+  - evidence.mechanic_triggered
+  - failure.feedback_delay
+  evidence_hooks:
+  - evidence.enemy_state_changed
+  - evidence.ui_text_visible
+  - evidence.damage_dealt
+  - evidence.reward_granted
+  - evidence.resource_gained
+  - evidence.meter_changed
+  - evidence.state_changed
+  - evidence.feedback_shown
+  - evidence.player_position_changed
+  - evidence.mechanic_triggered
+  failure_modes:
+  - A screenshot may show feedback while timing, clarity, or context remain poor.
+  - Telemetry may confirm function without confirming value.
+  - The event may be emitted even though the player did not perceive it.
+  - The playtest path may trigger the state but not represent normal player behavior.
+  - failure.animation_lock_frustration
+  - failure.bad_onboarding
+  - failure.bad_telegraph
+  - failure.complexity_creep
+  - failure.cooldown_opacity
+  - failure.degenerate_strategy
+  - failure.dominant_strategy
+spec_coverage:
+  status: covered
+  atoms:
+    actor.enemy:
+      status: covered
+      missing: []
+      label: Enemy actor
+      codex_task: Add visible enemies under a stable scene path so Godot Sight can
+        assert they exist.
+      playtest_assertions:
+      - assert_node_exists
+      telemetry_events:
+      - enemy_wave_spawned
+      visible_nodes:
+      - /root/Main/Enemies/Enemy01
+    ui.enemy_health_bar:
+      status: covered
+      missing: []
+      label: Visible enemy health bar
+      codex_task: Add visible enemy health bars or health text that updates when enemies
+        are hit or defeated.
+      playtest_assertions:
+      - assert_text_contains
+      telemetry_events:
+      - enemy_hit
+      visible_nodes:
+      - /root/Main/Enemies/Enemy01/HealthText
+    mechanic.enemy_damage_defeat:
+      status: covered
+      missing: []
+      label: Enemy damage and defeat
+      codex_task: Let player fire or attack reduce enemy health and mark enemies as
+        defeated.
+      playtest_assertions:
+      - playwrite_replay
+      - assert_text_contains
+      - assert_event_count
+      telemetry_events:
+      - enemy_defeated
+      - enemy_hit
+      visible_nodes:
+      - /root/Main/Enemies/Enemy01/HealthText
+    mechanic.xp_drop:
+      status: covered
+      missing: []
+      label: XP drop from defeated enemy
+      codex_task: Spawn visible XP drops from defeated enemies under a stable scene
+        path.
+      playtest_assertions:
+      - assert_node_exists
+      - assert_event_count
+      telemetry_events:
+      - xp_drop_spawned
+      visible_nodes:
+      - /root/Main/XPDrops/XPDrop01
+    mechanic.xp_pickup:
+      status: covered
+      missing: []
+      label: XP pickup
+      codex_task: Let nearby player collision or proximity collect XP drops.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_event_count
+      - assert_metric_range
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/XPDrops/XPDrop01
+    resource.xp:
+      status: covered
+      missing: []
+      label: XP resource total
+      codex_task: Track XP gained from pickups and expose it through HUD text and
+        telemetry metrics.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_metric_range
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/HUD/XPLabel
+    progression.level_threshold:
+      status: covered
+      missing: []
+      label: Level threshold
+      codex_task: Define an XP threshold and use the playtest path to reach it deterministically.
+      playtest_assertions:
+      - assert_metric_range
+      - assert_text_contains
+      telemetry_events:
+      - xp_picked_up
+      visible_nodes:
+      - /root/Main/HUD/XPLabel
+    progression.player_level_up:
+      status: covered
+      missing: []
+      label: Player level-up
+      codex_task: Increase player level after enough XP is collected and expose the
+        change in HUD and telemetry.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_event_count
+      - assert_metric_range
+      - assert_state_entered
+      telemetry_events:
+      - player_leveled_up
+      visible_nodes:
+      - /root/Main/HUD/LevelLabel
+    ui.xp_level_hud:
+      status: covered
+      missing: []
+      label: XP and level HUD feedback
+      codex_task: Expose stable XP and level HUD text that Godot Sight can assert.
+      playtest_assertions:
+      - assert_text_contains
+      telemetry_events:
+      - feedback_shown
+      visible_nodes:
+      - /root/Main/HUD/LevelLabel
+      - /root/Main/HUD/XPLabel
+    control.player_movement:
+      status: covered
+      missing: []
+      label: Player movement
+      codex_task: Implement smooth player movement with a stable visible player node.
+      playtest_assertions:
+      - assert_position_changed
+      - assert_event_count
+      - assert_metric_range
+      telemetry_events:
+      - movement_feedback_shown
+      - player_position_changed
+      visible_nodes:
+      - /root/Main/PlayerMarker
+    mechanic.right_click_fire:
+      status: covered
+      missing: []
+      label: Right-click fire
+      codex_task: Implement right-click fire feedback and connect it to the target
+        interaction.
+      playtest_assertions:
+      - assert_text_contains
+      - assert_event_count
+      - assert_state_entered
+      telemetry_events:
+      - right_click_fired
+      - shot_feedback_visible
+      visible_nodes:
+      - /root/Main/FirePulse
+  missing_required_atoms: []
+knowledge_refs:
+- pattern.weak_point
+- pattern.wave_defense
+- evidence.enemy_state_changed
+- failure.enemy_sameness
+- concept.source
+- concept.risk_reward
+- concept.legibility
+- concept.resource
+- concept.progression_loop
+- concept.juice
+- pattern.health
+- concept.feedback
+- evidence.ui_text_visible
+- failure.unclear_feedback
+- pattern.projectile
+- evidence.damage_dealt
+- failure.no_readable_consequence
+- pattern.loot_drop
+- concept.reward
+- evidence.reward_granted
+- failure.weak_reward
+- failure.unintended_exploit
+- pattern.resource_gathering
+- evidence.resource_gained
+- failure.mechanic_ignored
+- concept.sink
+- failure.resource_starvation
+- concept.difficulty_curve
+- evidence.meter_changed
+- failure.progression_dead_end
+- pattern.upgrade
+- evidence.state_changed
+- failure.power_creep
+- evidence.feedback_shown
+- failure.ui_clutter
+- pattern.sprint
+- concept.game_feel
+- evidence.player_position_changed
+- failure.input_frustration
+- evidence.mechanic_triggered
+- failure.feedback_delay
+evidence_hooks:
+- evidence.enemy_state_changed
+- evidence.ui_text_visible
+- evidence.damage_dealt
+- evidence.reward_granted
+- evidence.resource_gained
+- evidence.meter_changed
+- evidence.state_changed
+- evidence.feedback_shown
+- evidence.player_position_changed
+- evidence.mechanic_triggered
+provenance:
+  created_by:
+    tool: sight-creative
+    operation: creative_experiment_compile
+  source_artifacts:
+  - brief.json
+  - feature-spec.json
+  - candidates.json
+  - selected-frontier.json
+success_criteria:
+  functional: *id002
+failure_criteria: *id003
+reframe_triggers:
+- runtime evidence contradicts the hypothesis
+- functional evidence passes but the requested player behavior is only proven by proxy
+- human play evidence rejects the direction

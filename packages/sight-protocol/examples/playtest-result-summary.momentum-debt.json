@@ -1,0 +1,10 @@
+{
+  "schema_version": "sight.playtest_result_summary.v1",
+  "experiment_id": "exp_momentum_debt_001",
+  "status": "success",
+  "steps_run": 5,
+  "failed_step": null,
+  "screenshots": [
+    ".godot_sight/runs/20260617T100309Z-e3bbc563/screenshots/screenshot.png"
+  ]
+}

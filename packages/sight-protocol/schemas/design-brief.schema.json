@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/design-brief.schema.json",
+  "title": "DesignBrief",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "session_id",
+    "brief",
+    "target_aesthetics"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.design_brief.v1"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "target_aesthetics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "non_goals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "sight.design.pattern_card.v1",
+  "card_type": "pattern",
+  "id": "pattern.loot_drop",
+  "name": "Loot Drop",
+  "category": "economy",
+  "status": "draft",
+  "definition": "A reward pattern where defeated enemies, containers, quests, or systems produce items or resources.",
+  "design_intent": [
+    "Use loot drop to create a clear player verb, system interaction, or encounter structure.",
+    "Make the pattern serve the project core loop rather than existing as isolated feature bloat.",
+    "Tie feedback and consequence directly to the player's decision or execution."
+  ],
+  "common_variants": [
+    "low_cost_loot_drop",
+    "high_risk_loot_drop",
+    "timing_based_loot_drop",
+    "resource_limited_loot_drop",
+    "feedback_heavy_loot_drop"
+  ],
+  "related_concepts": [
+    "concept.core_mechanic",
+    "concept.feedback",
+    "concept.risk_reward",
+    "concept.legibility",
+    "concept.state"
+  ],
+  "design_questions": [
+    "What player problem does loot drop solve or create?",
+    "What state changes when loot drop is used?",
+    "What feedback makes the result visible, audible, or otherwise legible?",
+    "What prevents this pattern from becoming mandatory, ignored, or degenerate?",
+    "How does this pattern participate in the core gameplay loop?"
+  ],
+  "common_failure_modes": [
+    "failure.economy_inflation",
+    "failure.resource_starvation",
+    "failure.reward_inflation",
+    "failure.dominant_strategy"
+  ],
+  "creative_operators": {
+    "combinational": [
+      "Combine loot drop with a resource, UI pattern, enemy behavior, or progression rule.",
+      "Transfer loot drop into a genre where it normally does not appear."
+    ],
+    "exploratory": [
+      "Vary cost, timing, visibility, reward, punishment, frequency, and control burden.",
+      "Create a safe variant, a risky variant, and a legibility-first variant."
+    ],
+    "transformational": [
+      "Make loot drop change information, social state, or world state instead of only immediate mechanics.",
+      "Invert one assumption: success creates risk, failure creates resource, or feedback becomes the playable object."
+    ]
+  },
+  "evidence_requirements": {
+    "functional": [
+      "The player can trigger or encounter loot drop during a running scene.",
+      "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+      "The project verifies and runs without new errors."
+    ],
+    "experiential_proxy": [
+      "A screenshot or telemetry trace shows feedback when the pattern is used.",
+      "A playtest or Playwrite shows that the pattern affects player behavior.",
+      "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+    ],
+    "negative_checks": [
+      "The pattern does not bypass all challenge.",
+      "The pattern does not create unreadable hidden state.",
+      "The pattern does not create a dominant strategy without counterpressure."
+    ]
+  },
+  "godot_sight_checks": [
+    "verify_project",
+    "run_scene",
+    "assert_metric_range",
+    "get_telemetry",
+    "run_playtest",
+    "latest_report",
+    "get_logs"
+  ],
+  "telemetry_signals": [
+    "loot_drop_available",
+    "loot_drop_started",
+    "loot_drop_completed",
+    "loot_drop_state_changed",
+    "loot_drop_feedback_shown"
+  ],
+  "evidence_tags": [
+    "requires_economy_evidence",
+    "requires_runtime_state_change",
+    "requires_feedback_check"
+  ],
+  "agent_usage": {
+    "use_when": [
+      "The user asks to add, improve, balance, or reframe loot drop.",
+      "A project mechanic resembles loot drop but lacks evidence or clarity.",
+      "The creative system is compiling a minimum playable experiment."
+    ],
+    "do_not_use_when": [
+      "The pattern conflicts with explicit project design pillars.",
+      "The pattern has already been rejected in project-local design memory."
+    ],
+    "likely_tools": [
+      "concept_repo_get",
+      "creative_concept_generate",
+      "creative_concept_evaluate",
+      "creative_experiment_compile",
+      "creative_evidence_analyze"
+    ]
+  },
+  "evidence_confidence": {
+    "no_runtime_evidence": "low",
+    "sight_functional_evidence": "medium",
+    "sight_telemetry_evidence": "medium_high",
+    "human_playwrite_evidence": "high",
+    "repeated_playtest_evidence": "high"
+  },
+  "source_refs": [
+    {
+      "source_id": "src.sight_original",
+      "use": "original structured summary or framework reference"
+    },
+    {
+      "source_id": "src.mda",
+      "use": "original structured summary or framework reference"
+    }
+  ],
+  "license_notes": "Original pattern card. Names describe general design concepts and do not copy third-party content.",
+  "review": {
+    "author": "Lanc3 / Sight Creative seed",
+    "status_notes": "Seed card. Review and adapt to project-specific design pillars before relying on it as a validated rule.",
+    "last_reviewed": null,
+    "confidence": "medium"
+  }
+}

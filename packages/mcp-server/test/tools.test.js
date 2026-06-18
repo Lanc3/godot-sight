@@ -30,6 +30,9 @@ describe("MCP tool wrappers", () => {
     assert.ok(names.includes("godot_sight_playwrite_capture_stop"));
     assert.ok(names.includes("godot_sight_playwrite_replay"));
     assert.ok(names.includes("godot_sight_playwrite_promote"));
+    assert.ok(names.includes("godot_sight_get_telemetry"));
+    assert.ok(names.includes("godot_sight_clear_telemetry"));
+    assert.ok(names.includes("godot_sight_export_telemetry"));
   });
 
   it("invokes doctor through the supervisor", async () => {
@@ -247,6 +250,82 @@ describe("MCP tool wrappers", () => {
     ]);
     assert.equal(response.ok, true);
     assert.equal(response.evidence.wrapper_file, "D:\\game\\playtests\\menu_flow_wrapper.yml");
+  });
+
+  it("maps telemetry arguments to supervisor commands", async () => {
+    const calls = [];
+    const runner = async (supervisorCommand, commandArgs) => {
+      calls.push({ supervisorCommand, commandArgs });
+      return successfulSupervisor(commandArgs.join(" "));
+    };
+
+    await invokeToolWithRunner(
+      "godot_sight_get_telemetry",
+      {
+        project: "D:\\game",
+        host: "127.0.0.1",
+        port: 8765,
+        timeout_ms: 5000,
+        session_id: "session_1",
+        experiment_id: "exp_1"
+      },
+      runner
+    );
+    await invokeToolWithRunner(
+      "godot_sight_clear_telemetry",
+      {
+        project: "D:\\game",
+        port: 8765
+      },
+      runner
+    );
+    await invokeToolWithRunner(
+      "godot_sight_export_telemetry",
+      {
+        project: "D:\\game",
+        output: "D:\\game\\trace.json",
+        experiment_id: "exp_1"
+      },
+      runner
+    );
+
+    assert.deepEqual(calls[0].commandArgs, [
+      "telemetry",
+      "get",
+      "--project",
+      "D:\\game",
+      "--session-id",
+      "session_1",
+      "--experiment-id",
+      "exp_1",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8765",
+      "--timeout-ms",
+      "5000",
+      "--json"
+    ]);
+    assert.deepEqual(calls[1].commandArgs, [
+      "telemetry",
+      "clear",
+      "--project",
+      "D:\\game",
+      "--port",
+      "8765",
+      "--json"
+    ]);
+    assert.deepEqual(calls[2].commandArgs, [
+      "telemetry",
+      "export",
+      "--project",
+      "D:\\game",
+      "--output",
+      "D:\\game\\trace.json",
+      "--experiment-id",
+      "exp_1",
+      "--json"
+    ]);
   });
 
   it("maps playwrite supervisor failures to the MCP failure shape", async () => {

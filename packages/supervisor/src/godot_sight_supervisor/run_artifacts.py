@@ -19,6 +19,7 @@ def write_run_artifacts(
     errors: list[dict],
     log_header: list[str],
     unmanaged_message: str,
+    logs_text: str | None = None,
 ) -> None:
     payload = {
         result_payload_key: result,
@@ -28,14 +29,13 @@ def write_run_artifacts(
         json.dumps(payload, indent=2, sort_keys=True, default=str),
         encoding="utf8",
     )
-    (run_dir / "logs.txt").write_text(
-        capture_runtime_logs_tail(
+    if logs_text is None:
+        logs_text = capture_runtime_logs_tail(
             project_dir,
             header=log_header,
             unmanaged_message=unmanaged_message,
-        ),
-        encoding="utf8",
-    )
+        )
+    (run_dir / "logs.txt").write_text(logs_text, encoding="utf8")
 
 
 def capture_runtime_logs_tail(

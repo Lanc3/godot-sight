@@ -1,0 +1,25 @@
+{
+  "schema_version": "sight.design_decision.v1",
+  "decision_id": "decision_momentum_debt_001",
+  "session_id": "session_dash_refresh_2026_06_12",
+  "experiment_id": "exp_momentum_debt_001",
+  "created_at": "2026-06-12T00:00:00Z",
+  "status": "iterate",
+  "accepted_by": "human",
+  "evidence_summary": {
+    "verify_project": "success",
+    "run_scene": "success",
+    "playtest": "success",
+    "screenshots": 3
+  },
+  "reasoning": [
+    "Mechanic is functional",
+    "Legibility remains weak"
+  ],
+  "rejected_alternatives": [
+    "concept_stamina_dash_refresh_002"
+  ],
+  "next_steps": [
+    "Improve feedback during repayment window"
+  ]
+}

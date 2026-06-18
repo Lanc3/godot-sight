@@ -137,6 +137,6 @@ When you find a discrepancy between official docs and in-project reference docs,
 
 | Server | Purpose | Tools |
 |--------|---------|-------|
-| `godot-sight` (the key under `mcpServers:` in your MCP client config; some clients prepend a slug) | Drives the Godot Sight supervisor (runtime evidence) | 12 tools — see `godot-sight/reference.md` |
+| `godot-sight` (the key under `mcpServers:` in your MCP client config; some clients prepend a slug) | Drives the Godot Sight supervisor (runtime evidence) | 16 tools — see `godot-sight/reference.md` |
 
 The master skill **calls `godot-sight` tools indirectly** through the `godot-sight` skill — it does not invoke them itself. Keeps the brain / eyes-and-hands separation intact.

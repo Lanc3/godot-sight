@@ -1,0 +1,811 @@
+{
+  "matches": [
+    {
+      "card_type": "evidence_hook",
+      "category": "movement",
+      "definition": "Detects that the player moved by a meaningful distance after a movement input or force.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "assert_position_changed",
+        "get_telemetry",
+        "screenshot"
+      ],
+      "id": "evidence.player_position_changed",
+      "name": "Player Position Changed",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__player_position_changed.json",
+      "score": 7,
+      "telemetry_signals": [
+        "player_position_changed",
+        "player_position_changed_before",
+        "player_position_changed_after",
+        "player_position_changed_feedback",
+        "player_position_changed_failed_or_missing"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "combat",
+      "definition": "A moving threat or tool that crosses space and asks for aiming, dodging, prediction, or area control.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter projectile during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_combat_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.bad_telegraph",
+        "failure.unfair_punishment",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_telemetry",
+        "run_playtest",
+        "screenshot",
+        "get_logs",
+        "get_logs"
+      ],
+      "id": "pattern.projectile",
+      "name": "Projectile",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__projectile.json",
+      "score": 6,
+      "telemetry_signals": [
+        "projectile_available",
+        "projectile_started",
+        "projectile_completed",
+        "projectile_state_changed",
+        "projectile_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "feel",
+      "definition": "The perceived responsiveness, impact, weight, texture, and satisfaction of interaction.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.feedback_delay",
+        "failure.visual_noise",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.game_feel",
+      "name": "Game Feel",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__game_feel.json",
+      "score": 5,
+      "telemetry_signals": [
+        "game_feel_introduced",
+        "game_feel_used",
+        "game_feel_state_changed",
+        "game_feel_feedback_shown",
+        "game_feel_loop_impact"
+      ]
+    },
+    {
+      "card_type": "failure_mode",
+      "category": "feel",
+      "definition": "The player's intended action is blocked, delayed, misread, or contradicted by the control model.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Use Playwrite capture if the failure depends on human confusion, hesitation, or preference.",
+          "Compare predicted MDA outcome against observed behavior.",
+          "Record whether the issue is implementation failure, design failure, or evidence insufficiency."
+        ],
+        "functional": [
+          "Run the target scene and collect logs.",
+          "Capture screenshot or scene tree evidence of the relevant system state.",
+          "Add a playtest or telemetry assertion that exposes the failure condition."
+        ],
+        "negative_checks": [
+          "Do not accept source-level reasoning as proof.",
+          "Do not hide the failure by narrowing the test path.",
+          "Do not reframe without recording the failed assumption."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_logs",
+        "screenshot",
+        "run_playtest",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "failure.input_frustration",
+      "name": "Input Frustration",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\failure_modes\\failure__input_frustration.json",
+      "score": 5,
+      "telemetry_signals": [
+        "input_frustration_suspected",
+        "input_frustration_observed",
+        "player_action_attempted",
+        "feedback_missing_or_late",
+        "unexpected_strategy_used"
+      ]
+    },
+    {
+      "card_type": "creative_operator",
+      "category": "constraint",
+      "definition": "Limit available controls to produce clarity, tension, accessibility, or expressive reuse.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "Telemetry or Playwrite evidence shows different player behavior after the transformation.",
+          "The MDA analysis distinguishes the new dynamics from the original pattern."
+        ],
+        "functional": [
+          "The transformed concept can be implemented as a minimum playable slice.",
+          "The changed assumption appears in a runtime-visible state, input, or interaction.",
+          "Godot Sight can capture at least one before/after evidence artifact."
+        ],
+        "negative_checks": [
+          "Do not accept novelty without value.",
+          "Do not retain transformation if it harms coherence or feedback."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [],
+      "godot_sight_checks": [],
+      "id": "operator.constrain_input",
+      "name": "Constrain Input",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\operators\\operator__constrain_input.json",
+      "score": 4,
+      "telemetry_signals": [
+        "constrain_input_candidate_generated",
+        "constrain_input_experiment_run",
+        "transformed_assumption_observed",
+        "new_player_behavior_observed"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "An instantaneous or near-instant repositioning mechanic that changes spatial relationships without normal traversal.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter blink during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.blink",
+      "name": "Blink",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__blink.json",
+      "score": 3,
+      "telemetry_signals": [
+        "blink_available",
+        "blink_started",
+        "blink_completed",
+        "blink_state_changed",
+        "blink_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A short burst of movement that rapidly changes player position, often used for evasion, engagement, traversal, or expression.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter dash during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.dash",
+      "name": "Dash",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__dash.json",
+      "score": 3,
+      "telemetry_signals": [
+        "dash_available",
+        "dash_started",
+        "dash_completed",
+        "dash_state_changed",
+        "dash_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A defensive movement action used to avoid attacks, hazards, detection, or positional disadvantage.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter dodge during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.dodge",
+      "name": "Dodge",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__dodge.json",
+      "score": 3,
+      "telemetry_signals": [
+        "dodge_available",
+        "dodge_started",
+        "dodge_completed",
+        "dodge_state_changed",
+        "dodge_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A second jump performed after leaving the ground, extending aerial control and recovery.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter double jump during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.double_jump",
+      "name": "Double Jump",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__double_jump.json",
+      "score": 3,
+      "telemetry_signals": [
+        "double_jump_available",
+        "double_jump_started",
+        "double_jump_completed",
+        "double_jump_state_changed",
+        "double_jump_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A targeted movement mechanic that pulls the player, an object, or both toward an anchor.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter grapple during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.grapple",
+      "name": "Grapple",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__grapple.json",
+      "score": 3,
+      "telemetry_signals": [
+        "grapple_available",
+        "grapple_started",
+        "grapple_completed",
+        "grapple_state_changed",
+        "grapple_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A vertical or arcing movement verb that lets players cross gaps, avoid hazards, reach spaces, or express timing skill.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter jump during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.jump",
+      "name": "Jump",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__jump.json",
+      "score": 3,
+      "telemetry_signals": [
+        "jump_available",
+        "jump_started",
+        "jump_completed",
+        "jump_state_changed",
+        "jump_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "combat",
+      "definition": "A targeting assistance pattern that stabilizes camera, aim, movement, or intent toward a selected object.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter lock-on during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_combat_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.dominant_strategy",
+        "failure.bad_telegraph",
+        "failure.unfair_punishment",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_telemetry",
+        "run_playtest",
+        "screenshot",
+        "get_logs",
+        "get_logs"
+      ],
+      "id": "pattern.lock_on",
+      "name": "Lock-On",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__lock_on.json",
+      "score": 3,
+      "telemetry_signals": [
+        "lock_on_available",
+        "lock_on_started",
+        "lock_on_completed",
+        "lock_on_state_changed",
+        "lock_on_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A speed-increase mechanic that trades control, stamina, noise, visibility, or risk for faster traversal.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter sprint during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.sprint",
+      "name": "Sprint",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__sprint.json",
+      "score": 3,
+      "telemetry_signals": [
+        "sprint_available",
+        "sprint_started",
+        "sprint_completed",
+        "sprint_state_changed",
+        "sprint_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "pattern",
+      "category": "movement",
+      "definition": "A movement action where contact with a wall creates a new jump opportunity.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "A screenshot or telemetry trace shows feedback when the pattern is used.",
+          "A playtest or Playwrite shows that the pattern affects player behavior.",
+          "The pattern contributes to the intended MDA aesthetic rather than merely existing."
+        ],
+        "functional": [
+          "The player can trigger or encounter wall jump during a running scene.",
+          "A measurable state, position, UI, entity, or telemetry event changes after the pattern occurs.",
+          "The project verifies and runs without new errors."
+        ],
+        "negative_checks": [
+          "The pattern does not bypass all challenge.",
+          "The pattern does not create unreadable hidden state.",
+          "The pattern does not create a dominant strategy without counterpressure."
+        ]
+      },
+      "evidence_tags": [
+        "requires_movement_evidence",
+        "requires_runtime_state_change",
+        "requires_feedback_check"
+      ],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.bad_telegraph",
+        "failure.mechanic_mandatory",
+        "failure.feedback_delay"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "assert_position_changed",
+        "screenshot",
+        "get_telemetry",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "pattern.wall_jump",
+      "name": "Wall Jump",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\patterns\\pattern__wall_jump.json",
+      "score": 3,
+      "telemetry_signals": [
+        "wall_jump_available",
+        "wall_jump_started",
+        "wall_jump_completed",
+        "wall_jump_state_changed",
+        "wall_jump_feedback_shown"
+      ]
+    },
+    {
+      "card_type": "concept",
+      "category": "feel",
+      "definition": "Amplified sensory feedback that makes game actions feel more expressive, satisfying, and readable.",
+      "evidence_requirements": {
+        "experiential_proxy": [
+          "The player can understand what changed without reading implementation notes.",
+          "Telemetry or Playwrite evidence shows the player responding to the concept.",
+          "The concept affects the intended mechanics-dynamics-aesthetics chain."
+        ],
+        "functional": [
+          "The relevant object, UI, input, or system exists at runtime.",
+          "A player action or game event changes state in a way connected to this concept.",
+          "The change is visible through scene tree, screenshot, telemetry, or playtest assertion."
+        ],
+        "negative_checks": [
+          "No new runtime errors appear in logs.",
+          "The concept does not create a dominant or degenerate strategy.",
+          "The concept does not obscure feedback, UI state, or player agency."
+        ]
+      },
+      "evidence_tags": [],
+      "failure_modes": [
+        "failure.input_frustration",
+        "failure.feedback_delay",
+        "failure.visual_noise",
+        "failure.animation_lock_frustration"
+      ],
+      "godot_sight_checks": [
+        "verify_project",
+        "run_scene",
+        "get_scene_tree",
+        "screenshot",
+        "run_playtest",
+        "get_logs",
+        "get_telemetry",
+        "playwrite_capture"
+      ],
+      "id": "concept.juice",
+      "name": "Juice",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\concepts\\concept__juice.json",
+      "score": 2,
+      "telemetry_signals": [
+        "juice_introduced",
+        "juice_used",
+        "juice_state_changed",
+        "juice_feedback_shown",
+        "juice_loop_impact"
+      ]
+    },
+    {
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "definition": "Detects that an attack or hazard changed health, shield, stagger, or similar damage state.",
+      "evidence_requirements": {},
+      "evidence_tags": [],
+      "failure_modes": [
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "godot_sight_checks": [
+        "get_telemetry",
+        "run_playtest",
+        "playwrite_capture",
+        "get_logs"
+      ],
+      "id": "evidence.damage_dealt",
+      "name": "Damage Dealt",
+      "path": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\design-reference\\concept-repository\\cards\\evidence_hooks\\evidence__damage_dealt.json",
+      "score": 2,
+      "telemetry_signals": [
+        "damage_dealt",
+        "damage_dealt_before",
+        "damage_dealt_after",
+        "damage_dealt_feedback",
+        "damage_dealt_failed_or_missing"
+      ]
+    }
+  ],
+  "near_matches": [
+    "evidence.player_position_changed",
+    "pattern.projectile",
+    "concept.game_feel",
+    "failure.input_frustration",
+    "operator.constrain_input",
+    "pattern.blink",
+    "pattern.dash",
+    "pattern.dodge",
+    "pattern.double_jump",
+    "pattern.grapple",
+    "pattern.jump",
+    "pattern.lock_on",
+    "pattern.sprint",
+    "pattern.wall_jump",
+    "concept.juice",
+    "evidence.damage_dealt"
+  ],
+  "novelty_risks": [
+    "A screenshot may show feedback while timing, clarity, or context remain poor.",
+    "Telemetry may confirm function without confirming value.",
+    "The event may be emitted even though the player did not perceive it.",
+    "The playtest path may trigger the state but not represent normal player behavior.",
+    "failure.animation_lock_frustration",
+    "failure.bad_telegraph",
+    "failure.dominant_strategy",
+    "failure.feedback_delay"
+  ],
+  "overused_patterns": [],
+  "query": "twin stick movement aim fire right click",
+  "schema_version": "sight.precedent_hit.v1",
+  "underexplored_axes": [
+    "blink_available",
+    "blink_completed",
+    "blink_feedback_shown",
+    "blink_started",
+    "blink_state_changed",
+    "constrain_input_candidate_generated",
+    "constrain_input_experiment_run",
+    "damage_dealt"
+  ]
+}

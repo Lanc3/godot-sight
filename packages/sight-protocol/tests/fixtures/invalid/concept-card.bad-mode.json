@@ -1,0 +1,11 @@
+{
+  "schema_version": "sight.concept_card.v1",
+  "id": "concept_invalid",
+  "session_id": "session_invalid",
+  "title": "Invalid",
+  "creativity_mode": "ordinary",
+  "target_aesthetics": [],
+  "core_change": "none",
+  "mda_prediction": {},
+  "minimum_playable_slice": {}
+}

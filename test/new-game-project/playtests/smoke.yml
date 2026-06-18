@@ -1,0 +1,21 @@
+name: new_game_project_smoke
+scene: res://main.tscn
+timeout_ms: 10000
+steps:
+  - wait_ms: 250
+  - assert_node_exists:
+      path: /root/Main
+  - assert_node_exists:
+      path: /root/Main/PlayerMarker
+  - assert_text_contains:
+      path: /root/Main/HUD/StatusLabel
+      text: Twin-stick ready
+  - mouse_click:
+      x: 420
+      y: 160
+      button: right
+  - assert_text_contains:
+      path: /root/Main/HUD/FireLabel
+      text: "Shots: 1"
+  - screenshot:
+      name: after_right_click

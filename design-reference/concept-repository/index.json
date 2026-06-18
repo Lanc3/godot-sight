@@ -1,0 +1,1416 @@
+{
+  "schema_version": "sight.design.repository_manifest.v1",
+  "name": "Sight Design Knowledge Repository Seed",
+  "created_at": "2026-06-12",
+  "license_note": "Repository text is original seed content unless a card explicitly cites an external reference. External sources are references only and are not copied into cards.",
+  "counts": {
+    "total_cards": 200,
+    "concepts": 40,
+    "patterns": 50,
+    "failure_modes": 50,
+    "creative_operators": 30,
+    "evidence_hooks": 30
+  },
+  "cards": [
+    {
+      "id": "concept.core_mechanic",
+      "name": "Core Mechanic",
+      "card_type": "concept",
+      "category": "mechanics",
+      "path": "cards/concepts/concept__core_mechanic.json"
+    },
+    {
+      "id": "concept.primary_mechanic",
+      "name": "Primary Mechanic",
+      "card_type": "concept",
+      "category": "mechanics",
+      "path": "cards/concepts/concept__primary_mechanic.json"
+    },
+    {
+      "id": "concept.secondary_mechanic",
+      "name": "Secondary Mechanic",
+      "card_type": "concept",
+      "category": "mechanics",
+      "path": "cards/concepts/concept__secondary_mechanic.json"
+    },
+    {
+      "id": "concept.gameplay_loop",
+      "name": "Gameplay Loop",
+      "card_type": "concept",
+      "category": "loops",
+      "path": "cards/concepts/concept__gameplay_loop.json"
+    },
+    {
+      "id": "concept.core_gameplay_loop",
+      "name": "Core Gameplay Loop",
+      "card_type": "concept",
+      "category": "loops",
+      "path": "cards/concepts/concept__core_gameplay_loop.json"
+    },
+    {
+      "id": "concept.progression_loop",
+      "name": "Progression Loop",
+      "card_type": "concept",
+      "category": "loops",
+      "path": "cards/concepts/concept__progression_loop.json"
+    },
+    {
+      "id": "concept.feedback",
+      "name": "Feedback",
+      "card_type": "concept",
+      "category": "ux_feedback",
+      "path": "cards/concepts/concept__feedback.json"
+    },
+    {
+      "id": "concept.affordance",
+      "name": "Affordance",
+      "card_type": "concept",
+      "category": "ux_feedback",
+      "path": "cards/concepts/concept__affordance.json"
+    },
+    {
+      "id": "concept.legibility",
+      "name": "Legibility",
+      "card_type": "concept",
+      "category": "ux_feedback",
+      "path": "cards/concepts/concept__legibility.json"
+    },
+    {
+      "id": "concept.agency",
+      "name": "Agency",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__agency.json"
+    },
+    {
+      "id": "concept.meaningful_choice",
+      "name": "Meaningful Choice",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__meaningful_choice.json"
+    },
+    {
+      "id": "concept.risk_reward",
+      "name": "Risk/Reward",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__risk_reward.json"
+    },
+    {
+      "id": "concept.challenge",
+      "name": "Challenge",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__challenge.json"
+    },
+    {
+      "id": "concept.reward",
+      "name": "Reward",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__reward.json"
+    },
+    {
+      "id": "concept.punishment",
+      "name": "Punishment",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__punishment.json"
+    },
+    {
+      "id": "concept.friction",
+      "name": "Friction",
+      "card_type": "concept",
+      "category": "player_experience",
+      "path": "cards/concepts/concept__friction.json"
+    },
+    {
+      "id": "concept.game_feel",
+      "name": "Game Feel",
+      "card_type": "concept",
+      "category": "feel",
+      "path": "cards/concepts/concept__game_feel.json"
+    },
+    {
+      "id": "concept.juice",
+      "name": "Juice",
+      "card_type": "concept",
+      "category": "feel",
+      "path": "cards/concepts/concept__juice.json"
+    },
+    {
+      "id": "concept.pacing",
+      "name": "Pacing",
+      "card_type": "concept",
+      "category": "structure",
+      "path": "cards/concepts/concept__pacing.json"
+    },
+    {
+      "id": "concept.difficulty",
+      "name": "Difficulty",
+      "card_type": "concept",
+      "category": "structure",
+      "path": "cards/concepts/concept__difficulty.json"
+    },
+    {
+      "id": "concept.difficulty_curve",
+      "name": "Difficulty Curve",
+      "card_type": "concept",
+      "category": "structure",
+      "path": "cards/concepts/concept__difficulty_curve.json"
+    },
+    {
+      "id": "concept.mastery",
+      "name": "Mastery",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__mastery.json"
+    },
+    {
+      "id": "concept.expression",
+      "name": "Expression",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__expression.json"
+    },
+    {
+      "id": "concept.discovery",
+      "name": "Discovery",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__discovery.json"
+    },
+    {
+      "id": "concept.fantasy",
+      "name": "Fantasy",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__fantasy.json"
+    },
+    {
+      "id": "concept.fellowship",
+      "name": "Fellowship",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__fellowship.json"
+    },
+    {
+      "id": "concept.tension",
+      "name": "Tension",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__tension.json"
+    },
+    {
+      "id": "concept.release",
+      "name": "Release",
+      "card_type": "concept",
+      "category": "aesthetic_goal",
+      "path": "cards/concepts/concept__release.json"
+    },
+    {
+      "id": "concept.resource",
+      "name": "Resource",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__resource.json"
+    },
+    {
+      "id": "concept.economy",
+      "name": "Economy",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__economy.json"
+    },
+    {
+      "id": "concept.sink",
+      "name": "Sink",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__sink.json"
+    },
+    {
+      "id": "concept.source",
+      "name": "Source",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__source.json"
+    },
+    {
+      "id": "concept.state",
+      "name": "State",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__state.json"
+    },
+    {
+      "id": "concept.verb",
+      "name": "Verb",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__verb.json"
+    },
+    {
+      "id": "concept.constraint",
+      "name": "Constraint",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__constraint.json"
+    },
+    {
+      "id": "concept.emergence",
+      "name": "Emergence",
+      "card_type": "concept",
+      "category": "systems",
+      "path": "cards/concepts/concept__emergence.json"
+    },
+    {
+      "id": "concept.dominant_strategy",
+      "name": "Dominant Strategy",
+      "card_type": "concept",
+      "category": "balance",
+      "path": "cards/concepts/concept__dominant_strategy.json"
+    },
+    {
+      "id": "concept.degenerate_strategy",
+      "name": "Degenerate Strategy",
+      "card_type": "concept",
+      "category": "balance",
+      "path": "cards/concepts/concept__degenerate_strategy.json"
+    },
+    {
+      "id": "concept.onboarding",
+      "name": "Onboarding",
+      "card_type": "concept",
+      "category": "learning",
+      "path": "cards/concepts/concept__onboarding.json"
+    },
+    {
+      "id": "concept.tutorialization",
+      "name": "Tutorialization",
+      "card_type": "concept",
+      "category": "learning",
+      "path": "cards/concepts/concept__tutorialization.json"
+    },
+    {
+      "id": "pattern.dash",
+      "name": "Dash",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__dash.json"
+    },
+    {
+      "id": "pattern.dodge",
+      "name": "Dodge",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__dodge.json"
+    },
+    {
+      "id": "pattern.jump",
+      "name": "Jump",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__jump.json"
+    },
+    {
+      "id": "pattern.double_jump",
+      "name": "Double Jump",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__double_jump.json"
+    },
+    {
+      "id": "pattern.wall_jump",
+      "name": "Wall Jump",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__wall_jump.json"
+    },
+    {
+      "id": "pattern.grapple",
+      "name": "Grapple",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__grapple.json"
+    },
+    {
+      "id": "pattern.blink",
+      "name": "Blink",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__blink.json"
+    },
+    {
+      "id": "pattern.sprint",
+      "name": "Sprint",
+      "card_type": "pattern",
+      "category": "movement",
+      "path": "cards/patterns/pattern__sprint.json"
+    },
+    {
+      "id": "pattern.stamina",
+      "name": "Stamina",
+      "card_type": "pattern",
+      "category": "resource",
+      "path": "cards/patterns/pattern__stamina.json"
+    },
+    {
+      "id": "pattern.cooldown",
+      "name": "Cooldown",
+      "card_type": "pattern",
+      "category": "resource",
+      "path": "cards/patterns/pattern__cooldown.json"
+    },
+    {
+      "id": "pattern.parry",
+      "name": "Parry",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__parry.json"
+    },
+    {
+      "id": "pattern.block",
+      "name": "Block",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__block.json"
+    },
+    {
+      "id": "pattern.counter",
+      "name": "Counter",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__counter.json"
+    },
+    {
+      "id": "pattern.stagger",
+      "name": "Stagger",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__stagger.json"
+    },
+    {
+      "id": "pattern.combo",
+      "name": "Combo",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__combo.json"
+    },
+    {
+      "id": "pattern.weak_point",
+      "name": "Weak Point",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__weak_point.json"
+    },
+    {
+      "id": "pattern.reload",
+      "name": "Reload",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__reload.json"
+    },
+    {
+      "id": "pattern.charge_attack",
+      "name": "Charge Attack",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__charge_attack.json"
+    },
+    {
+      "id": "pattern.lock_on",
+      "name": "Lock-On",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__lock_on.json"
+    },
+    {
+      "id": "pattern.enemy_telegraph",
+      "name": "Enemy Telegraph",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__enemy_telegraph.json"
+    },
+    {
+      "id": "pattern.projectile",
+      "name": "Projectile",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__projectile.json"
+    },
+    {
+      "id": "pattern.area_denial",
+      "name": "Area Denial",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__area_denial.json"
+    },
+    {
+      "id": "pattern.stealth_visibility",
+      "name": "Stealth Visibility",
+      "card_type": "pattern",
+      "category": "stealth",
+      "path": "cards/patterns/pattern__stealth_visibility.json"
+    },
+    {
+      "id": "pattern.noise",
+      "name": "Noise",
+      "card_type": "pattern",
+      "category": "stealth",
+      "path": "cards/patterns/pattern__noise.json"
+    },
+    {
+      "id": "pattern.disguise",
+      "name": "Disguise",
+      "card_type": "pattern",
+      "category": "stealth",
+      "path": "cards/patterns/pattern__disguise.json"
+    },
+    {
+      "id": "pattern.crafting",
+      "name": "Crafting",
+      "card_type": "pattern",
+      "category": "systems",
+      "path": "cards/patterns/pattern__crafting.json"
+    },
+    {
+      "id": "pattern.inventory",
+      "name": "Inventory",
+      "card_type": "pattern",
+      "category": "systems",
+      "path": "cards/patterns/pattern__inventory.json"
+    },
+    {
+      "id": "pattern.upgrade",
+      "name": "Upgrade",
+      "card_type": "pattern",
+      "category": "progression",
+      "path": "cards/patterns/pattern__upgrade.json"
+    },
+    {
+      "id": "pattern.skill_tree",
+      "name": "Skill Tree",
+      "card_type": "pattern",
+      "category": "progression",
+      "path": "cards/patterns/pattern__skill_tree.json"
+    },
+    {
+      "id": "pattern.quest",
+      "name": "Quest",
+      "card_type": "pattern",
+      "category": "progression",
+      "path": "cards/patterns/pattern__quest.json"
+    },
+    {
+      "id": "pattern.dialogue_choice",
+      "name": "Dialogue Choice",
+      "card_type": "pattern",
+      "category": "narrative",
+      "path": "cards/patterns/pattern__dialogue_choice.json"
+    },
+    {
+      "id": "pattern.faction_reputation",
+      "name": "Faction Reputation",
+      "card_type": "pattern",
+      "category": "narrative",
+      "path": "cards/patterns/pattern__faction_reputation.json"
+    },
+    {
+      "id": "pattern.resource_gathering",
+      "name": "Resource Gathering",
+      "card_type": "pattern",
+      "category": "economy",
+      "path": "cards/patterns/pattern__resource_gathering.json"
+    },
+    {
+      "id": "pattern.base_building",
+      "name": "Base Building",
+      "card_type": "pattern",
+      "category": "systems",
+      "path": "cards/patterns/pattern__base_building.json"
+    },
+    {
+      "id": "pattern.shop",
+      "name": "Shop",
+      "card_type": "pattern",
+      "category": "economy",
+      "path": "cards/patterns/pattern__shop.json"
+    },
+    {
+      "id": "pattern.loot_drop",
+      "name": "Loot Drop",
+      "card_type": "pattern",
+      "category": "economy",
+      "path": "cards/patterns/pattern__loot_drop.json"
+    },
+    {
+      "id": "pattern.random_encounter",
+      "name": "Random Encounter",
+      "card_type": "pattern",
+      "category": "structure",
+      "path": "cards/patterns/pattern__random_encounter.json"
+    },
+    {
+      "id": "pattern.checkpoint",
+      "name": "Checkpoint",
+      "card_type": "pattern",
+      "category": "structure",
+      "path": "cards/patterns/pattern__checkpoint.json"
+    },
+    {
+      "id": "pattern.permadeath",
+      "name": "Permadeath",
+      "card_type": "pattern",
+      "category": "structure",
+      "path": "cards/patterns/pattern__permadeath.json"
+    },
+    {
+      "id": "pattern.fog_of_war",
+      "name": "Fog Of War",
+      "card_type": "pattern",
+      "category": "information",
+      "path": "cards/patterns/pattern__fog_of_war.json"
+    },
+    {
+      "id": "pattern.map_reveal",
+      "name": "Map Reveal",
+      "card_type": "pattern",
+      "category": "information",
+      "path": "cards/patterns/pattern__map_reveal.json"
+    },
+    {
+      "id": "pattern.puzzle_switch",
+      "name": "Puzzle Switch",
+      "card_type": "pattern",
+      "category": "puzzle",
+      "path": "cards/patterns/pattern__puzzle_switch.json"
+    },
+    {
+      "id": "pattern.key_lock",
+      "name": "Key-Lock",
+      "card_type": "pattern",
+      "category": "puzzle",
+      "path": "cards/patterns/pattern__key_lock.json"
+    },
+    {
+      "id": "pattern.timed_challenge",
+      "name": "Timed Challenge",
+      "card_type": "pattern",
+      "category": "structure",
+      "path": "cards/patterns/pattern__timed_challenge.json"
+    },
+    {
+      "id": "pattern.escort",
+      "name": "Escort",
+      "card_type": "pattern",
+      "category": "structure",
+      "path": "cards/patterns/pattern__escort.json"
+    },
+    {
+      "id": "pattern.wave_defense",
+      "name": "Wave Defense",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__wave_defense.json"
+    },
+    {
+      "id": "pattern.boss_phase",
+      "name": "Boss Phase",
+      "card_type": "pattern",
+      "category": "combat",
+      "path": "cards/patterns/pattern__boss_phase.json"
+    },
+    {
+      "id": "pattern.health",
+      "name": "Health",
+      "card_type": "pattern",
+      "category": "resource",
+      "path": "cards/patterns/pattern__health.json"
+    },
+    {
+      "id": "pattern.shield",
+      "name": "Shield",
+      "card_type": "pattern",
+      "category": "resource",
+      "path": "cards/patterns/pattern__shield.json"
+    },
+    {
+      "id": "pattern.status_effect",
+      "name": "Status Effect",
+      "card_type": "pattern",
+      "category": "systems",
+      "path": "cards/patterns/pattern__status_effect.json"
+    },
+    {
+      "id": "failure.mechanic_ignored",
+      "name": "Mechanic Ignored",
+      "card_type": "failure_mode",
+      "category": "mechanic",
+      "path": "cards/failure_modes/failure__mechanic_ignored.json"
+    },
+    {
+      "id": "failure.mechanic_unclear",
+      "name": "Mechanic Unclear",
+      "card_type": "failure_mode",
+      "category": "mechanic",
+      "path": "cards/failure_modes/failure__mechanic_unclear.json"
+    },
+    {
+      "id": "failure.mechanic_overpowered",
+      "name": "Mechanic Overpowered",
+      "card_type": "failure_mode",
+      "category": "mechanic",
+      "path": "cards/failure_modes/failure__mechanic_overpowered.json"
+    },
+    {
+      "id": "failure.mechanic_mandatory",
+      "name": "Mechanic Mandatory",
+      "card_type": "failure_mode",
+      "category": "mechanic",
+      "path": "cards/failure_modes/failure__mechanic_mandatory.json"
+    },
+    {
+      "id": "failure.mechanic_disconnected_from_core_loop",
+      "name": "Mechanic Disconnected From Core Loop",
+      "card_type": "failure_mode",
+      "category": "mechanic",
+      "path": "cards/failure_modes/failure__mechanic_disconnected_from_core_loop.json"
+    },
+    {
+      "id": "failure.unclear_feedback",
+      "name": "Unclear Feedback",
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "path": "cards/failure_modes/failure__unclear_feedback.json"
+    },
+    {
+      "id": "failure.hidden_state",
+      "name": "Hidden State",
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "path": "cards/failure_modes/failure__hidden_state.json"
+    },
+    {
+      "id": "failure.bad_telegraph",
+      "name": "Bad Telegraph",
+      "card_type": "failure_mode",
+      "category": "combat",
+      "path": "cards/failure_modes/failure__bad_telegraph.json"
+    },
+    {
+      "id": "failure.unfair_punishment",
+      "name": "Unfair Punishment",
+      "card_type": "failure_mode",
+      "category": "challenge",
+      "path": "cards/failure_modes/failure__unfair_punishment.json"
+    },
+    {
+      "id": "failure.no_recovery_path",
+      "name": "No Recovery Path",
+      "card_type": "failure_mode",
+      "category": "challenge",
+      "path": "cards/failure_modes/failure__no_recovery_path.json"
+    },
+    {
+      "id": "failure.dominant_strategy",
+      "name": "Dominant Strategy",
+      "card_type": "failure_mode",
+      "category": "balance",
+      "path": "cards/failure_modes/failure__dominant_strategy.json"
+    },
+    {
+      "id": "failure.degenerate_strategy",
+      "name": "Degenerate Strategy",
+      "card_type": "failure_mode",
+      "category": "balance",
+      "path": "cards/failure_modes/failure__degenerate_strategy.json"
+    },
+    {
+      "id": "failure.false_choice",
+      "name": "False Choice",
+      "card_type": "failure_mode",
+      "category": "agency",
+      "path": "cards/failure_modes/failure__false_choice.json"
+    },
+    {
+      "id": "failure.choice_overload",
+      "name": "Choice Overload",
+      "card_type": "failure_mode",
+      "category": "agency",
+      "path": "cards/failure_modes/failure__choice_overload.json"
+    },
+    {
+      "id": "failure.complexity_creep",
+      "name": "Complexity Creep",
+      "card_type": "failure_mode",
+      "category": "scope",
+      "path": "cards/failure_modes/failure__complexity_creep.json"
+    },
+    {
+      "id": "failure.reward_inflation",
+      "name": "Reward Inflation",
+      "card_type": "failure_mode",
+      "category": "economy",
+      "path": "cards/failure_modes/failure__reward_inflation.json"
+    },
+    {
+      "id": "failure.grind",
+      "name": "Grind",
+      "card_type": "failure_mode",
+      "category": "progression",
+      "path": "cards/failure_modes/failure__grind.json"
+    },
+    {
+      "id": "failure.power_creep",
+      "name": "Power Creep",
+      "card_type": "failure_mode",
+      "category": "progression",
+      "path": "cards/failure_modes/failure__power_creep.json"
+    },
+    {
+      "id": "failure.ui_clutter",
+      "name": "UI Clutter",
+      "card_type": "failure_mode",
+      "category": "ui",
+      "path": "cards/failure_modes/failure__ui_clutter.json"
+    },
+    {
+      "id": "failure.poor_focus_state",
+      "name": "Poor Focus State",
+      "card_type": "failure_mode",
+      "category": "ui",
+      "path": "cards/failure_modes/failure__poor_focus_state.json"
+    },
+    {
+      "id": "failure.bad_onboarding",
+      "name": "Bad Onboarding",
+      "card_type": "failure_mode",
+      "category": "learning",
+      "path": "cards/failure_modes/failure__bad_onboarding.json"
+    },
+    {
+      "id": "failure.tutorial_interruption",
+      "name": "Tutorial Interruption",
+      "card_type": "failure_mode",
+      "category": "learning",
+      "path": "cards/failure_modes/failure__tutorial_interruption.json"
+    },
+    {
+      "id": "failure.tutorial_too_late",
+      "name": "Tutorial Too Late",
+      "card_type": "failure_mode",
+      "category": "learning",
+      "path": "cards/failure_modes/failure__tutorial_too_late.json"
+    },
+    {
+      "id": "failure.input_frustration",
+      "name": "Input Frustration",
+      "card_type": "failure_mode",
+      "category": "feel",
+      "path": "cards/failure_modes/failure__input_frustration.json"
+    },
+    {
+      "id": "failure.animation_lock_frustration",
+      "name": "Animation Lock Frustration",
+      "card_type": "failure_mode",
+      "category": "feel",
+      "path": "cards/failure_modes/failure__animation_lock_frustration.json"
+    },
+    {
+      "id": "failure.cooldown_opacity",
+      "name": "Cooldown Opacity",
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "path": "cards/failure_modes/failure__cooldown_opacity.json"
+    },
+    {
+      "id": "failure.economy_inflation",
+      "name": "Economy Inflation",
+      "card_type": "failure_mode",
+      "category": "economy",
+      "path": "cards/failure_modes/failure__economy_inflation.json"
+    },
+    {
+      "id": "failure.resource_starvation",
+      "name": "Resource Starvation",
+      "card_type": "failure_mode",
+      "category": "economy",
+      "path": "cards/failure_modes/failure__resource_starvation.json"
+    },
+    {
+      "id": "failure.difficulty_spike",
+      "name": "Difficulty Spike",
+      "card_type": "failure_mode",
+      "category": "difficulty",
+      "path": "cards/failure_modes/failure__difficulty_spike.json"
+    },
+    {
+      "id": "failure.difficulty_flatline",
+      "name": "Difficulty Flatline",
+      "card_type": "failure_mode",
+      "category": "difficulty",
+      "path": "cards/failure_modes/failure__difficulty_flatline.json"
+    },
+    {
+      "id": "failure.pacing_collapse",
+      "name": "Pacing Collapse",
+      "card_type": "failure_mode",
+      "category": "pacing",
+      "path": "cards/failure_modes/failure__pacing_collapse.json"
+    },
+    {
+      "id": "failure.enemy_sameness",
+      "name": "Enemy Sameness",
+      "card_type": "failure_mode",
+      "category": "combat",
+      "path": "cards/failure_modes/failure__enemy_sameness.json"
+    },
+    {
+      "id": "failure.level_navigation_confusion",
+      "name": "Level Navigation Confusion",
+      "card_type": "failure_mode",
+      "category": "level_design",
+      "path": "cards/failure_modes/failure__level_navigation_confusion.json"
+    },
+    {
+      "id": "failure.objective_ambiguity",
+      "name": "Objective Ambiguity",
+      "card_type": "failure_mode",
+      "category": "level_design",
+      "path": "cards/failure_modes/failure__objective_ambiguity.json"
+    },
+    {
+      "id": "failure.progression_dead_end",
+      "name": "Progression Dead End",
+      "card_type": "failure_mode",
+      "category": "progression",
+      "path": "cards/failure_modes/failure__progression_dead_end.json"
+    },
+    {
+      "id": "failure.overlong_loop",
+      "name": "Overlong Loop",
+      "card_type": "failure_mode",
+      "category": "loops",
+      "path": "cards/failure_modes/failure__overlong_loop.json"
+    },
+    {
+      "id": "failure.weak_reward",
+      "name": "Weak Reward",
+      "card_type": "failure_mode",
+      "category": "reward",
+      "path": "cards/failure_modes/failure__weak_reward.json"
+    },
+    {
+      "id": "failure.fantasy_mismatch",
+      "name": "Fantasy Mismatch",
+      "card_type": "failure_mode",
+      "category": "experience",
+      "path": "cards/failure_modes/failure__fantasy_mismatch.json"
+    },
+    {
+      "id": "failure.no_readable_consequence",
+      "name": "No Readable Consequence",
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "path": "cards/failure_modes/failure__no_readable_consequence.json"
+    },
+    {
+      "id": "failure.feedback_delay",
+      "name": "Feedback Delay",
+      "card_type": "failure_mode",
+      "category": "feedback",
+      "path": "cards/failure_modes/failure__feedback_delay.json"
+    },
+    {
+      "id": "failure.visual_noise",
+      "name": "Visual Noise",
+      "card_type": "failure_mode",
+      "category": "ui",
+      "path": "cards/failure_modes/failure__visual_noise.json"
+    },
+    {
+      "id": "failure.audio_overload",
+      "name": "Audio Overload",
+      "card_type": "failure_mode",
+      "category": "accessibility",
+      "path": "cards/failure_modes/failure__audio_overload.json"
+    },
+    {
+      "id": "failure.accessibility_blocker",
+      "name": "Accessibility Blocker",
+      "card_type": "failure_mode",
+      "category": "accessibility",
+      "path": "cards/failure_modes/failure__accessibility_blocker.json"
+    },
+    {
+      "id": "failure.text_overload",
+      "name": "Text Overload",
+      "card_type": "failure_mode",
+      "category": "ui",
+      "path": "cards/failure_modes/failure__text_overload.json"
+    },
+    {
+      "id": "failure.lack_of_affordance",
+      "name": "Lack Of Affordance",
+      "card_type": "failure_mode",
+      "category": "ux",
+      "path": "cards/failure_modes/failure__lack_of_affordance.json"
+    },
+    {
+      "id": "failure.unintended_exploit",
+      "name": "Unintended Exploit",
+      "card_type": "failure_mode",
+      "category": "systems",
+      "path": "cards/failure_modes/failure__unintended_exploit.json"
+    },
+    {
+      "id": "failure.scope_creep",
+      "name": "Scope Creep",
+      "card_type": "failure_mode",
+      "category": "production",
+      "path": "cards/failure_modes/failure__scope_creep.json"
+    },
+    {
+      "id": "failure.test_fragility",
+      "name": "Test Fragility",
+      "card_type": "failure_mode",
+      "category": "quality",
+      "path": "cards/failure_modes/failure__test_fragility.json"
+    },
+    {
+      "id": "failure.regression_risk",
+      "name": "Regression Risk",
+      "card_type": "failure_mode",
+      "category": "quality",
+      "path": "cards/failure_modes/failure__regression_risk.json"
+    },
+    {
+      "id": "failure.performance_risk",
+      "name": "Performance Risk",
+      "card_type": "failure_mode",
+      "category": "production",
+      "path": "cards/failure_modes/failure__performance_risk.json"
+    },
+    {
+      "id": "operator.combine_mechanics",
+      "name": "Combine Mechanics",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__combine_mechanics.json"
+    },
+    {
+      "id": "operator.transfer_mechanic_across_genre",
+      "name": "Transfer Mechanic Across Genre",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__transfer_mechanic_across_genre.json"
+    },
+    {
+      "id": "operator.invert_success_condition",
+      "name": "Invert Success Condition",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__invert_success_condition.json"
+    },
+    {
+      "id": "operator.invert_failure_meaning",
+      "name": "Invert Failure Meaning",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__invert_failure_meaning.json"
+    },
+    {
+      "id": "operator.delay_cost",
+      "name": "Delay Cost",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__delay_cost.json"
+    },
+    {
+      "id": "operator.move_cost_to_world",
+      "name": "Move Cost To World",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__move_cost_to_world.json"
+    },
+    {
+      "id": "operator.make_hidden_state_visible",
+      "name": "Make Hidden State Visible",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__make_hidden_state_visible.json"
+    },
+    {
+      "id": "operator.make_visible_state_deceptive",
+      "name": "Make Visible State Deceptive",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_visible_state_deceptive.json"
+    },
+    {
+      "id": "operator.turn_feedback_into_mechanic",
+      "name": "Turn Feedback Into Mechanic",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__turn_feedback_into_mechanic.json"
+    },
+    {
+      "id": "operator.turn_failure_into_resource",
+      "name": "Turn Failure Into Resource",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__turn_failure_into_resource.json"
+    },
+    {
+      "id": "operator.make_enemy_use_player_mechanic",
+      "name": "Make Enemy Use Player Mechanic",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__make_enemy_use_player_mechanic.json"
+    },
+    {
+      "id": "operator.make_cost_social",
+      "name": "Make Cost Social",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_cost_social.json"
+    },
+    {
+      "id": "operator.make_cost_informational",
+      "name": "Make Cost Informational",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_cost_informational.json"
+    },
+    {
+      "id": "operator.make_reward_conditional",
+      "name": "Make Reward Conditional",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__make_reward_conditional.json"
+    },
+    {
+      "id": "operator.make_reward_delayed",
+      "name": "Make Reward Delayed",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__make_reward_delayed.json"
+    },
+    {
+      "id": "operator.change_timescale",
+      "name": "Change Timescale",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__change_timescale.json"
+    },
+    {
+      "id": "operator.change_information_symmetry",
+      "name": "Change Information Symmetry",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__change_information_symmetry.json"
+    },
+    {
+      "id": "operator.remove_a_button",
+      "name": "Remove A Button",
+      "card_type": "creative_operator",
+      "category": "constraint",
+      "path": "cards/operators/operator__remove_a_button.json"
+    },
+    {
+      "id": "operator.merge_two_verbs",
+      "name": "Merge Two Verbs",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__merge_two_verbs.json"
+    },
+    {
+      "id": "operator.split_one_verb_into_timing_phases",
+      "name": "Split One Verb Into Timing Phases",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__split_one_verb_into_timing_phases.json"
+    },
+    {
+      "id": "operator.make_ui_diegetic",
+      "name": "Make UI Diegetic",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__make_ui_diegetic.json"
+    },
+    {
+      "id": "operator.make_tutorial_playable",
+      "name": "Make Tutorial Playable",
+      "card_type": "creative_operator",
+      "category": "combinational",
+      "path": "cards/operators/operator__make_tutorial_playable.json"
+    },
+    {
+      "id": "operator.turn_bug_into_feature_candidate",
+      "name": "Turn Bug Into Feature Candidate",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__turn_bug_into_feature_candidate.json"
+    },
+    {
+      "id": "operator.amplify_weak_behavior",
+      "name": "Amplify Weak Behavior",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__amplify_weak_behavior.json"
+    },
+    {
+      "id": "operator.constrain_input",
+      "name": "Constrain Input",
+      "card_type": "creative_operator",
+      "category": "constraint",
+      "path": "cards/operators/operator__constrain_input.json"
+    },
+    {
+      "id": "operator.constrain_resource",
+      "name": "Constrain Resource",
+      "card_type": "creative_operator",
+      "category": "constraint",
+      "path": "cards/operators/operator__constrain_resource.json"
+    },
+    {
+      "id": "operator.make_consequence_persistent",
+      "name": "Make Consequence Persistent",
+      "card_type": "creative_operator",
+      "category": "exploratory",
+      "path": "cards/operators/operator__make_consequence_persistent.json"
+    },
+    {
+      "id": "operator.make_safe_action_risky",
+      "name": "Make Safe Action Risky",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_safe_action_risky.json"
+    },
+    {
+      "id": "operator.make_risky_action_expressive",
+      "name": "Make Risky Action Expressive",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_risky_action_expressive.json"
+    },
+    {
+      "id": "operator.make_player_teach_system",
+      "name": "Make Player Teach System",
+      "card_type": "creative_operator",
+      "category": "transformational",
+      "path": "cards/operators/operator__make_player_teach_system.json"
+    },
+    {
+      "id": "evidence.mechanic_triggered",
+      "name": "Mechanic Triggered",
+      "card_type": "evidence_hook",
+      "category": "mechanic",
+      "path": "cards/evidence_hooks/evidence__mechanic_triggered.json"
+    },
+    {
+      "id": "evidence.state_changed",
+      "name": "State Changed",
+      "card_type": "evidence_hook",
+      "category": "state",
+      "path": "cards/evidence_hooks/evidence__state_changed.json"
+    },
+    {
+      "id": "evidence.feedback_shown",
+      "name": "Feedback Shown",
+      "card_type": "evidence_hook",
+      "category": "feedback",
+      "path": "cards/evidence_hooks/evidence__feedback_shown.json"
+    },
+    {
+      "id": "evidence.player_position_changed",
+      "name": "Player Position Changed",
+      "card_type": "evidence_hook",
+      "category": "movement",
+      "path": "cards/evidence_hooks/evidence__player_position_changed.json"
+    },
+    {
+      "id": "evidence.enemy_state_changed",
+      "name": "Enemy State Changed",
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "path": "cards/evidence_hooks/evidence__enemy_state_changed.json"
+    },
+    {
+      "id": "evidence.ui_text_visible",
+      "name": "UI Text Visible",
+      "card_type": "evidence_hook",
+      "category": "ui",
+      "path": "cards/evidence_hooks/evidence__ui_text_visible.json"
+    },
+    {
+      "id": "evidence.meter_changed",
+      "name": "Meter Changed",
+      "card_type": "evidence_hook",
+      "category": "ui",
+      "path": "cards/evidence_hooks/evidence__meter_changed.json"
+    },
+    {
+      "id": "evidence.event_sequence_occurred",
+      "name": "Event Sequence Occurred",
+      "card_type": "evidence_hook",
+      "category": "telemetry",
+      "path": "cards/evidence_hooks/evidence__event_sequence_occurred.json"
+    },
+    {
+      "id": "evidence.metric_within_range",
+      "name": "Metric Within Range",
+      "card_type": "evidence_hook",
+      "category": "telemetry",
+      "path": "cards/evidence_hooks/evidence__metric_within_range.json"
+    },
+    {
+      "id": "evidence.player_repeated_action",
+      "name": "Player Repeated Action",
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "path": "cards/evidence_hooks/evidence__player_repeated_action.json"
+    },
+    {
+      "id": "evidence.player_hesitated",
+      "name": "Player Hesitated",
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "path": "cards/evidence_hooks/evidence__player_hesitated.json"
+    },
+    {
+      "id": "evidence.player_failed_then_recovered",
+      "name": "Player Failed Then Recovered",
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "path": "cards/evidence_hooks/evidence__player_failed_then_recovered.json"
+    },
+    {
+      "id": "evidence.player_ignored_mechanic",
+      "name": "Player Ignored Mechanic",
+      "card_type": "evidence_hook",
+      "category": "playwrite",
+      "path": "cards/evidence_hooks/evidence__player_ignored_mechanic.json"
+    },
+    {
+      "id": "evidence.dominant_strategy_detected",
+      "name": "Dominant Strategy Detected",
+      "card_type": "evidence_hook",
+      "category": "balance",
+      "path": "cards/evidence_hooks/evidence__dominant_strategy_detected.json"
+    },
+    {
+      "id": "evidence.reward_granted",
+      "name": "Reward Granted",
+      "card_type": "evidence_hook",
+      "category": "reward",
+      "path": "cards/evidence_hooks/evidence__reward_granted.json"
+    },
+    {
+      "id": "evidence.loop_completed",
+      "name": "Loop Completed",
+      "card_type": "evidence_hook",
+      "category": "loops",
+      "path": "cards/evidence_hooks/evidence__loop_completed.json"
+    },
+    {
+      "id": "evidence.loop_repeated",
+      "name": "Loop Repeated",
+      "card_type": "evidence_hook",
+      "category": "loops",
+      "path": "cards/evidence_hooks/evidence__loop_repeated.json"
+    },
+    {
+      "id": "evidence.tutorial_understood",
+      "name": "Tutorial Understood",
+      "card_type": "evidence_hook",
+      "category": "learning",
+      "path": "cards/evidence_hooks/evidence__tutorial_understood.json"
+    },
+    {
+      "id": "evidence.choice_selected",
+      "name": "Choice Selected",
+      "card_type": "evidence_hook",
+      "category": "agency",
+      "path": "cards/evidence_hooks/evidence__choice_selected.json"
+    },
+    {
+      "id": "evidence.branch_diverged",
+      "name": "Branch Diverged",
+      "card_type": "evidence_hook",
+      "category": "agency",
+      "path": "cards/evidence_hooks/evidence__branch_diverged.json"
+    },
+    {
+      "id": "evidence.enemy_reacted",
+      "name": "Enemy Reacted",
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "path": "cards/evidence_hooks/evidence__enemy_reacted.json"
+    },
+    {
+      "id": "evidence.damage_dealt",
+      "name": "Damage Dealt",
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "path": "cards/evidence_hooks/evidence__damage_dealt.json"
+    },
+    {
+      "id": "evidence.resource_spent",
+      "name": "Resource Spent",
+      "card_type": "evidence_hook",
+      "category": "economy",
+      "path": "cards/evidence_hooks/evidence__resource_spent.json"
+    },
+    {
+      "id": "evidence.resource_gained",
+      "name": "Resource Gained",
+      "card_type": "evidence_hook",
+      "category": "economy",
+      "path": "cards/evidence_hooks/evidence__resource_gained.json"
+    },
+    {
+      "id": "evidence.cooldown_started",
+      "name": "Cooldown Started",
+      "card_type": "evidence_hook",
+      "category": "resource",
+      "path": "cards/evidence_hooks/evidence__cooldown_started.json"
+    },
+    {
+      "id": "evidence.cooldown_ended",
+      "name": "Cooldown Ended",
+      "card_type": "evidence_hook",
+      "category": "resource",
+      "path": "cards/evidence_hooks/evidence__cooldown_ended.json"
+    },
+    {
+      "id": "evidence.telegraph_shown",
+      "name": "Telegraph Shown",
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "path": "cards/evidence_hooks/evidence__telegraph_shown.json"
+    },
+    {
+      "id": "evidence.hit_occurred_after_telegraph",
+      "name": "Hit Occurred After Telegraph",
+      "card_type": "evidence_hook",
+      "category": "combat",
+      "path": "cards/evidence_hooks/evidence__hit_occurred_after_telegraph.json"
+    },
+    {
+      "id": "evidence.screenshot_changed",
+      "name": "Screenshot Changed",
+      "card_type": "evidence_hook",
+      "category": "visual",
+      "path": "cards/evidence_hooks/evidence__screenshot_changed.json"
+    },
+    {
+      "id": "evidence.no_new_runtime_errors",
+      "name": "No New Runtime Errors",
+      "card_type": "evidence_hook",
+      "category": "quality",
+      "path": "cards/evidence_hooks/evidence__no_new_runtime_errors.json"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "artifacts": {
+    "assumptions": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\assumptions.json",
+    "brief": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\brief.json",
+    "candidates": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\candidates.json",
+    "codex_handoff": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\handoffs\\exp_twin_stick_controls.codex.md",
+    "decision": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\decision.json",
+    "design_space": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\design-space.json",
+    "evaluation_matrix": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\evaluation-matrix.json",
+    "evidence_checklist": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\experiments\\exp_twin_stick_controls.evidence.md",
+    "experiment": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\experiments\\exp_twin_stick_controls.yaml",
+    "frontier": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\selected-frontier.json",
+    "implementation_ready": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\implementation-ready.json",
+    "playtest": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\playtests\\creative\\exp_twin_stick_controls.yml",
+    "precedents": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\precedents.json",
+    "project_dna": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\project-dna.json",
+    "scene_test_plan": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\experiments\\exp_twin_stick_controls.scene-test-plan.md",
+    "telemetry_plan": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project\\design\\creative_sessions\\session_twin_stick_controls_2026_06_17\\experiments\\exp_twin_stick_controls.telemetry.md"
+  },
+  "created_at": "2026-06-17T11:49:06Z",
+  "next_allowed_tools": [],
+  "project": "D:\\work\\Godot-Sight-Upgrade\\godot-sight\\test\\new-game-project",
+  "schema_version": "sight.creative_session.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "state": "decision_recorded"
+}

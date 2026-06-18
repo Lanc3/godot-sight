@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/playtest-result-summary.schema.json",
+  "title": "PlaytestResultSummary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "status"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.playtest_result_summary.v1"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "steps_run": {
+      "type": "number"
+    },
+    "failed_step": {},
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

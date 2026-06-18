@@ -16,6 +16,24 @@ export const TOOL_DEFINITIONS = [
   { name: "godot_sight_input_action", command: ["input"], required: ["project", "action", "duration_ms"] },
   { name: "godot_sight_run_playtest", command: ["playtest"], required: ["project", "file"] },
   {
+    name: "godot_sight_get_telemetry",
+    command: ["telemetry", "get"],
+    required: ["project"],
+    optional: ["host", "port", "timeout_ms", "session_id", "experiment_id"]
+  },
+  {
+    name: "godot_sight_clear_telemetry",
+    command: ["telemetry", "clear"],
+    required: ["project"],
+    optional: ["host", "port", "timeout_ms"]
+  },
+  {
+    name: "godot_sight_export_telemetry",
+    command: ["telemetry", "export"],
+    required: ["project"],
+    optional: ["output", "host", "port", "timeout_ms", "session_id", "experiment_id"]
+  },
+  {
     name: "godot_sight_playwrite_capture_start",
     command: ["playwrite", "capture", "start"],
     required: ["project", "name"],
@@ -113,6 +131,8 @@ function toSupervisorArgs(args, definition) {
   appendScalarArg(output, "--name", args.name);
   appendScalarArg(output, "--action", args.action);
   appendScalarArg(output, "--duration-ms", args.duration_ms);
+  appendScalarArg(output, "--session-id", args.session_id);
+  appendScalarArg(output, "--experiment-id", args.experiment_id);
   appendScalarArg(output, "--host", args.host);
   appendScalarArg(output, "--port", args.port);
   appendScalarArg(output, "--timeout-ms", args.timeout_ms);

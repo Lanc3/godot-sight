@@ -1,0 +1,10 @@
+{
+  "brief": "lets update the shooter with enemies with health bars that drop xp for the player to pick up where the player can level up after an amount picked up",
+  "constraints": [],
+  "non_goals": [],
+  "schema_version": "sight.design_brief.v1",
+  "session_id": "session_enemy_xp_feature_spec_codex_2026_06_17",
+  "target_aesthetics": [
+    "progression"
+  ]
+}

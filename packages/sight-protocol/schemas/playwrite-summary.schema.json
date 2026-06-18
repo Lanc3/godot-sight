@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-sight.local/schemas/playwrite-summary.schema.json",
+  "title": "PlaywriteSummary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "draft_path"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "const": "sight.playwrite_summary.v1"
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "draft_path": {
+      "type": "string"
+    },
+    "replay_status": {
+      "type": "string"
+    },
+    "promoted_playtest": {
+      "type": "string"
+    },
+    "human_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

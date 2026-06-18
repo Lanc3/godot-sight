@@ -1,0 +1,66 @@
+{
+  "schema_version": "sight.frontier.v1",
+  "session_id": "session_twin_stick_controls_2026_06_17",
+  "frontier": [
+    {
+      "concept_id": "concept_direct_responsive_wasd_mouse_001",
+      "slot": "safe/high-value",
+      "selected_for_experiment": true,
+      "rationale": "Best fit for the user's requested control foundation and easiest to verify in the empty demo harness.",
+      "scores": {
+        "novelty": 0.52,
+        "player_value": 0.86,
+        "coherence": 0.9,
+        "feasibility": 0.92,
+        "project_fit": 0.94,
+        "learnability": 0.92,
+        "generativity": 0.72,
+        "surprise": 0.36,
+        "production_cost": 0.24,
+        "risk": 0.22,
+        "evidence_strength": 0.84,
+        "confidence": 0.78
+      }
+    },
+    {
+      "concept_id": "concept_momentum_drift_aim_001",
+      "slot": "high-generativity",
+      "selected_for_experiment": false,
+      "rationale": "Worth testing later once the neutral control baseline has runtime evidence.",
+      "scores": {
+        "novelty": 0.64,
+        "player_value": 0.72,
+        "coherence": 0.78,
+        "feasibility": 0.84,
+        "project_fit": 0.78,
+        "learnability": 0.68,
+        "generativity": 0.82,
+        "surprise": 0.5,
+        "production_cost": 0.26,
+        "risk": 0.4,
+        "evidence_strength": 0.62,
+        "confidence": 0.64
+      }
+    },
+    {
+      "concept_id": "concept_anchor_right_click_001",
+      "slot": "transformational",
+      "selected_for_experiment": false,
+      "rationale": "More distinctive, but too opinionated before the base twin-stick interaction is proven.",
+      "scores": {
+        "novelty": 0.78,
+        "player_value": 0.62,
+        "coherence": 0.66,
+        "feasibility": 0.76,
+        "project_fit": 0.58,
+        "learnability": 0.56,
+        "generativity": 0.76,
+        "surprise": 0.74,
+        "production_cost": 0.34,
+        "risk": 0.58,
+        "evidence_strength": 0.5,
+        "confidence": 0.54
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Example Codex MCP configuration for a local checkout.
+# Replace paths if your Codex client expects absolute paths.
+
+[mcp_servers.godot-sight]
+command = "node"
+args = ["./packages/mcp-server/src/server.js"]
+cwd = "."
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+
+[mcp_servers.sight-creative]
+command = "node"
+args = ["./packages/creative-mcp-server/src/server.js"]
+cwd = "."
+startup_timeout_sec = 20
+tool_timeout_sec = 180
+
+# Common environment variables:
+# GODOT_SIGHT_GODOT_PATH=/absolute/path/to/Godot
+# GODOT_SIGHT_SUPERVISOR=godot-sight
+# SIGHT_CREATIVE_SUPERVISOR=sight-creative
+
+# Windows example:
+# GODOT_SIGHT_GODOT_PATH=C:\\Tools\\Godot_v4.6.1-stable_win64.exe
+
+# macOS example:
+# GODOT_SIGHT_GODOT_PATH=/Applications/Godot.app/Contents/MacOS/Godot
+
+# Linux example:
+# GODOT_SIGHT_GODOT_PATH=/usr/local/bin/godot

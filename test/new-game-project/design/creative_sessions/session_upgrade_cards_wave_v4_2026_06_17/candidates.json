@@ -1,0 +1,1570 @@
+{
+  "concepts": [
+    {
+      "broken_assumptions": [],
+      "core_change": "Combine enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy into one readable loop where combat consequence, reward, pickup, and progression are visible in the same runtime evidence bundle.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "combine_mechanics",
+        "card_grounded_atom_synthesis"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_combine_combat_target_content_pool_difficulty_curve_atom_loop_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "legibility",
+          "reward",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Combine enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy into one readable loop where combat consequence, reward, pickup, and progression are visible in the same runtime evidence bundle."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "legibility",
+        "reward",
+        "mastery"
+      ],
+      "title": "Card-Grounded Feature Loop"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Explore timing, visibility, pickup radius, reward amount, and level threshold for enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy while preserving every required atom.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "constraint_injection"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_explore_combat_target_content_pool_difficulty_curve_pacing_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "clarity",
+          "pacing",
+          "confidence"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Explore timing, visibility, pickup radius, reward amount, and level threshold for enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy while preserving every required atom."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "clarity",
+        "pacing",
+        "confidence"
+      ],
+      "title": "Reward Pacing Envelope"
+    },
+    {
+      "broken_assumptions": [
+        "assumption_inversion"
+      ],
+      "core_change": "Invert the reward assumption for enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy: gaining progression should create a readable future decision or risk, not only a bigger number.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "assumption_inversion",
+        "The current project loop is understood enough to mutate safely."
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "transforms"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "transforms"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_invert_combat_target_content_pool_difficulty_curve_reward_risk_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "tension",
+          "agency",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Invert the reward assumption for enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy: gaining progression should create a readable future decision or risk, not only a bigger number."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "tension",
+        "agency",
+        "mastery"
+      ],
+      "title": "Reward Risk Inversion"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Transfer feedback emphasis from the card repository into enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy: every state change must be readable through HUD, scene state, telemetry, and screenshot evidence.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "mechanic_transfer"
+      ],
+      "creativity_mode": "combinational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_transfer_combat_target_content_pool_difficulty_curve_feedback_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "legibility",
+          "control",
+          "reward"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Transfer feedback emphasis from the card repository into enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy: every state change must be readable through HUD, scene state, telemetry, and screenshot evidence."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "legibility",
+        "control",
+        "reward"
+      ],
+      "title": "Feedback Transfer"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Repurpose likely failures in enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy into explicit rules: weak reward, unclear feedback, or hidden state must become visible test failures.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "failure_mode_repurposing"
+      ],
+      "creativity_mode": "transformational",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_repurpose_combat_target_content_pool_difficulty_curve_failure_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "clarity",
+          "trust",
+          "mastery"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Repurpose likely failures in enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy into explicit rules: weak reward, unclear feedback, or hidden state must become visible test failures."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "clarity",
+        "trust",
+        "mastery"
+      ],
+      "title": "Failure-Proof Progression Slice"
+    },
+    {
+      "broken_assumptions": [],
+      "core_change": "Build the smallest playable slice that proves enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy with one deterministic playtest, telemetry trace, screenshot, and coverage report.",
+      "covered_feature_atoms": [
+        "actor.enemy",
+        "mechanic.enemy_damage_defeat",
+        "resource.xp",
+        "progression.player_level_up",
+        "content.weapon_upgrade_pool",
+        "progression.weapon_upgrade_choice",
+        "mechanic.weapon_upgrade_apply",
+        "system.enemy_wave",
+        "ui.xp_level_hud",
+        "control.player_movement",
+        "mechanic.right_click_fire",
+        "mechanic.xp_pickup",
+        "progression.level_threshold",
+        "mechanic.xp_drop"
+      ],
+      "creative_operators": [
+        "exploratory_generation"
+      ],
+      "creativity_mode": "exploratory",
+      "evidence_hooks": [
+        "evidence.enemy_state_changed",
+        "evidence.damage_dealt",
+        "evidence.resource_gained",
+        "evidence.state_changed",
+        "evidence.feedback_shown",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "evidence.loop_repeated",
+        "evidence.ui_text_visible",
+        "evidence.player_position_changed",
+        "evidence.mechanic_triggered",
+        "evidence.meter_changed",
+        "evidence.reward_granted"
+      ],
+      "failure_modes": [
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value.",
+        "The event may be emitted even though the player did not perceive it.",
+        "The playtest path may trigger the state but not represent normal player behavior.",
+        "failure.animation_lock_frustration",
+        "failure.bad_telegraph",
+        "failure.complexity_creep",
+        "failure.degenerate_strategy",
+        "failure.difficulty_spike",
+        "failure.false_choice",
+        "failure.grind",
+        "failure.bad_onboarding"
+      ],
+      "feature_atom_coverage": [
+        {
+          "atom_id": "actor.enemy",
+          "label": "Enemy actor",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.enemy_damage_defeat",
+          "label": "Enemy damage and defeat",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "resource.xp",
+          "label": "XP resource total",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.player_level_up",
+          "label": "Player level-up",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "content.weapon_upgrade_pool",
+          "label": "20-card weapon upgrade pool",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.weapon_upgrade_choice",
+          "label": "Level-up weapon upgrade choice",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.weapon_upgrade_apply",
+          "label": "Chosen weapon upgrade applied",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "system.enemy_wave",
+          "label": "Simple enemy wave system",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "ui.xp_level_hud",
+          "label": "XP and level HUD feedback",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "control.player_movement",
+          "label": "Player movement",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.right_click_fire",
+          "label": "Right-click fire",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_pickup",
+          "label": "XP pickup",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "progression.level_threshold",
+          "label": "Level threshold",
+          "status": "satisfies"
+        },
+        {
+          "atom_id": "mechanic.xp_drop",
+          "label": "XP drop from defeated enemy",
+          "status": "satisfies"
+        }
+      ],
+      "feature_tags": [
+        "combat_target",
+        "content_pool",
+        "difficulty_curve",
+        "enemy_wave",
+        "fire",
+        "health_bar",
+        "level_up",
+        "loot_drop",
+        "movement",
+        "pickup_resource",
+        "upgrade_cards",
+        "upgrade_choice",
+        "weapon_upgrade",
+        "xp_progression"
+      ],
+      "id": "concept_low_cost_combat_target_content_pool_difficulty_curve_proof_001",
+      "knowledge_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "evidence.enemy_state_changed",
+        "failure.enemy_sameness",
+        "concept.reward",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "concept.meaningful_choice",
+        "concept.constraint",
+        "evidence.damage_dealt",
+        "failure.no_readable_consequence",
+        "concept.resource",
+        "concept.source",
+        "concept.sink",
+        "evidence.resource_gained",
+        "failure.resource_starvation",
+        "failure.unintended_exploit",
+        "concept.progression_loop",
+        "evidence.state_changed",
+        "failure.power_creep",
+        "failure.weak_reward",
+        "evidence.feedback_shown",
+        "failure.dominant_strategy",
+        "concept.agency",
+        "concept.expression",
+        "evidence.choice_selected",
+        "evidence.branch_diverged",
+        "failure.unclear_feedback",
+        "concept.feedback",
+        "concept.state",
+        "concept.difficulty_curve",
+        "concept.core_gameplay_loop",
+        "evidence.loop_repeated",
+        "concept.legibility",
+        "evidence.ui_text_visible",
+        "failure.ui_clutter",
+        "pattern.sprint",
+        "concept.game_feel",
+        "evidence.player_position_changed",
+        "failure.input_frustration",
+        "evidence.mechanic_triggered",
+        "failure.feedback_delay",
+        "pattern.resource_gathering",
+        "failure.mechanic_ignored",
+        "evidence.meter_changed",
+        "failure.progression_dead_end",
+        "pattern.loot_drop",
+        "evidence.reward_granted"
+      ],
+      "mda_prediction": {
+        "aesthetics": [
+          "confidence",
+          "learnability",
+          "legibility"
+        ],
+        "dynamics": [
+          "players must read consequence timing"
+        ],
+        "mechanics": [
+          "Build the smallest playable slice that proves enemy actor, enemy damage and defeat, xp resource total, player level-up, 20-card weapon upgrade pool, level-up weapon upgrade choice, chosen weapon upgrade applied, simple enemy wave system, xp and level hud feedback, player movement, right-click fire, xp pickup, level threshold, and xp drop from defeated enemy with one deterministic playtest, telemetry trace, screenshot, and coverage report."
+        ]
+      },
+      "minimum_playable_slice": {
+        "brief": "Add a new feature: when the player levels up, a new weapon upgrade can be chosen from 1 of 3 cards each time the player gets a new level. Create 20 upgrade cards and a simple enemy wave system.",
+        "evidence": [
+          "verify_project",
+          "run_scene",
+          "scene_tree",
+          "screenshot",
+          "run_playtest",
+          "get_logs"
+        ],
+        "scene": "res://main.tscn"
+      },
+      "pattern_refs": [
+        "pattern.weak_point",
+        "pattern.wave_defense",
+        "pattern.upgrade",
+        "pattern.random_encounter",
+        "pattern.projectile",
+        "pattern.sprint",
+        "pattern.resource_gathering",
+        "pattern.loot_drop"
+      ],
+      "player_verbs": [
+        "aim",
+        "attack",
+        "read",
+        "shoot"
+      ],
+      "provenance": {
+        "created_by": {
+          "operation": "creative_concept_generate",
+          "tool": "sight-creative"
+        },
+        "generated_from_feature_spec": true,
+        "source_artifacts": [
+          "brief.json",
+          "precedents.json",
+          "feature-spec.json"
+        ]
+      },
+      "risks": [
+        "legibility risk",
+        "needs runtime evidence",
+        "A screenshot may show feedback while timing, clarity, or context remain poor.",
+        "Telemetry may confirm function without confirming value."
+      ],
+      "schema_version": "sight.concept_card.v1",
+      "session_id": "session_upgrade_cards_wave_v4_2026_06_17",
+      "target_aesthetics": [
+        "confidence",
+        "learnability",
+        "legibility"
+      ],
+      "title": "Atom Coverage Runtime Proof"
+    }
+  ],
+  "schema_version": "sight.concept_candidates.v1",
+  "session_id": "session_upgrade_cards_wave_v4_2026_06_17"
+}

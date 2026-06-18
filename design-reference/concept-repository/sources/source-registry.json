@@ -1,0 +1,131 @@
+{
+  "schema_version": "sight.sources.v1",
+  "sources": [
+    {
+      "id": "src.sight_original",
+      "title": "Sight Design Knowledge Original Seed",
+      "author": "Lanc3 / Sight Creative",
+      "url": null,
+      "source_type": "original_repository_content",
+      "license_status": "original_project_content",
+      "allowed_use": [
+        "reuse",
+        "modify",
+        "redistribute_under_project_license"
+      ],
+      "disallowed_use": [],
+      "notes": "Original structured design knowledge created for the Sight Creative concept repository."
+    },
+    {
+      "id": "src.gamedesignskills_mechanics",
+      "title": "Video Game Mechanics: A Beginner's Guide",
+      "author": "Game Design Skills",
+      "url": "https://gamedesignskills.com/game-design/video-game-mechanics/",
+      "source_type": "external_article",
+      "license_status": "external_copyrighted_reference_do_not_copy",
+      "allowed_use": [
+        "citation",
+        "short_original_summary",
+        "concept_inspiration"
+      ],
+      "disallowed_use": [
+        "copied_article_text",
+        "scraped_local_mirror",
+        "redistributed_dataset"
+      ],
+      "notes": "Use only as a reference. Repository text must remain original."
+    },
+    {
+      "id": "src.gamedesignskills_core_loops",
+      "title": "Designing The Core Gameplay Loop",
+      "author": "Game Design Skills",
+      "url": "https://gamedesignskills.com/game-design/core-loops-in-gameplay/",
+      "source_type": "external_article",
+      "license_status": "external_copyrighted_reference_do_not_copy",
+      "allowed_use": [
+        "citation",
+        "short_original_summary",
+        "concept_inspiration"
+      ],
+      "disallowed_use": [
+        "copied_article_text",
+        "scraped_local_mirror",
+        "redistributed_dataset"
+      ],
+      "notes": "Use only as a reference. Repository text must remain original."
+    },
+    {
+      "id": "src.gamedesignskills_systems",
+      "title": "What is Systems Design?",
+      "author": "Game Design Skills",
+      "url": "https://gamedesignskills.com/game-design/systems-design/",
+      "source_type": "external_article",
+      "license_status": "external_copyrighted_reference_do_not_copy",
+      "allowed_use": [
+        "citation",
+        "short_original_summary",
+        "concept_inspiration"
+      ],
+      "disallowed_use": [
+        "copied_article_text",
+        "scraped_local_mirror",
+        "redistributed_dataset"
+      ],
+      "notes": "Use only as a reference. Repository text must remain original."
+    },
+    {
+      "id": "src.mda",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "author": "Hunicke, LeBlanc, Zubek",
+      "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf",
+      "source_type": "academic_paper",
+      "license_status": "external_reference",
+      "allowed_use": [
+        "citation",
+        "framework_reference",
+        "original_summary"
+      ],
+      "disallowed_use": [
+        "long_excerpts",
+        "local_full_text_copy"
+      ],
+      "notes": "Use for Mechanics-Dynamics-Aesthetics analysis framing."
+    },
+    {
+      "id": "src.boden_creativity",
+      "title": "Creativity and Artificial Intelligence",
+      "author": "Margaret A. Boden",
+      "url": "https://philpapers.org/rec/BODCAA-6",
+      "source_type": "academic_paper",
+      "license_status": "external_reference",
+      "allowed_use": [
+        "citation",
+        "framework_reference",
+        "original_summary"
+      ],
+      "disallowed_use": [
+        "long_excerpts",
+        "local_full_text_copy"
+      ],
+      "notes": "Use for combinational, exploratory, and transformational creativity framing."
+    },
+    {
+      "id": "src.dorst_cross",
+      "title": "Creativity in the Design Process: Co-evolution of Problem-Solution",
+      "author": "Dorst and Cross",
+      "url": "https://research.tue.nl/en/publications/creativity-in-the-design-process-co-evolution-of-problem-solution/",
+      "source_type": "academic_paper",
+      "license_status": "external_reference",
+      "allowed_use": [
+        "citation",
+        "framework_reference",
+        "original_summary"
+      ],
+      "disallowed_use": [
+        "long_excerpts",
+        "local_full_text_copy"
+      ],
+      "notes": "Use for reframing and problem-solution co-evolution."
+    }
+  ]
+}
